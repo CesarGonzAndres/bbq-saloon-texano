@@ -1,0 +1,724 @@
+{
+ "schema": "bbq-menu/1",
+ "version": 1,
+ "updatedAt": "2026-12-19",
+ "notice": "DEMO: precios, porciones y combos son de ejemplo; el dueño debe confirmarlos.",
+ "business": {
+  "name": "BBQ SMOKE HOUSE",
+  "tagline": "Ahumados estilo Austin, Texas",
+  "city": "La Mesa",
+  "region": "Cundinamarca",
+  "country": "CO",
+  "address": "Calle 4 # 1-86, La Mesa, Cundinamarca (frente al Condominio Altavista, a 60 m del Parque Macadamia)",
+  "whatsapp": "573000000000",
+  "whatsappIsPlaceholder": true,
+  "hours": {
+   "timezone": "America/Bogota",
+   "open": "12:00",
+   "close": "21:00",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "rules": {
+  "currency": "COP",
+  "impoconsumoRate": 0.08,
+  "impoconsumoIncluded": true,
+  "impoconsumoConfirmed": false,
+  "delivery": {
+   "zone": "La Mesa",
+   "fee": 0,
+   "outsideZone": "not_served",
+   "etaMinutes": [
+    35,
+    50
+   ]
+  },
+  "minOrder": 0
+ },
+ "payments": [
+  {
+   "id": "cash",
+   "label": "Efectivo (contraentrega / al recoger)",
+   "enabled": true,
+   "online": false
+  },
+  {
+   "id": "transfer",
+   "label": "Transferencia (Nequi / Bancolombia)",
+   "enabled": true,
+   "online": false
+  },
+  {
+   "id": "nequi",
+   "label": "Nequi",
+   "enabled": true,
+   "online": false
+  },
+  {
+   "id": "wompi",
+   "label": "Wompi (tarjeta, PSE)",
+   "enabled": true,
+   "online": true,
+   "demo": true
+  },
+  {
+   "id": "mercadopago",
+   "label": "Mercado Pago",
+   "enabled": true,
+   "online": true,
+   "demo": true
+  }
+ ],
+ "categories": [
+  {
+   "id": "combos",
+   "name": "Combos",
+   "order": 1
+  },
+  {
+   "id": "ahumados",
+   "name": "Ahumados",
+   "order": 2
+  },
+  {
+   "id": "acompanantes",
+   "name": "Acompañantes",
+   "order": 3
+  },
+  {
+   "id": "bebidas",
+   "name": "Bebidas",
+   "order": 4
+  },
+  {
+   "id": "extras",
+   "name": "Adicionales",
+   "order": 5
+  }
+ ],
+ "products": [
+  {
+   "id": "burger",
+   "name": "Hamburguesa Ahumada",
+   "category": "ahumados",
+   "description": "Carne ahumada 8 h, queso cheddar y salsa BBQ de la casa.",
+   "price": 28000,
+   "ingredients": [
+    "Carne de res ahumada",
+    "Queso cheddar",
+    "Pan brioche",
+    "Salsa BBQ",
+    "Pepinillos"
+   ],
+   "allergens": [
+    "gluten",
+    "lacteos",
+    "huevo"
+   ],
+   "portion": "Sencilla 180 g",
+   "spicy": 1,
+   "photo": "burger.jpg",
+   "emoji": "🍔",
+   "available": true,
+   "featured": true,
+   "tags": [
+    "mas-vendido"
+   ],
+   "sizes": [
+    {
+     "id": "sencilla",
+     "label": "Sencilla (180 g)",
+     "price": 28000
+    },
+    {
+     "id": "doble",
+     "label": "Doble (360 g)",
+     "price": 38000
+    }
+   ]
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo Artesanal",
+   "category": "ahumados",
+   "description": "Receta de la casa, ahumado en leña, con arepa y chimichurri.",
+   "price": 18000,
+   "ingredients": [
+    "Cerdo",
+    "Especias",
+    "Arepa",
+    "Chimichurri"
+   ],
+   "allergens": [
+    "sulfitos"
+   ],
+   "portion": "1 chorizo · 150 g",
+   "spicy": 1,
+   "photo": "chorizo.jpg",
+   "emoji": "🌭",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "pulled",
+   "name": "Pulled Pork",
+   "category": "ahumados",
+   "description": "Cerdo deshebrado, cocción lenta 12 h, en pan brioche con coleslaw.",
+   "price": 32000,
+   "ingredients": [
+    "Cerdo",
+    "Rub de la casa",
+    "Pan brioche",
+    "Coleslaw",
+    "Salsa BBQ"
+   ],
+   "allergens": [
+    "gluten",
+    "lacteos",
+    "huevo"
+   ],
+   "portion": "200 g de cerdo",
+   "spicy": 1,
+   "photo": "pulled.jpg",
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "ribs",
+   "name": "Costillas BBQ",
+   "category": "ahumados",
+   "description": "Costillas de cerdo glaseadas que se caen del hueso, ahumadas 6 h.",
+   "price": 45000,
+   "ingredients": [
+    "Costillas de cerdo",
+    "Rub de la casa",
+    "Glaseado BBQ"
+   ],
+   "allergens": [],
+   "portion": "Media tira · ~450 g",
+   "spicy": 1,
+   "photo": "ribs.jpg",
+   "emoji": "🍖",
+   "available": true,
+   "featured": true,
+   "tags": [],
+   "sizes": [
+    {
+     "id": "media",
+     "label": "Media tira (~450 g)",
+     "price": 45000
+    },
+    {
+     "id": "completa",
+     "label": "Tira completa (~900 g)",
+     "price": 82000
+    }
+   ]
+  },
+  {
+   "id": "brisket",
+   "name": "Brisket Ahumado",
+   "category": "ahumados",
+   "description": "Pecho de res ahumado 12 h, cortado al momento, con pan y encurtidos.",
+   "price": 38000,
+   "ingredients": [
+    "Pecho de res",
+    "Rub de pimienta y sal",
+    "Pan",
+    "Encurtidos"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "portion": "200 g",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "pollo",
+   "name": "Pollo Ahumado",
+   "category": "ahumados",
+   "description": "Cuarto de pollo ahumado en leña, jugoso, con salsa BBQ.",
+   "price": 26000,
+   "ingredients": [
+    "Pollo",
+    "Rub de la casa",
+    "Salsa BBQ"
+   ],
+   "allergens": [],
+   "portion": "Cuarto de pollo",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍗",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "perro",
+   "name": "Perro Texano",
+   "category": "ahumados",
+   "description": "Perro caliente con chorizo ahumado, cebolla crispy y salsa de la casa.",
+   "price": 20000,
+   "ingredients": [
+    "Chorizo ahumado",
+    "Pan",
+    "Cebolla crispy",
+    "Salsas"
+   ],
+   "allergens": [
+    "gluten",
+    "sulfitos",
+    "huevo"
+   ],
+   "portion": "1 perro",
+   "spicy": 1,
+   "photo": "chorizo.jpg",
+   "emoji": "🌭",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "tabla",
+   "name": "Tabla Smokehouse para Compartir",
+   "category": "ahumados",
+   "description": "Costillas, pulled pork, chorizo, papas y salsas. Para 2 a 3 personas.",
+   "price": 89000,
+   "ingredients": [
+    "Costillas",
+    "Pulled pork",
+    "Chorizo",
+    "Papas",
+    "Salsas"
+   ],
+   "allergens": [
+    "sulfitos",
+    "gluten"
+   ],
+   "portion": "2 a 3 personas",
+   "spicy": 1,
+   "photo": "ribs.jpg",
+   "emoji": "🍽️",
+   "available": true,
+   "featured": true,
+   "tags": []
+  },
+  {
+   "id": "combo-rancho",
+   "name": "Combo del Rancho",
+   "category": "combos",
+   "description": "Media tira de costillas + papas criollas + limonada de panela.",
+   "price": 52000,
+   "ingredients": [
+    "Costillas de cerdo",
+    "Papas criollas",
+    "Limonada de panela"
+   ],
+   "allergens": [],
+   "portion": "1 persona",
+   "spicy": 1,
+   "photo": "ribs.jpg",
+   "emoji": "🤠",
+   "available": true,
+   "featured": true,
+   "tags": [
+    "combo"
+   ],
+   "includes": [
+    {
+     "productId": "ribs",
+     "qty": 1
+    },
+    {
+     "productId": "papas",
+     "qty": 1
+    },
+    {
+     "productId": "limonada",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "combo-burger",
+   "name": "Combo Hamburguesa",
+   "category": "combos",
+   "description": "Hamburguesa ahumada sencilla + papas criollas + gaseosa.",
+   "price": 38000,
+   "ingredients": [
+    "Hamburguesa ahumada",
+    "Papas criollas",
+    "Gaseosa"
+   ],
+   "allergens": [
+    "gluten",
+    "lacteos",
+    "huevo"
+   ],
+   "portion": "1 persona",
+   "spicy": 1,
+   "photo": "burger.jpg",
+   "emoji": "🍔",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "combo"
+   ],
+   "includes": [
+    {
+     "productId": "burger",
+     "qty": 1
+    },
+    {
+     "productId": "papas",
+     "qty": 1
+    },
+    {
+     "productId": "gaseosa",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "combo-chorizo",
+   "name": "Combo Chorizo",
+   "category": "combos",
+   "description": "Chorizo artesanal + arepa + papas criollas + gaseosa.",
+   "price": 27000,
+   "ingredients": [
+    "Chorizo",
+    "Arepa",
+    "Papas criollas",
+    "Gaseosa"
+   ],
+   "allergens": [
+    "sulfitos"
+   ],
+   "portion": "1 persona",
+   "spicy": 1,
+   "photo": "chorizo.jpg",
+   "emoji": "🌭",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "combo"
+   ],
+   "includes": [
+    {
+     "productId": "chorizo",
+     "qty": 1
+    },
+    {
+     "productId": "papas",
+     "qty": 1
+    },
+    {
+     "productId": "gaseosa",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "combo-pulled",
+   "name": "Combo Pulled Pork",
+   "category": "combos",
+   "description": "Pulled pork en pan + coleslaw + papas criollas + gaseosa.",
+   "price": 41000,
+   "ingredients": [
+    "Pulled pork",
+    "Coleslaw",
+    "Papas criollas",
+    "Gaseosa"
+   ],
+   "allergens": [
+    "gluten",
+    "lacteos",
+    "huevo"
+   ],
+   "portion": "1 persona",
+   "spicy": 1,
+   "photo": "pulled.jpg",
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "combo"
+   ],
+   "includes": [
+    {
+     "productId": "pulled",
+     "qty": 1
+    },
+    {
+     "productId": "papas",
+     "qty": 1
+    },
+    {
+     "productId": "gaseosa",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "combo-familiar",
+   "name": "Combo Familiar",
+   "category": "combos",
+   "description": "2 hamburguesas, 1 tira de costillas, chorizo, papas para compartir y 4 gaseosas.",
+   "price": 149000,
+   "ingredients": [
+    "Hamburguesas",
+    "Costillas",
+    "Chorizo",
+    "Papas",
+    "Gaseosas"
+   ],
+   "allergens": [
+    "gluten",
+    "lacteos",
+    "huevo",
+    "sulfitos"
+   ],
+   "portion": "4 personas",
+   "spicy": 1,
+   "photo": "ribs.jpg",
+   "emoji": "👨‍👩‍👧",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "combo"
+   ],
+   "includes": [
+    {
+     "productId": "burger",
+     "qty": 2
+    },
+    {
+     "productId": "ribs",
+     "qty": 1
+    },
+    {
+     "productId": "chorizo",
+     "qty": 1
+    },
+    {
+     "productId": "papas",
+     "qty": 2
+    },
+    {
+     "productId": "gaseosa",
+     "qty": 4
+    }
+   ]
+  },
+  {
+   "id": "papas",
+   "name": "Papas Criollas",
+   "category": "acompanantes",
+   "description": "Papas criollas fritas con sal ahumada.",
+   "price": 9000,
+   "ingredients": [
+    "Papa criolla",
+    "Sal ahumada"
+   ],
+   "allergens": [],
+   "portion": "Porción",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍟",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "coleslaw",
+   "name": "Coleslaw",
+   "category": "acompanantes",
+   "description": "Ensalada de repollo cremosa, el complemento clásico del BBQ.",
+   "price": 6000,
+   "ingredients": [
+    "Repollo",
+    "Zanahoria",
+    "Mayonesa"
+   ],
+   "allergens": [
+    "huevo"
+   ],
+   "portion": "Porción",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥗",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "mazorca",
+   "name": "Mazorca a la Brasa",
+   "category": "acompanantes",
+   "description": "Mazorca asada con mantequilla y queso costeño.",
+   "price": 10000,
+   "ingredients": [
+    "Maíz",
+    "Mantequilla",
+    "Queso costeño"
+   ],
+   "allergens": [
+    "lacteos"
+   ],
+   "portion": "1 mazorca",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🌽",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "gaseosa",
+   "name": "Gaseosa 400 ml",
+   "category": "bebidas",
+   "description": "Gaseosa fría (consultar sabores).",
+   "price": 5000,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "400 ml",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥤",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "limonada",
+   "name": "Limonada de Panela",
+   "category": "bebidas",
+   "description": "Limonada natural con panela.",
+   "price": 8000,
+   "ingredients": [
+    "Limón",
+    "Panela"
+   ],
+   "allergens": [],
+   "portion": "Vaso 400 ml",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍋",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "agua",
+   "name": "Agua",
+   "category": "bebidas",
+   "description": "Botella de agua.",
+   "price": 4000,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "600 ml",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "💧",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "cerveza",
+   "name": "Cerveza",
+   "category": "bebidas",
+   "description": "Cerveza nacional bien fría. Solo mayores de 18 años.",
+   "price": 8000,
+   "ingredients": [],
+   "allergens": [
+    "gluten"
+   ],
+   "portion": "330 ml",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍺",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "solo-adultos"
+   ]
+  },
+  {
+   "id": "extra-queso",
+   "name": "Adicional queso cheddar",
+   "category": "extras",
+   "description": "Lonja extra de queso cheddar.",
+   "price": 3000,
+   "ingredients": [
+    "Queso cheddar"
+   ],
+   "allergens": [
+    "lacteos"
+   ],
+   "portion": "1 lonja",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🧀",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "extra-tocineta",
+   "name": "Adicional tocineta",
+   "category": "extras",
+   "description": "Tocineta ahumada crocante.",
+   "price": 4000,
+   "ingredients": [
+    "Tocineta"
+   ],
+   "allergens": [],
+   "portion": "Porción",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥓",
+   "available": true,
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "extra-salsa",
+   "name": "Salsa extra de la casa",
+   "category": "extras",
+   "description": "Salsa BBQ, chimichurri o picante.",
+   "price": 2000,
+   "ingredients": [],
+   "allergens": [
+    "huevo"
+   ],
+   "portion": "Porción",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🫙",
+   "available": true,
+   "featured": false,
+   "tags": []
+  }
+ ],
+ "meta": {
+  "fromPrice": 18000,
+  "comboFromPrice": 27000
+ }
+}

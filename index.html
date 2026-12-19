@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BBQ Smoke House · Saloon Texano (demo)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Sitio demo de BBQ Smoke House: carnes ahumadas estilo Austin-Texas en La Mesa, Cundinamarca. Precios y fotos de ejemplo."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23140b07'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="BBQ Smoke House · Saloon Texano (demo)"><meta property="og:description" content="Sitio demo de BBQ Smoke House: carnes ahumadas estilo Austin-Texas en La Mesa, Cundinamarca. Precios y fotos de ejemplo."><meta property="og:image" content="https://cesargonzandres.github.io/bbq-saloon-texano/ribs.jpg"><meta property="og:url" content="https://cesargonzandres.github.io/bbq-saloon-texano/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#140b07">
 <meta name="claude:search" content="Sitio de carne ahumada estilo texano con look moderno: portada con puertas de saloon que se abren al hacer scroll, vitrina a pantalla completa con transiciones de cuchilla, iris y persianas, sección de productos con cantidades y carrito, cuentas con direcciones guardadas, pagos múltiples y Choco, el asistente caniche.">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "BBQ SMOKE HOUSE", "servesCuisine": "Barbecue", "priceRange": "$$", "image": "https://cesargonzandres.github.io/bbq-saloon-texano/ribs.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Calle 4 # 1-86", "addressLocality": "La Mesa", "addressRegion": "Cundinamarca", "addressCountry": "CO"}, "openingHours": "Mo-Su 12:00-21:00", "areaServed": "La Mesa, Cundinamarca", "hasMenu": "https://cesargonzandres.github.io/bbq-saloon-texano/#productos"}</script>
 <style>
 :root{--dk:#150d08;--wood:#241510;--cream:#f2e6cc;--paper:#efe3c8;--card:#f8efdb;--ink:#1a0f08;--ac:#e4572e;--ac2:#1a0c05;--gold:#e9a93a;--df:'Alfa Slab One',serif}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}html,body{background:var(--dk)}body{font-family:Inter,system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -39,7 +40,7 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .poster .tag{position:absolute;left:-26px;top:-26px;width:104px;height:104px;border-radius:50%;background:var(--ac);color:var(--ac2);display:grid;place-items:center;text-align:center;font:.95rem/1.05 var(--df);text-transform:uppercase;transform:rotate(-12deg);border:3px dashed #1a0c0566;outline:6px solid var(--ac);outline-offset:-1px}
 .ticker{position:absolute;z-index:4;left:0;right:0;bottom:0;background:var(--ac);color:var(--ac2);overflow:hidden;white-space:nowrap;padding:12px 0;font:1rem var(--df);letter-spacing:.12em;text-transform:uppercase}
 .tk{display:inline-block;animation:tk 28s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
-.hint{position:absolute;z-index:4;right:2vw;bottom:9vh;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.7}
+.hint{position:absolute;z-index:4;right:2vw;bottom:9vh;font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.7}
 .cl *{animation:none!important}.cl .ln>span{transform:none}
 /* doors */
 #doors{position:absolute;inset:0;z-index:30;perspective:1500px;display:none;pointer-events:none}
@@ -59,7 +60,7 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .ptxt h2{font:clamp(2.4rem,5vw,5.4rem)/.94 var(--df);text-transform:uppercase;margin:1.2vh 0;letter-spacing:-.01em}
 .ptxt .ds{max-width:26em;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5;opacity:.92}
 .ptag{display:inline-block;background:var(--gold);color:var(--ac2);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:6px}
-.buy{display:flex;gap:18px;align-items:center;margin-top:3vh;flex-wrap:wrap}.buy b{font:2.1rem var(--df)}.buy small{display:block;font:500 .72rem Inter;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+.buy{display:flex;gap:18px;align-items:center;margin-top:3vh;flex-wrap:wrap}.buy b{font:2.1rem var(--df)}.buy small{display:block;font:500 .78rem Inter;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
 .lk{font-weight:600;text-decoration:underline;text-underline-offset:5px;padding:12px 4px}
 .prog{position:absolute;z-index:25;left:4vw;right:4vw;bottom:4vh;height:3px;background:#ffffff33;display:none}.prog i{display:block;height:100%;width:0;background:var(--ac)}
 .dots{position:absolute;z-index:26;right:2vw;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:4px}.dots button{width:44px;height:44px;border:0;background:none;position:relative}.dots button:after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid #fff;transition:all .3s}.dots button.on:after{background:var(--ac);border-color:var(--ac);transform:scale(1.5)}
@@ -157,29 +158,99 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 }
 @media(min-width:821px){.dots,.prog{display:flex}.prog{display:block}}
 @media(prefers-reduced-motion:reduce){.ln>span{animation-duration:.01s}.tk,#pet,.tail{animation:none}}
+/* ===== v2: horario, productos por categoría, legales, reseñas, mapa ===== */
+.skip{position:fixed;left:8px;top:-70px;z-index:200;background:var(--cream);color:var(--ink);padding:12px 16px;border-radius:8px;font-weight:700}.skip:focus{top:8px}
+.st{display:inline-flex;align-items:center;gap:9px;font-size:.84rem;font-weight:600;padding:7px 14px;border:1px solid #f2e6cc44;border-radius:30px;margin:0 0 2.2vh;background:#150d0888}
+.st i{width:9px;height:9px;border-radius:50%;background:#6bbf59;box-shadow:0 0 0 4px #6bbf5933;flex:none}.st.off i{background:var(--ac);box-shadow:0 0 0 4px #e4572e33}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;position:sticky;top:68px;z-index:6;padding:10px 0;background:linear-gradient(var(--paper) 75%,#efe3c800)}
+.cats a{border:2px solid var(--ink);border-radius:40px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:.9rem;background:var(--card);color:var(--ink)}.cats a:hover{background:var(--ink);color:var(--cream)}
+.cat{scroll-margin-top:130px}.ct{font:clamp(1.7rem,3.6vw,2.6rem)/1 var(--df);text-transform:uppercase;margin:30px 0 16px}
+.ct small{font:500 .9rem Inter;text-transform:none;opacity:.7;margin-left:10px}
+.pc img,.poster img,.pimg img{height:auto}.pimg img{height:100%}
+.pc .inc{font-size:.86rem;line-height:1.4;color:#4a2c18}
+.pc .meta{font-size:.8rem;opacity:.85;line-height:1.4}
+.pc .ph{aspect-ratio:4/3;display:grid;place-items:center;font-size:4.2rem;background:radial-gradient(circle at 50% 40%,#4a2c1a,#1a0f08);border-bottom:2px solid var(--ink)}
+.pc.sold{opacity:.6}
+.szs{border:0;padding:0;margin:2px 0 0;display:flex;gap:6px;flex-wrap:wrap}.szs label{position:relative;cursor:pointer}.szs input{position:absolute;opacity:0;inset:0}
+.szs span{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--ink);border-radius:30px;padding:0 14px;font-size:.84rem;font-weight:600}.szs input:checked+span{background:var(--ink);color:var(--cream)}.szs input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.info,.warn{font-size:.9rem;line-height:1.45;border-radius:10px;padding:10px 12px;margin:10px 0}.info{background:#2a1b12;border:1px solid #4a3c32}.warn{background:#3a1d10;border:1px solid var(--ac);color:#ffd9c9}
+.up{margin-top:18px}.up h3{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}.up .chips{padding:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin-top:14px;text-transform:none;letter-spacing:0}.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ac)}.chk a{color:var(--gold)}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid #25d36688;border-radius:40px;text-decoration:none;font-weight:600;margin-top:8px;color:#9ff0bd}
+/* reseñas */
+#resenas{background:var(--wood);padding:90px 4vw;position:relative}
+#resenas h2{font:clamp(2.2rem,5vw,4.2rem)/.95 var(--df);text-transform:uppercase}
+.sample{display:inline-block;margin:14px 0 28px;background:var(--gold);color:var(--ac2);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:30px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.rv figure{background:#2d1c13;border:1px solid #4a3322;border-radius:10px;padding:22px}.rv .s{color:var(--gold);letter-spacing:.2em;font-size:1.1rem}.rv blockquote{margin:10px 0 14px;line-height:1.55;font-size:1.02rem}.rv figcaption{font-size:.85rem;opacity:.75}
+/* visita: mapa y acciones */
+.mapw{max-width:1000px;margin:0 0 34px;border:2px solid #f2e6cc33;border-radius:12px;overflow:hidden;background:#1b1612}
+.mapw iframe{display:block;width:100%;height:clamp(240px,38vh,360px);border:0;filter:grayscale(.25) contrast(1.05)}
+.acts2{display:flex;gap:12px;flex-wrap:wrap}
+/* pie y legales */
+.foot{background:#0d0805;padding:34px 4vw 120px;font-size:.9rem;line-height:1.6}.foot nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:12px}.foot nav a{padding:12px 0;font-weight:600}.foot p{opacity:.75;max-width:60em}
+.legal{background:var(--paper);color:var(--ink);padding:70px 4vw}.legal h2{font:clamp(1.8rem,4vw,3rem)/1 var(--df);text-transform:uppercase;margin-bottom:10px}.legal .bor{background:#fff3cf;border:1px dashed #9b3a18;padding:10px 14px;border-radius:8px;font-size:.9rem;margin:14px 0 24px;max-width:60em}
+.legal details{border:2px solid var(--ink);border-radius:8px;background:var(--card);margin:12px 0;max-width:60em}.legal summary{font:1.15rem var(--df);text-transform:uppercase;padding:16px 18px;cursor:pointer;min-height:44px}
+.legal .tx{padding:0 18px 18px;line-height:1.6;font-size:.96rem}.legal .tx h3{font-size:1rem;margin:14px 0 4px}.legal .tx ul{padding-left:20px}
+#productos,#resenas,#legal,#visita{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(max-width:820px){
+ .cats{top:60px;flex-wrap:nowrap;overflow-x:auto;margin-right:-5vw;padding-right:5vw;scrollbar-width:none}.cats a{white-space:nowrap;flex:none}
+ #pet{bottom:14px;right:8px;width:58px;height:58px}#pet .pb{display:none}
+ .buy{padding-right:0}.st{font-size:.78rem}
+ #productos{padding-bottom:130px}
+ .ct small{display:block;margin:6px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span{animation:none;transform:none}.tk,#pet,.tail,.eyeL,.eyeR{animation:none}#dr,#dr.open,#sh,#sh.on,#chat.open{transition:none}.mg{animation:none}.cta,.nv a:after{transition:none}}
+@media(max-width:820px) and (max-height:700px){.poster{display:none}.hin{bottom:12vh}}
+body:has(#dr.open) .demo{display:none!important}
 </style></head><body>
-<header class="top" id="top"><a class="logo" href="#inicio">BBQ Smoke House</a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#visita">Visítanos</a></nav>
-<div class="hb2"><button class="btn-o" id="acc" data-act="account">Entrar</button><button id="fab" data-act="cart" aria-label="Abrir pedido">Pedido <b id="cn">0</b></button></div></header>
+<a class="skip" href="#productos">Ir a los productos</a>
+<header class="top" id="top"><a class="logo" href="#inicio">BBQ Smoke House</a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
+<div class="hb2"><button class="btn-o" id="acc" data-act="account" aria-label="Mi cuenta">Entrar</button><button id="fab" data-act="cart" aria-label="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button></div></header>
 <main id="inicio"><div class="track" id="track"><div class="stage" id="stage">
-<section class="scene" id="hero"><canvas id="emb1" aria-hidden="true"></canvas>
+<section class="scene" id="hero" aria-label="Portada"><canvas id="emb1" aria-hidden="true"></canvas>
  <div class="hb" id="hb"><div class="hin"><p class="eyebrow">★ Texas BBQ · La Mesa, Cundinamarca</p>
+ <p class="st st-live"><i></i><span>Consultando horario…</span></p>
  <h1 class="hl"><span class="ln" style="--i:0"><span>Humo</span></span><span class="ln" style="--i:1"><span>lento.</span></span><span class="ln" style="--i:2"><span>Sabor</span></span><span class="ln" style="--i:3"><span><em>serio.</em></span></span></h1>
- <p class="lead">Como se hace en Austin: leña, humo y mucha paciencia. Hamburguesas, chorizos, pulled pork y costillas BBQ. Domicilio gratis en La Mesa.</p>
+ <p class="lead" id="lead">Como se hace en Austin: leña, humo y mucha paciencia. Hamburguesas, chorizos, pulled pork y costillas BBQ. Domicilio gratis en La Mesa.</p>
  <div class="acts"><button class="cta" data-goto="1">Ver el menú ↓</button><a class="pill" href="#productos">Armar mi pedido →</a></div></div>
- <div class="poster"><span class="tag">Austin<br>style</span><img src="ribs.jpg" alt="Costillas BBQ ahumadas"><p>Costillas BBQ · desde $18.000 el combo del rancho</p></div>
- <div class="hint">Scroll</div>
- <div class="ticker"><div class="tk">★ TEXAS BBQ ★ DOMICILIO GRATIS EN LA MESA ★ DE 12 P.M. A 9 P.M. ★ HAMBURGUESAS ★ CHORIZOS ★ PULLED PORK ★ COSTILLAS BBQ ★ TEXAS BBQ ★ DOMICILIO GRATIS EN LA MESA ★ DE 12 P.M. A 9 P.M. ★ HAMBURGUESAS ★ CHORIZOS ★ PULLED PORK ★ COSTILLAS BBQ </div></div></div></section>
+ <div class="poster"><span class="tag">Austin<br>style</span><img src="ribs.jpg" alt="Combo del Rancho: costillas BBQ ahumadas" width="800" height="600"><p id="posterCap">Combo del Rancho · costillas + papas + limonada</p></div>
+ <div class="hint" aria-hidden="true">Scroll</div>
+ <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div></div></section>
 <div id="doors"><div class="door l"><div class="in" id="dl"></div></div><div class="door r"><div class="in" id="dr2"></div></div></div>
 <div id="scenes"></div>
 <div id="fxb"></div><div id="blade"></div><div id="ring"></div>
-<div class="prog" id="prg"><i id="pg"></i></div><div class="dots" id="dots" role="group" aria-label="Elegir producto"></div>
+<div class="prog" id="prg" aria-hidden="true"><i id="pg"></i></div><div class="dots" id="dots" role="group" aria-label="Elegir producto"></div>
 </div></div>
-<section id="productos" aria-label="Productos"><p class="eyebrow" style="margin-bottom:14px">★ La carta del rancho ★</p><h2>Arma tu pedido</h2><p class="sub">Elige cuántos quieres de cada uno y agrégalos. Domicilio gratis en La Mesa, todos los días de 12 p.m. a 9 p.m. Precios de referencia.</p>
-<div class="pl"><div class="pg4" id="pg4"></div><aside class="mini" id="mini" aria-label="Resumen de tu pedido"></aside></div>
-<p class="note">Los precios son de referencia para esta maqueta y cambiarán al publicar el sitio.</p></section>
-<section id="visita"><canvas id="emb2" aria-hidden="true"></canvas><div class="in"><h2>Pide<br><em>hoy.</em></h2>
-<div class="cols"><div><h4>Domicilio</h4><p>Gratis en La Mesa. También puedes recoger.</p></div><div><h4>Dirección</h4><p>Calle 4 # 1-86, frente al Condominio Altavista, a 60 m del Parque Macadamia.</p></div><div><h4>Horario</h4><p>Todos los días<br>12:00 p.m. a 9:00 p.m.</p></div></div>
-<a class="cta" href="#productos">Armar mi pedido →</a></div></section></main>
+<section id="productos" aria-labelledby="ph2"><p class="eyebrow" style="margin-bottom:14px">★ La carta del rancho ★</p><h2 id="ph2">Arma tu pedido</h2><p class="sub" id="psub">Combos, ahumados, acompañantes y bebidas. Domicilio gratis en La Mesa. Precios de referencia.</p>
+<nav class="cats" id="cats" aria-label="Categorías del menú"></nav>
+<div class="pl"><div id="pg4"></div><aside class="mini" id="mini" aria-label="Resumen de tu pedido"></aside></div>
+<p class="note">Los precios y porciones son de referencia para esta maqueta y cambiarán al publicar el sitio.</p></section>
+<section id="resenas" aria-labelledby="rh2"><p class="eyebrow">★ Prueba social ★</p><h2 id="rh2">Lo que dice la gente</h2><p class="sample">Ejemplos de maqueta · no son reseñas reales</p>
+<div class="rv"><figure><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Las costillas se caen del hueso y el humo se siente de verdad. Pedí el combo y llegó caliente.”</blockquote><figcaption>Cliente de ejemplo · reseña de muestra</figcaption></figure>
+<figure><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El pulled pork con coleslaw, de lo mejor que he probado en La Mesa. Domicilio rápido.”</blockquote><figcaption>Cliente de ejemplo · reseña de muestra</figcaption></figure>
+<figure><div class="s" aria-label="4 de 5 estrellas">★★★★☆</div><blockquote>“El chorizo con chimichurri es adictivo. Ideal para compartir un domingo con la familia.”</blockquote><figcaption>Cliente de ejemplo · reseña de muestra</figcaption></figure></div>
+<p class="note" style="color:var(--cream)">Aquí irán reseñas, fotos de clientes y el enlace a Instagram y Google cuando el negocio las tenga.</p></section>
+<section id="visita" aria-labelledby="vh2"><canvas id="emb2" aria-hidden="true"></canvas><div class="in"><h2 id="vh2">Pide<br><em>hoy.</em></h2>
+<p class="st st-live"><i></i><span>Consultando horario…</span></p>
+<div class="cols"><div><h4>Domicilio</h4><p id="vdel">Gratis en La Mesa. También puedes recoger.</p></div><div><h4>Dirección</h4><p>Calle 4 # 1-86, frente al Condominio Altavista, a 60 m del Parque Macadamia.</p></div><div><h4>Horario</h4><p>Todos los días<br>12:00 p. m. a 9:00 p. m.</p></div></div>
+<div class="mapw"><iframe title="Mapa: BBQ Smoke House, Calle 4 # 1-86, La Mesa, Cundinamarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%204%20%23%201-86%2C%20La%20Mesa%2C%20Cundinamarca&amp;z=16&amp;output=embed"></iframe></div>
+<div class="acts2"><a class="cta" href="#productos">Armar mi pedido →</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+4+%23+1-86%2C+La+Mesa%2C+Cundinamarca">Cómo llegar</a><a class="pill" id="waV" target="_blank" rel="noopener" href="https://wa.me/573000000000">Escríbenos por WhatsApp</a></div></div></section>
+<section id="legal" class="legal" aria-labelledby="lh2"><h2 id="lh2">Información legal</h2>
+<p class="bor"><b>Borrador de demostración.</b> Estos textos son una base para la maqueta y deben ser revisados por un abogado antes de publicar el sitio de verdad.</p>
+<details id="privacidad"><summary>Política de tratamiento de datos personales</summary><div class="tx">
+<p>En cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013 (habeas data), BBQ SMOKE HOUSE, ubicado en Calle 4 # 1-86, La Mesa, Cundinamarca, es responsable del tratamiento de tus datos personales.</p>
+<h3>Qué datos recogemos</h3><ul><li>Nombre, celular, correo (opcional) y direcciones de entrega.</li><li>El contenido de tus pedidos y notas.</li></ul>
+<h3>Para qué los usamos</h3><ul><li>Preparar, entregar y confirmar tus pedidos y avisarte de su estado.</li><li>Atender tus preguntas, reclamos y solicitudes.</li><li>Con tu autorización expresa, enviarte promociones (puedes retirarla cuando quieras).</li></ul>
+<h3>Tus derechos</h3><p>Puedes conocer, actualizar, rectificar y suprimir tus datos, revocar la autorización y consultar el uso que les damos, escribiéndonos por WhatsApp o al correo de contacto del negocio (por definir). Atendemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles. También puedes acudir a la Superintendencia de Industria y Comercio.</p>
+<h3>Esta maqueta</h3><p>En esta versión de demostración tus datos se guardan solo en tu navegador y no se envían a terceros.</p></div></details>
+<details id="terminos"><summary>Términos y condiciones</summary><div class="tx">
+<ul><li>Los precios están en pesos colombianos (COP). En esta maqueta son de referencia.</li><li>Atendemos todos los días de 12:00 p. m. a 9:00 p. m. (hora de Colombia). Fuera de horario puedes dejar tu pedido y lo preparamos al abrir.</li><li>Domicilio gratis solo dentro de La Mesa, Cundinamarca. El tiempo estimado es de 35 a 50 minutos y puede variar por clima o alta demanda.</li><li>Un pedido queda confirmado cuando el restaurante te lo confirma por WhatsApp o llamada.</li><li>Medios de pago: efectivo, transferencia, Nequi y, cuando estén activos, Wompi y Mercado Pago. En la maqueta no se cobra nada.</li><li>Las bebidas alcohólicas son solo para mayores de 18 años.</li><li>Informa tus alergias en las notas del pedido; no podemos garantizar ausencia total de trazas.</li></ul></div></details>
+<details id="devoluciones"><summary>Cambios y devoluciones</summary><div class="tx">
+<p>Por ser alimentos preparados, perecederos, no aplica el derecho de retracto (Ley 1480 de 2011, Estatuto del Consumidor). Aun así respondemos si algo sale mal:</p>
+<ul><li>Si tu pedido llega incompleto, equivocado o en mal estado, avísanos por WhatsApp dentro de la primera hora con una foto.</li><li>Lo reponemos o devolvemos el valor del producto afectado.</li><li>Si cancelas antes de que empecemos a prepararlo, no hay cobro.</li></ul></div></details></section>
+</main>
+<footer class="foot"><nav aria-label="Información legal"><a href="#privacidad">Política de datos</a><a href="#terminos">Términos</a><a href="#devoluciones">Cambios y devoluciones</a></nav><p>BBQ SMOKE HOUSE · Calle 4 # 1-86, La Mesa, Cundinamarca · Sitio de demostración: precios, fotos y reseñas son de ejemplo.</p></footer>
 <button id="mbar" data-act="cart" hidden></button>
 <button id="pet" aria-label="Hablar con Choco, el asistente de la casa"><span class="dog" id="dogA"></span><span class="pb" id="pb">¡Hola! Soy Choco 🐶</span></button>
 <section id="chat" role="dialog" aria-label="Chat con Choco" hidden>
@@ -189,26 +260,57 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
  <small class="cs">Asistente de demostración. Solo responde sobre el menú, pedidos, horarios, domicilio y pagos.</small></section>
 <div id="sh"></div>
 <aside id="dr" role="dialog" aria-modal="true" aria-label="Tu pedido"></aside>
+<script src="bbq-orders.js"></script>
 <script>
 'use strict';
-const P=[{t:'Ahumada 8 h',n:'Hamburguesa Ahumada',d:'Carne ahumada 8 horas, cheddar fundido, tocineta y salsa BBQ de la casa.',p:28000,img:'burger.jpg',op:'50% 8%'},
-{t:'Leña de la casa',n:'Chorizo Artesanal',d:'Receta de la casa, ahumado en leña y servido con chimichurri.',p:18000,img:'chorizo.jpg',op:'50% 40%'},
-{t:'12 h de humo',n:'Pulled Pork',d:'Cerdo deshebrado tras 12 horas de cocción lenta, en pan brioche con pepinillos.',p:32000,img:'pulled.jpg',op:'50% 35%'},
-{t:'Estilo Texas',n:'Costillas BBQ',d:'Media tira glaseada que se cae del hueso. Para compartir, o no.',p:45000,img:'ribs.jpg',op:'50% 40%'}];
-const IMPO=0.08; // impoconsumo incluido en el precio. 0 = no mostrar. Confirmar con contador.
+const MENU0={"schema":"bbq-menu/1","version":1,"updatedAt":"2026-12-19","notice":"DEMO: precios, porciones y combos son de ejemplo; el dueño debe confirmarlos.","business":{"name":"BBQ SMOKE HOUSE","tagline":"Ahumados estilo Austin, Texas","city":"La Mesa","region":"Cundinamarca","country":"CO","address":"Calle 4 # 1-86, La Mesa, Cundinamarca (frente al Condominio Altavista, a 60 m del Parque Macadamia)","whatsapp":"573000000000","whatsappIsPlaceholder":true,"hours":{"timezone":"America/Bogota","open":"12:00","close":"21:00","days":[0,1,2,3,4,5,6]}},"rules":{"currency":"COP","impoconsumoRate":0.08,"impoconsumoIncluded":true,"impoconsumoConfirmed":false,"delivery":{"zone":"La Mesa","fee":0,"outsideZone":"not_served","etaMinutes":[35,50]},"minOrder":0},"payments":[{"id":"cash","label":"Efectivo (contraentrega / al recoger)","enabled":true,"online":false},{"id":"transfer","label":"Transferencia (Nequi / Bancolombia)","enabled":true,"online":false},{"id":"nequi","label":"Nequi","enabled":true,"online":false},{"id":"wompi","label":"Wompi (tarjeta, PSE)","enabled":true,"online":true,"demo":true},{"id":"mercadopago","label":"Mercado Pago","enabled":true,"online":true,"demo":true}],"categories":[{"id":"combos","name":"Combos","order":1},{"id":"ahumados","name":"Ahumados","order":2},{"id":"acompanantes","name":"Acompañantes","order":3},{"id":"bebidas","name":"Bebidas","order":4},{"id":"extras","name":"Adicionales","order":5}],"products":[{"id":"burger","name":"Hamburguesa Ahumada","category":"ahumados","description":"Carne ahumada 8 h, queso cheddar y salsa BBQ de la casa.","price":28000,"ingredients":["Carne de res ahumada","Queso cheddar","Pan brioche","Salsa BBQ","Pepinillos"],"allergens":["gluten","lacteos","huevo"],"portion":"Sencilla 180 g","spicy":1,"photo":"burger.jpg","emoji":"🍔","available":true,"featured":true,"tags":["mas-vendido"],"sizes":[{"id":"sencilla","label":"Sencilla (180 g)","price":28000},{"id":"doble","label":"Doble (360 g)","price":38000}]},{"id":"chorizo","name":"Chorizo Artesanal","category":"ahumados","description":"Receta de la casa, ahumado en leña, con arepa y chimichurri.","price":18000,"ingredients":["Cerdo","Especias","Arepa","Chimichurri"],"allergens":["sulfitos"],"portion":"1 chorizo · 150 g","spicy":1,"photo":"chorizo.jpg","emoji":"🌭","available":true,"featured":false,"tags":[]},{"id":"pulled","name":"Pulled Pork","category":"ahumados","description":"Cerdo deshebrado, cocción lenta 12 h, en pan brioche con coleslaw.","price":32000,"ingredients":["Cerdo","Rub de la casa","Pan brioche","Coleslaw","Salsa BBQ"],"allergens":["gluten","lacteos","huevo"],"portion":"200 g de cerdo","spicy":1,"photo":"pulled.jpg","emoji":"🥩","available":true,"featured":false,"tags":[]},{"id":"ribs","name":"Costillas BBQ","category":"ahumados","description":"Costillas de cerdo glaseadas que se caen del hueso, ahumadas 6 h.","price":45000,"ingredients":["Costillas de cerdo","Rub de la casa","Glaseado BBQ"],"allergens":[],"portion":"Media tira · ~450 g","spicy":1,"photo":"ribs.jpg","emoji":"🍖","available":true,"featured":true,"tags":[],"sizes":[{"id":"media","label":"Media tira (~450 g)","price":45000},{"id":"completa","label":"Tira completa (~900 g)","price":82000}]},{"id":"brisket","name":"Brisket Ahumado","category":"ahumados","description":"Pecho de res ahumado 12 h, cortado al momento, con pan y encurtidos.","price":38000,"ingredients":["Pecho de res","Rub de pimienta y sal","Pan","Encurtidos"],"allergens":["gluten"],"portion":"200 g","spicy":0,"photo":null,"emoji":"🥩","available":true,"featured":false,"tags":[]},{"id":"pollo","name":"Pollo Ahumado","category":"ahumados","description":"Cuarto de pollo ahumado en leña, jugoso, con salsa BBQ.","price":26000,"ingredients":["Pollo","Rub de la casa","Salsa BBQ"],"allergens":[],"portion":"Cuarto de pollo","spicy":0,"photo":null,"emoji":"🍗","available":true,"featured":false,"tags":[]},{"id":"perro","name":"Perro Texano","category":"ahumados","description":"Perro caliente con chorizo ahumado, cebolla crispy y salsa de la casa.","price":20000,"ingredients":["Chorizo ahumado","Pan","Cebolla crispy","Salsas"],"allergens":["gluten","sulfitos","huevo"],"portion":"1 perro","spicy":1,"photo":"chorizo.jpg","emoji":"🌭","available":true,"featured":false,"tags":[]},{"id":"tabla","name":"Tabla Smokehouse para Compartir","category":"ahumados","description":"Costillas, pulled pork, chorizo, papas y salsas. Para 2 a 3 personas.","price":89000,"ingredients":["Costillas","Pulled pork","Chorizo","Papas","Salsas"],"allergens":["sulfitos","gluten"],"portion":"2 a 3 personas","spicy":1,"photo":"ribs.jpg","emoji":"🍽️","available":true,"featured":true,"tags":[]},{"id":"combo-rancho","name":"Combo del Rancho","category":"combos","description":"Media tira de costillas + papas criollas + limonada de panela.","price":52000,"ingredients":["Costillas de cerdo","Papas criollas","Limonada de panela"],"allergens":[],"portion":"1 persona","spicy":1,"photo":"ribs.jpg","emoji":"🤠","available":true,"featured":true,"tags":["combo"],"includes":[{"productId":"ribs","qty":1},{"productId":"papas","qty":1},{"productId":"limonada","qty":1}]},{"id":"combo-burger","name":"Combo Hamburguesa","category":"combos","description":"Hamburguesa ahumada sencilla + papas criollas + gaseosa.","price":38000,"ingredients":["Hamburguesa ahumada","Papas criollas","Gaseosa"],"allergens":["gluten","lacteos","huevo"],"portion":"1 persona","spicy":1,"photo":"burger.jpg","emoji":"🍔","available":true,"featured":false,"tags":["combo"],"includes":[{"productId":"burger","qty":1},{"productId":"papas","qty":1},{"productId":"gaseosa","qty":1}]},{"id":"combo-chorizo","name":"Combo Chorizo","category":"combos","description":"Chorizo artesanal + arepa + papas criollas + gaseosa.","price":27000,"ingredients":["Chorizo","Arepa","Papas criollas","Gaseosa"],"allergens":["sulfitos"],"portion":"1 persona","spicy":1,"photo":"chorizo.jpg","emoji":"🌭","available":true,"featured":false,"tags":["combo"],"includes":[{"productId":"chorizo","qty":1},{"productId":"papas","qty":1},{"productId":"gaseosa","qty":1}]},{"id":"combo-pulled","name":"Combo Pulled Pork","category":"combos","description":"Pulled pork en pan + coleslaw + papas criollas + gaseosa.","price":41000,"ingredients":["Pulled pork","Coleslaw","Papas criollas","Gaseosa"],"allergens":["gluten","lacteos","huevo"],"portion":"1 persona","spicy":1,"photo":"pulled.jpg","emoji":"🥩","available":true,"featured":false,"tags":["combo"],"includes":[{"productId":"pulled","qty":1},{"productId":"papas","qty":1},{"productId":"gaseosa","qty":1}]},{"id":"combo-familiar","name":"Combo Familiar","category":"combos","description":"2 hamburguesas, 1 tira de costillas, chorizo, papas para compartir y 4 gaseosas.","price":149000,"ingredients":["Hamburguesas","Costillas","Chorizo","Papas","Gaseosas"],"allergens":["gluten","lacteos","huevo","sulfitos"],"portion":"4 personas","spicy":1,"photo":"ribs.jpg","emoji":"👨‍👩‍👧","available":true,"featured":false,"tags":["combo"],"includes":[{"productId":"burger","qty":2},{"productId":"ribs","qty":1},{"productId":"chorizo","qty":1},{"productId":"papas","qty":2},{"productId":"gaseosa","qty":4}]},{"id":"papas","name":"Papas Criollas","category":"acompanantes","description":"Papas criollas fritas con sal ahumada.","price":9000,"ingredients":["Papa criolla","Sal ahumada"],"allergens":[],"portion":"Porción","spicy":0,"photo":null,"emoji":"🍟","available":true,"featured":false,"tags":[]},{"id":"coleslaw","name":"Coleslaw","category":"acompanantes","description":"Ensalada de repollo cremosa, el complemento clásico del BBQ.","price":6000,"ingredients":["Repollo","Zanahoria","Mayonesa"],"allergens":["huevo"],"portion":"Porción","spicy":0,"photo":null,"emoji":"🥗","available":true,"featured":false,"tags":[]},{"id":"mazorca","name":"Mazorca a la Brasa","category":"acompanantes","description":"Mazorca asada con mantequilla y queso costeño.","price":10000,"ingredients":["Maíz","Mantequilla","Queso costeño"],"allergens":["lacteos"],"portion":"1 mazorca","spicy":0,"photo":null,"emoji":"🌽","available":true,"featured":false,"tags":[]},{"id":"gaseosa","name":"Gaseosa 400 ml","category":"bebidas","description":"Gaseosa fría (consultar sabores).","price":5000,"ingredients":[],"allergens":[],"portion":"400 ml","spicy":0,"photo":null,"emoji":"🥤","available":true,"featured":false,"tags":[]},{"id":"limonada","name":"Limonada de Panela","category":"bebidas","description":"Limonada natural con panela.","price":8000,"ingredients":["Limón","Panela"],"allergens":[],"portion":"Vaso 400 ml","spicy":0,"photo":null,"emoji":"🍋","available":true,"featured":false,"tags":[]},{"id":"agua","name":"Agua","category":"bebidas","description":"Botella de agua.","price":4000,"ingredients":[],"allergens":[],"portion":"600 ml","spicy":0,"photo":null,"emoji":"💧","available":true,"featured":false,"tags":[]},{"id":"cerveza","name":"Cerveza","category":"bebidas","description":"Cerveza nacional bien fría. Solo mayores de 18 años.","price":8000,"ingredients":[],"allergens":["gluten"],"portion":"330 ml","spicy":0,"photo":null,"emoji":"🍺","available":true,"featured":false,"tags":["solo-adultos"]},{"id":"extra-queso","name":"Adicional queso cheddar","category":"extras","description":"Lonja extra de queso cheddar.","price":3000,"ingredients":["Queso cheddar"],"allergens":["lacteos"],"portion":"1 lonja","spicy":0,"photo":null,"emoji":"🧀","available":true,"featured":false,"tags":[]},{"id":"extra-tocineta","name":"Adicional tocineta","category":"extras","description":"Tocineta ahumada crocante.","price":4000,"ingredients":["Tocineta"],"allergens":[],"portion":"Porción","spicy":0,"photo":null,"emoji":"🥓","available":true,"featured":false,"tags":[]},{"id":"extra-salsa","name":"Salsa extra de la casa","category":"extras","description":"Salsa BBQ, chimichurri o picante.","price":2000,"ingredients":[],"allergens":["huevo"],"portion":"Porción","spicy":0,"photo":null,"emoji":"🫙","available":true,"featured":false,"tags":[]}],"meta":{"fromPrice":18000,"comboFromPrice":27000}};
+let MENU=MENU0,PR={};
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOW=REDUCED||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2||innerWidth<820||!!(navigator.connection&&navigator.connection.saveData);
+function indexMenu(){PR={};MENU.products.forEach(p=>PR[p.id]=p)}indexMenu();
+const SIZE_OF=(p,sid)=>p.sizes?(p.sizes.find(s=>s.id===sid)||p.sizes[0]):null;
+const priceOf=(p,sid)=>{const s=SIZE_OF(p,sid);return s?s.price:p.price};
+const defSize=p=>p.sizes?p.sizes[0].id:null;
+const isAv=p=>p&&p.available&&(p.includes||[]).every(c=>PR[c.productId]&&PR[c.productId].available);
+const TAGL={burger:'Ahumada 8 h',chorizo:'Leña de la casa',pulled:'12 h de humo',ribs:'Estilo Texas'};
+const OPOS={burger:'50% 8%',chorizo:'50% 40%',pulled:'50% 35%',ribs:'50% 40%'};
+const P=['burger','chorizo','pulled','ribs'].map(id=>PR[id]).map(p=>({id:p.id,t:TAGL[p.id]||p.portion,n:p.name,d:p.description,img:p.photo,op:OPOS[p.id]||'50% 40%'}));
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x),cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BIZ=()=>MENU.business,RUL=()=>MENU.rules;
+/* ---------- horario (hora de Colombia) ---------- */
+const hm=t=>+t.slice(0,2)*60+ +t.slice(3);
+const f12=t=>{let h=+t.slice(0,2);const m=t.slice(3),s=h>=12?'p. m.':'a. m.';h=h%12||12;return h+(m==='00'?'':':'+m)+' '+s};
+function openState(){const h=BIZ().hours,d=new Date(Date.now()-5*36e5),day=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes(),inDay=h.days.includes(day);
+ if(inDay&&m>=hm(h.open)&&m<hm(h.close))return {open:true,txt:'Abierto ahora · cerramos a las '+f12(h.close)};
+ if(inDay&&m<hm(h.open))return {open:false,txt:'Cerrado · abrimos hoy a las '+f12(h.open)};
+ return {open:false,txt:'Cerrado · abrimos mañana a las '+f12(h.open)}}
+function paintState(){const s=openState();document.querySelectorAll('.st-live').forEach(e=>{e.classList.toggle('off',!s.open);e.querySelector('span').textContent=s.txt})}
+/* ---------- WhatsApp ---------- */
+const waLink=t=>'https://wa.me/'+BIZ().whatsapp+'?text='+encodeURIComponent(t||'Hola, quiero hacer un pedido');
+/* ---------- portada dinámica (antes de clonar las puertas) ---------- */
+function paintHero(){const eta=RUL().delivery.etaMinutes,rancho=PR['combo-rancho'];
+ if(rancho)$('#posterCap').textContent='Combo del Rancho · '+cop(rancho.price)+' · costillas + papas + limonada';
+ const it=['TEXAS BBQ','DOMICILIO GRATIS EN LA MESA','COMBOS DESDE '+cop(MENU.meta.comboFromPrice),f12(BIZ().hours.open).toUpperCase()+' A '+f12(BIZ().hours.close).toUpperCase(),'HAMBURGUESAS','CHORIZOS','PULLED PORK','COSTILLAS BBQ'];
+ const s='★ '+it.join(' ★ ')+' ★ ';$('#tk').textContent=s+s;
+ $('#lead').textContent='Como se hace en Austin: leña, humo y mucha paciencia. Combos desde '+cop(MENU.meta.comboFromPrice)+'. Domicilio gratis en La Mesa, llegamos en unos '+eta[0]+'–'+eta[1]+' minutos.';
+ $('#vdel').textContent='Gratis en La Mesa, en unos '+eta[0]+'–'+eta[1]+' min. También puedes recoger. Fuera de La Mesa, escríbenos para confirmar.';
+ $('#waV').href=waLink();
+ $('#psub').textContent='Combos, ahumados, acompañantes y bebidas. Domicilio gratis en La Mesa (≈'+eta[0]+'–'+eta[1]+' min). Precios de referencia.'}
+paintHero();paintState();setInterval(paintState,60000);
 /* ---------- almacenamiento (navegador) ---------- */
 const mem={};const st={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
-/* ---------- carrito ---------- */
-const cart={};const qtyOf=i=>cart[i]||0;
-const lines=()=>Object.entries(cart).filter(x=>x[1]>0).map(([i,q])=>({i:+i,q,p:P[i]}));
-const money=()=>{const sub=lines().reduce((a,l)=>a+l.p.p*l.q,0);const tax=IMPO>0?Math.round(sub-sub/(1+IMPO)):0;return {sub,tax,del:0,tot:sub,n:lines().reduce((a,l)=>a+l.q,0)}};
-function setQ(i,q){cart[i]=cl(q,0,20);refresh()}
-function addQ(i,d){setQ(i,qtyOf(i)+d)}
+/* ---------- carrito (clave "id" o "id:tamaño") ---------- */
+const cart={};const keyOf=(id,sid)=>sid?id+':'+sid:id;const qtyOf=k=>cart[k]||0;
+function lineOf(k,q){const [id,sid]=k.split(':'),p=PR[id];if(!p)return null;const s=SIZE_OF(p,sid);return {k,id,sid:s?s.id:null,q,p,price:s?s.price:p.price,name:p.name+(s?' · '+s.label:'')}}
+const lines=()=>Object.entries(cart).filter(x=>x[1]>0).map(([k,q])=>lineOf(k,q)).filter(l=>l&&isAv(l.p));
+const money=()=>{const L=lines(),sub=L.reduce((a,l)=>a+l.price*l.q,0),r=RUL().impoconsumoRate;return {sub,tax:Math.round(sub-sub/(1+r)),del:0,tot:sub,n:L.reduce((a,l)=>a+l.q,0)}};
+function setQ(k,q){cart[k]=cl(q,0,20);refresh()}
+function addQ(k,d){setQ(k,qtyOf(k)+d)}
 function refresh(){const m=money();$('#cn').textContent=m.n;
- const b=$('#mbar');b.hidden=!(m.n>0&&!drawerOpen);b.textContent='Ver pedido · '+m.n+(m.n===1?' producto':' productos')+' · '+cop(m.tot)+' →';
+ const b=$('#mbar');b.hidden=!(m.n>0&&!drawerOpen);b.textContent='Ver pedido · '+m.n+' · '+cop(m.tot)+' →';
  renderMini();if(drawerOpen)drawer()}
+
 /* ---------- cuentas ---------- */
 const users=()=>st.get('bbq_users')||{};const saveUsers=u=>st.set('bbq_users',u);
 let ses=st.get('bbq_ses');const me=()=>ses&&users()[ses]||null;
@@ -221,15 +323,16 @@ const startOf=k=>k===0?S0:S0+HOLD+(k-1)*(HOLD+TR)+0; // inicio de la transición
 const holdStart=k=>k===0?S0:startOf(k)+TR;
 const TOTAL=S0+HOLD+3*(TR+HOLD);
 track.style.height=(TOTAL+100)+'vh';
-scenesEl.innerHTML=P.map((p,i)=>'<section class="scene pr" data-k="'+i+'" style="z-index:'+(2+i*2)+'"><div class="pimg"><img src="'+p.img+'" alt="'+esc(p.n)+'" style="object-position:'+p.op+'"></div><div class="ptxt"><span class="ptag">'+esc(p.t)+'</span><div class="idx">0'+(i+1)+'<span> / 04</span></div><h2>'+esc(p.n)+'</h2><p class="ds">'+esc(p.d)+'</p><div class="buy"><div><small>Precio de referencia</small><b>'+cop(p.p)+'</b></div><button class="cta" data-add="'+i+'">Agregar al pedido</button><a class="lk" href="#productos">Ver todos los productos →</a></div></div></section>').join('');
+scenesEl.innerHTML=P.map((p,i)=>'<section class="scene pr" data-k="'+i+'" style="z-index:'+(2+i*2)+'" aria-label="'+esc(p.n)+'"><div class="pimg"><img src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="600" decoding="async" style="object-position:'+p.op+'"></div><div class="ptxt"><span class="ptag">'+esc(p.t)+'</span><div class="idx">0'+(i+1)+'<span> / 04</span></div><h2>'+esc(p.n)+'</h2><p class="ds">'+esc(p.d)+'</p><div class="buy"><div><small>Precio de referencia</small><b data-pp="'+p.id+'">'+(PR[p.id].sizes?'Desde ':'')+cop(PR[p.id].price)+'</b></div><button class="cta" data-add="'+p.id+'">Agregar al pedido</button><a class="lk" href="#productos">Ver todos los productos →</a></div></div></section>').join('');
 const sc=[...scenesEl.children];sc.forEach((s,i)=>{if(i>0)s.style.visibility='hidden'});
 $('#dots').innerHTML=P.map((p,i)=>'<button aria-label="Ver '+esc(p.n)+'" data-goto="'+(i+2)+'"></button>').join('');
 const hero=$('#hero'),doors=$('#doors'),dl=$('#dl'),dr2=$('#dr2');
-['dl','dr2'].forEach(id=>{const c=$('#hb').cloneNode(true);c.removeAttribute('id');c.classList.add('cl');c.style.cssText='position:absolute;inset:0';$('#'+id).appendChild(c)});
+['dl','dr2'].forEach(id=>{const c=$('#hb').cloneNode(true);c.removeAttribute('id');c.classList.add('cl');c.style.cssText='position:absolute;inset:0';c.setAttribute('aria-hidden','true');c.inert=true;const h=c.querySelector('h1');if(h){const d=document.createElement('div');d.className=h.className;d.innerHTML=h.innerHTML;h.replaceWith(d)}c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));$('#'+id).appendChild(c)});
 function sizeDoors(){const W=stage.clientWidth;dl.style.width=dr2.style.width=(W)+'px';}
 const blade=$('#blade'),ring=$('#ring'),fxb=$('#fxb');
 const maskCSS=(el,v)=>{el.style.webkitMaskImage=el.style.maskImage=v};
 function effect(k,el,t){ // revela la escena k (>=1) con t 0..1
+ if(REDUCED){el.style.visibility=t<=0?'hidden':'visible';el.style.opacity=t>=1?'':t;return}
  if(t<=0){el.style.visibility='hidden';el.style.clipPath='';maskCSS(el,'');return}
  el.style.visibility='visible';const e=sm(t),H=stage.clientHeight,W=stage.clientWidth;
  if(k===1){const lead=125-e*160;el.style.clipPath=t>=1?'':'polygon('+lead+'% 0,100% 0,100% 100%,'+(lead-30)+'% 100%)';
@@ -243,9 +346,9 @@ function effect(k,el,t){ // revela la escena k (>=1) con t 0..1
 let lastU=-1;
 function render(u){
  sizeDoors();blade.style.display=ring.style.display=fxb.style.display='none';
- const showHero=u<HERO;hero.style.display=showHero?'block':'none';
- const dt=cl((u-HERO)/DOOR);doors.style.display=(u>=HERO&&u<S0)?'block':'none';
- if(u>=HERO&&u<S0){const e=sm(dt),th=e*104;doors.children[0].style.transform='rotateY('+th+'deg)';doors.children[1].style.transform='rotateY('+(-th)+'deg)';doors.children[0].style.setProperty('--sh',e);doors.children[1].style.setProperty('--sh',e)}
+ const showHero=REDUCED?u<S0:u<HERO;hero.style.display=showHero?'block':'none';hero.style.opacity=REDUCED?1-sm(cl((u-HERO)/DOOR)):'';
+ const dt=cl((u-HERO)/DOOR);doors.style.display=(!REDUCED&&u>=HERO&&u<S0)?'block':'none';
+ if(!REDUCED&&u>=HERO&&u<S0){const e=sm(dt),th=e*104;doors.children[0].style.transform='rotateY('+th+'deg)';doors.children[1].style.transform='rotateY('+(-th)+'deg)';doors.children[0].style.setProperty('--sh',e);doors.children[1].style.setProperty('--sh',e)}
  // escena 0
  const s0=sc[0];s0.style.visibility=u>=HERO-2?'visible':'hidden';
  s0.style.setProperty('--e',cl((dt-.4)/.6));
@@ -262,72 +365,101 @@ function render(u){
 }
 let U=0,tgt=0;const vh=()=>innerHeight/100;
 const scrollU=()=>cl((scrollY-track.offsetTop)/vh(),0,TOTAL+60);
-function loop(){tgt=scrollU();const d=tgt-U;U=Math.abs(d)<.05?tgt:U+d*.2;if(U!==lastU){render(U);lastU=U}requestAnimationFrame(loop)}
+function loop(){tgt=scrollU();const d=tgt-U;U=(REDUCED||Math.abs(d)<.05)?tgt:U+d*.2;if(U!==lastU){render(U);lastU=U}requestAnimationFrame(loop)}
 function topbar(){$('#top').classList.toggle('solid',scrollY>track.offsetHeight-innerHeight*.5)}
 addEventListener('scroll',topbar,{passive:true});topbar();
-const goU=u=>scrollTo({top:track.offsetTop+u*vh(),behavior:'smooth'});
+const goU=u=>scrollTo({top:track.offsetTop+u*vh(),behavior:REDUCED?'auto':'smooth'});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){const k=+g.dataset.goto;goU(k===1?holdStart(0)+30:holdStart(k-2)+40)}});
-/* ---------- brasas (reaccionan al mouse, no al scroll) ---------- */
-function Embers(cv,n){const x=cv.getContext('2d');let W,H,ps=[],mx=-999,my=-999,vis=true;const dpr=Math.min(devicePixelRatio||1,1.5);
+/* ---------- brasas (reaccionan al mouse, no al scroll; livianas en equipos modestos) ---------- */
+const SPR=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,180,70,1)');g.addColorStop(.25,'rgba(228,87,46,.5)');g.addColorStop(1,'rgba(228,87,46,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
+function Embers(cv,n){if(REDUCED)return;n=LOW?Math.round(n*.35):n;const x=cv.getContext('2d');let W,H,ps=[],mx=-999,my=-999,vis=true;const dpr=LOW?1:Math.min(devicePixelRatio||1,1.5);
  function rs(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(1,r.width*dpr);H=cv.height=Math.max(1,r.height*dpr)}
  const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*H:H+10,vx:(Math.random()-.5)*.2*dpr,vy:-(.25+Math.random()*.55)*dpr,r:(.8+Math.random()*2.2)*dpr,a:.3+Math.random()*.7,ph:Math.random()*6.28});
  rs();for(let i=0;i<n;i++)ps.push(mk(true));new ResizeObserver(()=>{rs()}).observe(cv);
- addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*dpr;my=(e.clientY-r.top)*dpr});
+ addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*dpr;my=(e.clientY-r.top)*dpr},{passive:true});
  new IntersectionObserver(en=>{vis=en[0].isIntersecting}).observe(cv);
- (function f(t){requestAnimationFrame(f);if(!vis||cv.offsetParent===null)return;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ (function f(){requestAnimationFrame(f);if(!vis||document.hidden||cv.offsetParent===null)return;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
   for(const p of ps){p.ph+=.02;p.vx+=Math.sin(p.ph)*.004*dpr;const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy),R=150*dpr;
    if(d<R&&d>1){const f=(1-d/R)*.5*dpr;p.vx+=dx/d*f+(-dy/d)*f*.4;p.vy+=dy/d*f}
    p.vx*=.97;p.vy=p.vy*.97+(-.45*dpr)*.03;p.x+=p.vx;p.y+=p.vy;if(p.y<-10||p.x<-20||p.x>W+20)Object.assign(p,mk(false));
-   const al=p.a*(.6+.4*Math.sin(p.ph*2));const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(255,180,70,'+al+')');g.addColorStop(.4,'rgba(228,87,46,'+al*.5+')');g.addColorStop(1,'rgba(228,87,46,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.28);x.fill()}})()}
+   x.globalAlpha=Math.min(1,p.a*(.6+.4*Math.sin(p.ph*2)));x.drawImage(SPR,p.x-p.r*4,p.y-p.r*4,p.r*8,p.r*8)}x.globalAlpha=1})()}
 Embers($('#emb1'),70);Embers($('#emb2'),60);
-/* ---------- productos ---------- */
-const pq=P.map(()=>1);
-function grid(){const g=$('#pg4');g.innerHTML=P.map((p,i)=>{const inc=qtyOf(i);return '<article class="pc"><div class="im"><span class="tg">★ '+esc(p.t)+'</span><img src="'+p.img+'" alt="'+esc(p.n)+'" loading="lazy"></div><div class="bd"><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="pp"><b>'+cop(p.p)+'</b><span>'+(inc?'En tu pedido: '+inc:'Precio de referencia')+'</span></div><div class="ar"><span class="stp"><button aria-label="Quitar uno de '+esc(p.n)+'" data-pq="'+i+'" data-d="-1">−</button><b aria-live="polite" id="q'+i+'">'+pq[i]+'</b><button aria-label="Sumar uno de '+esc(p.n)+'" data-pq="'+i+'" data-d="1">+</button></span><button class="cta" data-addq="'+i+'">Agregar · '+cop(p.p*pq[i])+'</button></div></div></article>'}).join('')}
+
+/* ---------- productos por categoría ---------- */
+const pq={},ps={};
+const ALG={lacteos:'lácteos',mani:'maní',frutos_secos:'frutos secos'};
+const algTxt=p=>(p.allergens||[]).map(a=>ALG[a]||a).join(', ');
+const saving=p=>p.includes?p.includes.reduce((a,c)=>{const x=PR[c.productId];return a+(x?priceOf(x)*c.qty:0)},0)-p.price:0;
+function card(p){const sid=ps[p.id]||(ps[p.id]=defSize(p)),q=pq[p.id]||(pq[p.id]=1),price=priceOf(p,sid),inc=qtyOf(keyOf(p.id,sid)),sv=saving(p);
+ const img=p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" width="800" height="600">':'<div class="ph" aria-hidden="true">'+p.emoji+'</div>';
+ const tag=p.category==='combos'?'★ Combo'+(sv>0?' · ahorras '+cop(sv):''):(p.tags||[]).includes('mas-vendido')?'★ Más vendido':'';
+ const meta=[p.portion,p.spicy?'🌶'.repeat(p.spicy):'',(p.tags||[]).includes('solo-adultos')?'Solo mayores de 18':''].filter(Boolean).join(' · ');
+ return '<article class="pc" data-id="'+p.id+'"><div class="im">'+(tag?'<span class="tg">'+tag+'</span>':'')+img+'</div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p>'+
+  (p.category==='combos'?'<p class="inc"><b>Incluye:</b> '+esc(p.ingredients.join(' + '))+'</p>':'')+
+  '<p class="meta">'+esc(meta)+(algTxt(p)?'<br>Contiene: '+esc(algTxt(p)):'')+'</p>'+
+  (p.sizes?'<fieldset class="szs"><legend class="sr">Tamaño de '+esc(p.name)+'</legend>'+p.sizes.map(s=>'<label><input type="radio" name="sz-'+p.id+'" value="'+s.id+'"'+(s.id===sid?' checked':'')+'><span>'+esc(s.label)+' · '+cop(s.price)+'</span></label>').join('')+'</fieldset>':'')+
+  '<div class="pp"><b>'+cop(price)+'</b><span>'+(inc?'En tu pedido: '+inc:'Precio de referencia')+'</span></div><div class="ar"><span class="stp"><button aria-label="Quitar uno de '+esc(p.name)+'" data-pq="'+p.id+'" data-d="-1">−</button><b aria-live="polite" data-qv>'+q+'</b><button aria-label="Sumar uno de '+esc(p.name)+'" data-pq="'+p.id+'" data-d="1">+</button></span><button class="cta" data-addq="'+p.id+'">Agregar · '+cop(price*q)+'</button></div></div></article>'}
+function grid(){const cats=MENU.categories.slice().sort((a,b)=>a.order-b.order);let nav='',h='';
+ cats.forEach(c=>{const L=MENU.products.filter(p=>p.category===c.id&&isAv(p));if(!L.length)return;nav+='<a href="#cat-'+c.id+'">'+esc(c.name)+'</a>';
+  h+='<div class="cat" id="cat-'+c.id+'"><h3 class="ct">'+esc(c.name)+(c.id==='combos'?'<small>Más comida por menos plata</small>':'')+'</h3><div class="pg4">'+L.map(card).join('')+'</div></div>'});
+ $('#cats').innerHTML=nav;$('#pg4').innerHTML=h}
+function updCard(card){const id=card.dataset.id,p=PR[id];card.querySelector('[data-qv]').textContent=pq[id];card.querySelector('[data-addq]').textContent='Agregar · '+cop(priceOf(p,ps[id])*pq[id]);card.querySelector('.pp b').textContent=cop(priceOf(p,ps[id]));const i=qtyOf(keyOf(id,ps[id]));card.querySelector('.pp span').textContent=i?'En tu pedido: '+i:'Precio de referencia'}
 $('#pg4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.pq!==undefined){const i=+b.dataset.pq;pq[i]=cl(pq[i]+ +b.dataset.d,1,20);const card=b.closest('.pc');card.querySelector('b[id^=q]').textContent=pq[i];card.querySelector('[data-addq]').textContent='Agregar · '+cop(P[i].p*pq[i])}
- else if(b.dataset.addq!==undefined){const i=+b.dataset.addq;addQ(i,pq[i]);pq[i]=1;const f=b.closest('.pc');grid();const nb=document.querySelector('[data-addq="'+i+'"]');nb&&nb.focus();bump()}});
-function bump(){$('#fab').animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:350})}
-function renderMini(){const L=lines(),m=money();const mi=$('#mini');
- mi.innerHTML='<h3>Tu pedido</h3>'+(L.length?L.map(l=>'<div class="ml"><span>'+l.q+' × '+esc(l.p.n)+'</span><span>'+cop(l.p.p*l.q)+'</span></div>').join('')+'<div class="ml" style="opacity:.7"><span>Domicilio</span><span>Gratis</span></div><div class="mt"><span>Total</span><span>'+cop(m.tot)+'</span></div><button class="cta" data-act="cart">Ver pedido y pagar</button>':'<p class="em">Aún no hay productos. Elige cantidades y pulsa Agregar.</p>');
- if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#pg4'))return;grid()}
+ if(b.dataset.pq!==undefined){const id=b.dataset.pq;pq[id]=cl(pq[id]+ +b.dataset.d,1,20);updCard(b.closest('.pc'))}
+ else if(b.dataset.addq!==undefined){const id=b.dataset.addq;addQ(keyOf(id,ps[id]),pq[id]);pq[id]=1;grid();const nb=document.querySelector('[data-addq="'+id+'"]');nb&&nb.focus();bump()}});
+$('#pg4').addEventListener('change',e=>{const t=e.target;if(t.name&&t.name.startsWith('sz-')){const c=t.closest('.pc');ps[c.dataset.id]=t.value;updCard(c)}});
+function bump(){if(!REDUCED)$('#fab').animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:350})}
+function renderMini(){const L=lines(),m=money(),mi=$('#mini');
+ mi.innerHTML='<h3>Tu pedido</h3>'+(L.length?L.map(l=>'<div class="ml"><span>'+l.q+' × '+esc(l.name)+'</span><span>'+cop(l.price*l.q)+'</span></div>').join('')+'<div class="ml" style="opacity:.7"><span>Domicilio</span><span>Gratis</span></div><div class="mt"><span>Total</span><span>'+cop(m.tot)+'</span></div><button class="cta" data-act="cart">Ver pedido y pagar</button>':'<p class="em">Aún no hay productos. Elige cantidades y pulsa Agregar.</p>');
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#pg4'))return;if(!$('#pg4').children.length)grid();else if(!renderMini.skip)refreshCards()}
+function refreshCards(){document.querySelectorAll('#pg4 .pc').forEach(updCard)}
 /* ---------- cajón: pedido, entrega, pago, cuenta ---------- */
-let drawerOpen=false,view='cart';const F={mode:'d',name:'',phone:'',addrId:'new',addr:'',label:'',notes:'',save:true,err:''};let A={tab:'in',err:''},ordN='';
-const PAYS=[['wompi','W','Wompi','PSE · Nequi · tarjetas débito y crédito'],['mp','MP','Mercado Pago','Tarjetas y saldo'],['nq','N','Nequi / Daviplata','QR o número de celular'],['tr','$','Transferencia bancaria','Bancolombia y otros bancos'],['ef','💵','Efectivo o datáfono','Pagas al recibir']];
-function openDr(v){view=v||'cart';drawerOpen=true;$('#dr').classList.add('open');$('#sh').classList.add('on');if(view==='checkout')prefill();drawer();refresh();setTimeout(()=>{const x=$('#dr .dh button');x&&x.focus()},60)}
-function closeDr(){drawerOpen=false;$('#dr').classList.remove('open');$('#sh').classList.remove('on');refresh()}
+let drawerOpen=false,view='cart',lastFocus=null;const F={mode:'d',name:'',phone:'',addrId:'new',addr:'',barrio:'',ref:'',label:'',notes:'',save:true,err:'',zone:false,consent:false,busy:false,doneTxt:''};let A={tab:'in',err:'',consent:false},ordN='';
+const PICON={cash:'💵',transfer:'$',nequi:'N',wompi:'W',mercadopago:'MP'};
+const PDESC={cash:'Pagas al recibir o al recoger',transfer:'Nequi, Bancolombia y otros bancos',nequi:'QR o número de celular',wompi:'PSE, tarjetas débito y crédito',mercadopago:'Tarjetas y saldo'};
+const inertEls=()=>['main','header.top','#pet','#mbar','.foot','#chat'].map(s=>document.querySelector(s)).filter(Boolean);
+function openDr(v){view=v||'cart';drawerOpen=true;lastFocus=document.activeElement;inertEls().forEach(e=>e.inert=true);$('#dr').classList.add('open');$('#sh').classList.add('on');if(view==='checkout')prefill();drawer();refresh();setTimeout(()=>{const x=$('#dr .dh button');x&&x.focus()},60)}
+function closeDr(){drawerOpen=false;inertEls().forEach(e=>e.inert=false);$('#dr').classList.remove('open');$('#sh').classList.remove('on');refresh();const f=lastFocus;lastFocus=null;f&&f.focus&&f.isConnected&&f.focus({preventScroll:true})}
 function prefill(){const u=me();if(u){F.name=F.name||u.name;F.phone=F.phone||u.phone||'';if(u.addrs.length&&((F.addrId==='new'&&!F.addr)||(F.addrId!=='new'&&!u.addrs.some(a=>a.id===F.addrId))))F.addrId=u.def||u.addrs[0].id}}
-function totalsHTML(){const m=money();return '<div class="tot"><div class="r"><span>Subtotal</span><span>'+cop(m.sub)+'</span></div><div class="r"><span>Domicilio</span><span>'+(F.mode==='r'&&view!=='cart'?'Recoges tú · $0':'Gratis · $0')+'</span></div>'+(IMPO>0?'<div class="r g"><span>Incluye impoconsumo '+Math.round(IMPO*100)+'%</span><span>'+cop(m.tax)+'</span></div>':'')+'<div class="r t"><span>Total</span><span>'+cop(m.tot)+'</span></div></div>'}
+function totalsHTML(){const m=money();return '<div class="tot"><div class="r"><span>Subtotal</span><span>'+cop(m.sub)+'</span></div><div class="r"><span>Domicilio</span><span>'+(F.mode==='r'&&view!=='cart'?'Recoges tú · $0':'Gratis · $0')+'</span></div>'+(RUL().impoconsumoConfirmed?'<div class="r g"><span>Incluye impoconsumo '+Math.round(RUL().impoconsumoRate*100)+'%</span><span>'+cop(m.tax)+'</span></div>':'')+'<div class="r t"><span>Total</span><span>'+cop(m.tot)+'</span></div></div>'}
+function waOrderText(){const L=lines(),m=money();return 'Hola BBQ Smoke House, quiero pedir:\n'+L.map(l=>'• '+l.q+' × '+l.name).join('\n')+'\nTotal: '+cop(m.tot)+'\n(Entrega: '+(F.mode==='r'?'recoger':'domicilio en La Mesa')+')'}
+function upsell(L){if(!L.length||L.some(l=>l.p.category==='bebidas'||l.p.category==='combos'&&0))return '';const have=new Set(L.map(l=>l.id));const c=['papas','limonada','gaseosa'].map(id=>PR[id]).filter(p=>p&&isAv(p)&&!have.has(p.id));if(!c.length)return '';
+ return '<div class="up"><h3>¿Le agregas algo?</h3><div class="chips">'+c.map(p=>'<button type="button" data-up="'+p.id+'">+ '+esc(p.name)+' · '+cop(p.price)+'</button>').join('')+'</div></div>'}
 function drawer(){const el=$('#dr'),L=lines(),u=me();let h='',foot='';
  const head=(t,back)=>'<div class="dh">'+(back?'<button class="bk" data-act="'+back+'" aria-label="Volver">←</button>':'')+'<h2>'+t+'</h2><button data-act="close" aria-label="Cerrar">✕</button></div>';
- if(view==='cart'){h=head('Tu pedido')+'<div class="db"><div class="steps"><span class="on">1 · Pedido</span><span>2 · Entrega y pago</span></div>'+(L.length?L.map(l=>'<div class="ci"><div><div class="n">'+esc(l.p.n)+'</div><div class="u">'+cop(l.p.p)+' c/u</div></div><div class="lp">'+cop(l.p.p*l.q)+'</div><span class="qc"><button data-q="'+l.i+'" data-d="-1" aria-label="Quitar uno de '+esc(l.p.n)+'">−</button><b>'+l.q+'</b><button data-q="'+l.i+'" data-d="1" aria-label="Sumar uno de '+esc(l.p.n)+'">+</button></span><button class="rm" data-q="'+l.i+'" data-d="-99">Quitar</button></div>').join(''):'<p style="opacity:.7;padding:20px 0;line-height:1.5">Tu pedido está vacío. Agrega algo desde la vitrina o la sección Productos.</p>')+(L.length?'<div style="margin-top:16px">'+totalsHTML()+'</div>':'')+'</div>';
-  foot=L.length?'<div class="df"><button class="go" data-act="checkout">Continuar · '+cop(money().tot)+'</button><button class="go2" data-act="more">Seguir agregando</button></div>':'<div class="df"><a class="go" style="display:grid;place-items:center;text-decoration:none" href="#productos" data-act="close">Ver productos</a></div>'}
+ const os=openState();
+ if(view==='cart'){h=head('Tu pedido')+'<div class="db"><div class="steps"><span class="on">1 · Pedido</span><span>2 · Entrega y pago</span></div>'+(L.length?L.map(l=>'<div class="ci"><div><div class="n">'+esc(l.name)+'</div><div class="u">'+cop(l.price)+' c/u</div></div><div class="lp">'+cop(l.price*l.q)+'</div><span class="qc"><button data-q="'+l.k+'" data-d="-1" aria-label="Quitar uno de '+esc(l.name)+'">−</button><b>'+l.q+'</b><button data-q="'+l.k+'" data-d="1" aria-label="Sumar uno de '+esc(l.name)+'">+</button></span><button class="rm" data-q="'+l.k+'" data-d="-99" aria-label="Quitar '+esc(l.name)+' del pedido">Quitar</button></div>').join(''):'<p style="opacity:.7;padding:20px 0;line-height:1.5">Tu pedido está vacío. Agrega algo desde la vitrina o la sección Productos.</p>')+upsell(L)+(L.length?'<div style="margin-top:16px">'+totalsHTML()+'</div>':'')+'</div>';
+  foot=L.length?'<div class="df"><button class="go" data-act="checkout">Continuar · '+cop(money().tot)+'</button><button class="go2" data-act="more">Seguir agregando</button><a class="wa" target="_blank" rel="noopener" href="'+waLink(waOrderText())+'">Prefiero pedir por WhatsApp</a></div>':'<div class="df"><a class="go" style="display:grid;place-items:center;text-decoration:none" href="#productos" data-act="close">Ver productos</a></div>'}
  else if(view==='checkout'){
-  const addrs=u?u.addrs:[];
+  const addrs=u?u.addrs:[],eta=RUL().delivery.etaMinutes;
   h=head('Entrega y pago','cart')+'<div class="db"><div class="steps"><span>1 · Pedido</span><span class="on">2 · Entrega y pago</span></div>'+
-  '<div class="sec" style="margin-top:0">Resumen</div>'+L.map(l=>'<div class="ml" style="display:flex;justify-content:space-between;margin:5px 0;font-size:.93rem"><span>'+l.q+' × '+esc(l.p.n)+'</span><span>'+cop(l.p.p*l.q)+'</span></div>').join('')+totalsHTML()+
+  (os.open?'':'<p class="warn" role="status"><b>Estamos cerrados ahora.</b> Puedes dejar tu pedido: queda programado y lo preparamos cuando abramos ('+esc(os.txt.replace('Cerrado · ',''))+').</p>')+
+  '<div class="sec" style="margin-top:0">Resumen</div>'+L.map(l=>'<div class="ml" style="display:flex;justify-content:space-between;margin:5px 0;font-size:.93rem"><span>'+l.q+' × '+esc(l.name)+'</span><span>'+cop(l.price*l.q)+'</span></div>').join('')+totalsHTML()+
   '<div class="sec">¿Cómo lo recibes?</div><div class="seg"><label><input type="radio" name="mode" value="d" '+(F.mode==='d'?'checked':'')+'>🛵 Domicilio gratis</label><label><input type="radio" name="mode" value="r" '+(F.mode==='r'?'checked':'')+'>🏪 Recoger</label></div>'+
   (u?'':'<p class="small" style="margin-top:12px"><button class="lk" style="background:none;border:0;color:var(--gold);padding:12px 0" data-act="account">Inicia sesión o crea tu cuenta</button> para usar tus direcciones guardadas y pedir más rápido.</p>')+
   '<label class="fl">Nombre<input id="fn" autocomplete="name" value="'+esc(F.name)+'" placeholder="Tu nombre"></label><label class="fl">Celular<input id="fp" inputmode="tel" autocomplete="tel" value="'+esc(F.phone)+'" placeholder="300 000 0000"></label>'+
-  (F.mode==='d'?'<div class="sec">Dirección de entrega</div>'+(addrs.length?addrs.map(a=>'<label class="ad"><input type="radio" name="ad" value="'+a.id+'" '+(F.addrId===a.id?'checked':'')+'><span><b>'+esc(a.label||'Dirección')+(a.id===u.def?'<span class="bdg">Predeterminada</span>':'')+'</b><small>'+esc(a.text)+'</small></span></label>').join('')+'<label class="ad"><input type="radio" name="ad" value="new" '+(F.addrId==='new'?'checked':'')+'><span><b>Otra dirección</b></span></label>':'')+
-   (F.addrId==='new'?'<label class="fl">Dirección<input id="fa" autocomplete="street-address" value="'+esc(F.addr)+'" placeholder="Calle, número, barrio"></label>'+(u?'<label class="fl" style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem"><input type="checkbox" id="fs" style="width:22px;height:22px;margin:0" '+(F.save?'checked':'')+'> Guardar en mi cuenta'+(u.addrs.length?'':' (será la predeterminada)')+'</label>':''):'')
-  :'<p class="small">Recoges en Calle 4 # 1-86, frente al Condominio Altavista. Atendemos de 12 p.m. a 9 p.m.</p>')+
-  '<label class="fl">Notas (opcional)<textarea id="fnt" placeholder="Ej: sin cebolla, timbre dañado">'+esc(F.notes)+'</textarea></label><p class="er" id="er" role="alert">'+esc(F.err)+'</p>'+
-  '<div class="sec">Paga como prefieras</div><p class="small" style="margin:-4px 0 10px">No tienes que elegir antes: toca el medio que quieras y listo.</p><div class="pays">'+PAYS.map(p=>'<button class="pay" data-pay="'+p[0]+'"><i>'+p[1]+'</i><span><b>'+p[2]+'</b><small>'+p[3]+'</small></span><em>'+cop(money().tot)+'</em></button>').join('')+'</div><p class="small">Maqueta: no se cobra nada. Las pasarelas reales (Wompi, Mercado Pago) se conectan después.</p></div>'}
- else if(view==='done'){h=head('Pedido recibido')+'<div class="db"><div class="ok"><div style="font-size:3rem">🤠</div><div class="big">¡Gracias!</div><p>Tu pedido <b>'+ordN+'</b> quedó registrado.</p><p>'+esc(F.doneTxt||'')+'</p><p class="small">Simulado: no se cobró nada.</p></div></div><div class="df"><button class="go" data-act="close">Seguir mirando</button></div>'}
+  (F.mode==='d'?'<p class="info">🛵 Domicilio gratis <b>solo en La Mesa</b>, llegada aprox. '+eta[0]+'–'+eta[1]+' min. ¿Estás fuera de La Mesa? <a href="'+waLink('Hola, quiero pedir a domicilio fuera de La Mesa')+'" target="_blank" rel="noopener" style="color:var(--gold)">Escríbenos</a> y vemos si llegamos.</p><div class="sec">Dirección de entrega</div>'+(addrs.length?addrs.map(a=>'<label class="ad"><input type="radio" name="ad" value="'+a.id+'" '+(F.addrId===a.id?'checked':'')+'><span><b>'+esc(a.label||'Dirección')+(a.id===u.def?'<span class="bdg">Predeterminada</span>':'')+'</b><small>'+esc(a.text)+'</small></span></label>').join('')+'<label class="ad"><input type="radio" name="ad" value="new" '+(F.addrId==='new'?'checked':'')+'><span><b>Otra dirección</b></span></label>':'')+
+   (F.addrId==='new'?'<label class="fl">Dirección<input id="fa" autocomplete="street-address" value="'+esc(F.addr)+'" placeholder="Calle o carrera y número"></label><label class="fl">Barrio<input id="fb" value="'+esc(F.barrio)+'" placeholder="Barrio o conjunto"></label><label class="fl">Referencia (opcional)<input id="fr" value="'+esc(F.ref)+'" placeholder="Casa blanca, portón negro"></label><label class="chk"><input type="checkbox" id="fz" '+(F.zone?'checked':'')+'><span>Confirmo que esta dirección está en La Mesa, Cundinamarca.</span></label>'+(u?'<label class="chk"><input type="checkbox" id="fs" '+(F.save?'checked':'')+'><span>Guardar en mi cuenta'+(u.addrs.length?'':' (será la predeterminada)')+'</span></label>':''):'')
+  :'<p class="info">Recoges en Calle 4 # 1-86, frente al Condominio Altavista. <a href="https://www.google.com/maps/dir/?api=1&destination=Calle+4+%23+1-86%2C+La+Mesa%2C+Cundinamarca" target="_blank" rel="noopener" style="color:var(--gold)">Cómo llegar</a>. Atendemos de '+f12(BIZ().hours.open)+' a '+f12(BIZ().hours.close)+'.</p>')+
+  '<label class="fl">Notas (opcional)<textarea id="fnt" placeholder="Ej: sin cebolla, timbre dañado">'+esc(F.notes)+'</textarea></label>'+
+  '<label class="chk"><input type="checkbox" id="fc" '+(F.consent?'checked':'')+'><span>Autorizo el tratamiento de mis datos según la <a href="#privacidad" data-act="close">política de datos</a> y acepto los <a href="#terminos" data-act="close">términos</a>.</span></label><p class="er" id="er" role="alert">'+esc(F.err)+'</p>'+
+  '<div class="sec">Paga como prefieras</div><p class="small" style="margin:-4px 0 10px">No tienes que elegir antes: toca el medio que quieras y listo.</p><div class="pays">'+MENU.payments.filter(p=>p.enabled).map(p=>'<button class="pay" data-pay="'+p.id+'"'+(F.busy?' disabled':'')+'><i>'+(PICON[p.id]||'$')+'</i><span><b>'+esc(p.label)+'</b><small>'+(PDESC[p.id]||'')+(p.demo?' · demo, no se cobra':'')+'</small></span><em>'+cop(money().tot)+'</em></button>').join('')+'</div><p class="small">Maqueta de demostración: no se cobra nada y el pedido llega a un panel de prueba. Las pasarelas reales (Wompi, Mercado Pago) se conectan después.</p></div>'}
+ else if(view==='done'){h=head('Pedido recibido')+'<div class="db"><div class="ok"><div style="font-size:3rem" aria-hidden="true">🤠</div><div class="big">¡Gracias!</div><p>Tu pedido <b>'+esc(ordN)+'</b> quedó registrado.</p><p>'+esc(F.doneTxt||'')+'</p><p class="small">Demostración: no se cobró nada. El pedido ya aparece en el panel de administración de prueba.</p><a class="wa" target="_blank" rel="noopener" href="'+waLink('Hola, hice el pedido '+ordN)+'">Escribir por WhatsApp</a></div></div><div class="df"><button class="go" data-act="close">Seguir mirando</button></div>'}
  else if(view==='account'){
   if(u){h=head('Mi cuenta')+'<div class="db"><div class="sec" style="margin-top:0">Perfil</div><p><b>'+esc(u.name)+'</b><br><span style="opacity:.75">'+esc(ses)+(u.phone?' · '+esc(u.phone):'')+'</span></p><div class="sec">Mis direcciones</div>'+
    (u.addrs.length?u.addrs.map(a=>'<div class="ad" style="cursor:default"><span style="flex:1"><b>'+esc(a.label||'Dirección')+(a.id===u.def?'<span class="bdg">Predeterminada</span>':'')+'</b><small>'+esc(a.text)+'</small></span><span style="display:grid">'+(a.id!==u.def?'<button class="rm" style="background:none;border:0;color:var(--gold);min-height:44px;text-decoration:underline" data-defa="'+a.id+'">Hacer predeterminada</button>':'')+'<button style="background:none;border:0;opacity:.7;min-height:44px;text-decoration:underline" data-dela="'+a.id+'">Eliminar</button></span></div>').join(''):'<p class="small">Aún no tienes direcciones. La primera que guardes será la predeterminada.</p>')+
-   '<div class="sec">Agregar dirección</div><label class="fl">Nombre (Casa, Trabajo…)<input id="nl" placeholder="Casa"></label><label class="fl">Dirección<input id="nt" placeholder="Calle, número, barrio"></label><p class="er" id="er">'+esc(A.err)+'</p><button class="go2" data-act="addaddr">Guardar dirección</button><button class="go2" data-act="logout" style="margin-top:22px">Cerrar sesión</button><p class="small">Maqueta: tu cuenta se guarda solo en este navegador. Una cuenta real necesita un servidor y una base de datos.</p></div>'}
-  else{h=head('Tu cuenta')+'<div class="db"><div class="tabs" role="tablist"><button class="'+(A.tab==='in'?'on':'')+'" data-tab="in">Entrar</button><button class="'+(A.tab==='up'?'on':'')+'" data-tab="up">Crear cuenta</button></div>'+
-   (A.tab==='in'?'<label class="fl">Correo<input id="ae" type="email" autocomplete="email" placeholder="tu@correo.com"></label><label class="fl">Contraseña<input id="ap" type="password" autocomplete="current-password"></label><p class="er" id="er">'+esc(A.err)+'</p><button class="go" data-act="login">Entrar</button>':
-   '<label class="fl">Nombre<input id="an" autocomplete="name"></label><label class="fl">Celular<input id="aph" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></label><label class="fl">Correo<input id="ae" type="email" autocomplete="email"></label><label class="fl">Contraseña (mín. 6)<input id="ap" type="password" autocomplete="new-password"></label><label class="fl">Primera dirección (será la predeterminada)<input id="aa" autocomplete="street-address" placeholder="Calle, número, barrio"></label><p class="er" id="er">'+esc(A.err)+'</p><button class="go" data-act="signup">Crear mi cuenta</button>')+
-   '<p class="small">Con cuenta guardas tus datos y direcciones y pagas más rápido. Maqueta: se guarda solo en este navegador; una cuenta real necesita servidor y base de datos.</p></div>'}}
+   '<div class="sec">Agregar dirección</div><label class="fl">Nombre (Casa, Trabajo…)<input id="nl" placeholder="Casa"></label><label class="fl">Dirección<input id="nt" placeholder="Calle o carrera y número"></label><label class="fl">Barrio<input id="nb" placeholder="Barrio o conjunto"></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go2" data-act="addaddr">Guardar dirección</button><button class="go2" data-act="logout" style="margin-top:22px">Cerrar sesión</button><p class="small">Maqueta: tu cuenta se guarda solo en este navegador. Una cuenta real necesita un servidor y una base de datos.</p></div>'}
+  else{h=head('Tu cuenta')+'<div class="db"><div class="tabs" role="tablist"><button role="tab" aria-selected="'+(A.tab==='in')+'" class="'+(A.tab==='in'?'on':'')+'" data-tab="in">Entrar</button><button role="tab" aria-selected="'+(A.tab==='up')+'" class="'+(A.tab==='up'?'on':'')+'" data-tab="up">Crear cuenta</button></div>'+
+   (A.tab==='in'?'<label class="fl">Correo<input id="ae" type="email" autocomplete="email" placeholder="tu@correo.com"></label><label class="fl">Contraseña<input id="ap" type="password" autocomplete="current-password"></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go" data-act="login">Entrar</button>':
+   '<label class="fl">Nombre<input id="an" autocomplete="name"></label><label class="fl">Celular<input id="aph" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></label><label class="fl">Correo<input id="ae" type="email" autocomplete="email"></label><label class="fl">Contraseña (mín. 6)<input id="ap" type="password" autocomplete="new-password"></label><label class="fl">Primera dirección en La Mesa (será la predeterminada)<input id="aa" autocomplete="street-address" placeholder="Calle o carrera, número, barrio"></label><label class="chk"><input type="checkbox" id="ac"><span>Autorizo el tratamiento de mis datos según la <a href="#privacidad" data-act="close">política de datos</a>.</span></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go" data-act="signup">Crear mi cuenta</button>')+
+   '<p class="small">Con cuenta guardas tus datos y direcciones y pagas más rápido; también puedes pedir sin cuenta. Maqueta: se guarda solo en este navegador; una cuenta real necesita servidor y base de datos.</p></div>'}}
  el.innerHTML=h+foot}
 const dr=$('#dr');
-dr.addEventListener('input',e=>{const t=e.target;if(t.id==='fn')F.name=t.value;else if(t.id==='fp')F.phone=t.value;else if(t.id==='fa')F.addr=t.value;else if(t.id==='fnt')F.notes=t.value;else if(t.id==='fs')F.save=t.checked});
+dr.addEventListener('input',e=>{const t=e.target;if(F.err){F.err='';const er=document.getElementById('er');if(er&&view==='checkout')er.textContent=''}if(t.id==='fn')F.name=t.value;else if(t.id==='fp')F.phone=t.value;else if(t.id==='fa')F.addr=t.value;else if(t.id==='fb')F.barrio=t.value;else if(t.id==='fr')F.ref=t.value;else if(t.id==='fnt')F.notes=t.value;else if(t.id==='fs')F.save=t.checked;else if(t.id==='fz')F.zone=t.checked;else if(t.id==='fc')F.consent=t.checked});
 dr.addEventListener('change',e=>{const t=e.target;if(t.name==='mode'){F.mode=t.value;drawer()}else if(t.name==='ad'){F.addrId=t.value;drawer()}});
 dr.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const a=b.dataset.act;
- if(b.dataset.q!==undefined){const i=+b.dataset.q,d=+b.dataset.d;d===-99?setQ(i,0):addQ(i,d);return}
+ if(b.dataset.q!==undefined){const k=b.dataset.q,d=+b.dataset.d;d===-99?setQ(k,0):addQ(k,d);return}
+ if(b.dataset.up){addQ(b.dataset.up,1);return}
  if(b.dataset.tab){A.tab=b.dataset.tab;A.err='';drawer();return}
  if(b.dataset.pay){pay(b.dataset.pay);return}
  if(b.dataset.defa){const U=users(),u=U[ses];u.def=b.dataset.defa;F.addrId=u.def;saveUsers(U);drawer();return}
@@ -336,62 +468,82 @@ dr.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b
  else if(a==='account'){A.err='';view='account';drawer()}
  else if(a==='logout'){setSes(null);F.addrId='new';F.name=F.phone='';view='account';A={tab:'in',err:''};drawer()}
  else if(a==='login'){const em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value,u=users()[em];if(!u||u.hash!==await hash(pw)){A.err='Correo o contraseña incorrectos.';drawer();return}setSes(em);A.err='';view=lines().length?'checkout':'account';if(view==='checkout')prefill();drawer()}
- else if(a==='signup'){const nm=$('#an').value.trim(),ph=$('#aph').value.replace(/\D/g,''),em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value,ad=$('#aa').value.trim();
-  if(nm.length<2)A.err='Escribe tu nombre.';else if(ph.length<10)A.err='Escribe un celular de 10 dígitos.';else if(!/^\S+@\S+\.\S+$/.test(em))A.err='Escribe un correo válido.';else if(pw.length<6)A.err='La contraseña necesita mínimo 6 caracteres.';else if(users()[em])A.err='Ese correo ya tiene cuenta. Entra con él.';else A.err='';
-  if(A.err){drawer();return}const U=users();const id='a'+Date.now();U[em]={name:nm,phone:ph,hash:await hash(pw),addrs:ad.length>=5?[{id,label:'Casa',text:ad}]:[],def:ad.length>=5?id:null};saveUsers(U);setSes(em);
-  view=lines().length?'checkout':'account';F.name=nm;F.phone=ph;F.addrId=ad.length>=5?id:'new';drawer()}
- else if(a==='addaddr'){const l=$('#nl').value.trim(),t=$('#nt').value.trim();if(t.length<5){A.err='Escribe la dirección completa.';drawer();return}const U=users(),u=U[ses],id='a'+Date.now();u.addrs.push({id,label:l||'Dirección',text:t});if(!u.def)u.def=id;saveUsers(U);A.err='';drawer()}});
-function pay(k){const L=lines(),u=me();const nm=F.name.trim(),ph=F.phone.replace(/\D/g,'');let ad='';const del=F.mode==='d';
- let er='';if(!L.length)er='Agrega al menos un producto.';else if(nm.length<2)er='Escribe tu nombre.';else if(ph.length<10)er='Escribe un celular de 10 dígitos para avisarte.';
- if(!er&&del){if(u&&F.addrId!=='new'){const x=u.addrs.find(a=>a.id===F.addrId);ad=x?x.text:''}else ad=F.addr.trim();if(ad.length<5)er='Escribe la dirección de entrega.'}
+ else if(a==='signup'){const nm=$('#an').value.trim(),ph=normPh($('#aph').value),em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value,ad=$('#aa').value.trim(),ok=$('#ac').checked;
+  if(nm.length<2)A.err='Escribe tu nombre.';else if(!ph)A.err='Escribe un celular colombiano de 10 dígitos que empiece por 3.';else if(!/^\S+@\S+\.\S+$/.test(em))A.err='Escribe un correo válido.';else if(pw.length<6)A.err='La contraseña necesita mínimo 6 caracteres.';else if(users()[em])A.err='Ese correo ya tiene cuenta. Entra con él.';else if(!ok)A.err='Debes autorizar el tratamiento de datos para crear la cuenta.';else A.err='';
+  if(A.err){drawer();return}const U=users();const id='a'+Date.now();U[em]={name:nm,phone:ph,hash:await hash(pw),addrs:ad.length>=5?[{id,label:'Casa',text:ad,line:ad,barrio:'',ref:''}]:[],def:ad.length>=5?id:null};saveUsers(U);setSes(em);
+  view=lines().length?'checkout':'account';F.name=nm;F.phone=ph;F.consent=true;F.addrId=ad.length>=5?id:'new';drawer()}
+ else if(a==='addaddr'){const l=$('#nl').value.trim(),t=$('#nt').value.trim(),br=$('#nb').value.trim();if(t.length<5){A.err='Escribe la dirección completa.';drawer();return}const U=users(),u=U[ses],id='a'+Date.now();u.addrs.push({id,label:l||'Dirección',text:t+(br?', '+br:''),line:t,barrio:br,ref:''});if(!u.def)u.def=id;saveUsers(U);A.err='';drawer()}});
+const normPh=p=>window.BBQOrders?BBQOrders.normPhone(p):(/^3\d{9}$/.test(String(p).replace(/\D/g,''))?String(p).replace(/\D/g,''):null);
+async function pay(k){if(F.busy)return;const L=lines(),u=me(),os=openState();const nm=F.name.trim(),ph=normPh(F.phone),del=F.mode==='d';let ad=null,er='';
+ if(!L.length)er='Agrega al menos un producto.';else if(nm.length<2)er='Escribe tu nombre.';else if(!ph)er='Escribe un celular colombiano de 10 dígitos que empiece por 3 (ej. 300 123 4567).';
+ if(!er&&del){if(u&&F.addrId!=='new'){const x=u.addrs.find(a=>a.id===F.addrId);ad=x?{line:x.line||x.text,neighborhood:x.barrio||'',reference:x.ref||'',text:x.text}:null}
+  else{const line=F.addr.trim(),bar=F.barrio.trim();if(line.length<5)er='Escribe la dirección de entrega.';else if(bar.length<3)er='Escribe el barrio.';else if(!F.zone)er='Confirma que la dirección está en La Mesa. Si no, escríbenos por WhatsApp.';else ad={line,neighborhood:bar,reference:F.ref.trim(),text:line+', '+bar+(F.ref.trim()?' ('+F.ref.trim()+')':'')}}
+  if(!er&&!ad)er='Elige o escribe la dirección de entrega.'}
+ if(!er&&!F.consent)er='Debes autorizar el tratamiento de tus datos para hacer el pedido.';
  if(er){F.err=er;drawer();const e=$('#er');e&&e.scrollIntoView({block:'center'});return}
- if(u&&del&&F.addrId==='new'&&F.save){const U=users(),x=U[ses],id='a'+Date.now();x.addrs.push({id,label:'Dirección',text:ad});if(!x.def)x.def=id;saveUsers(U)}
- const pm=PAYS.find(p=>p[0]===k)[2];ordN='BBQ-'+String(Math.floor(1000+Math.random()*9000));
- F.doneTxt=(del?'Lo llevamos a '+ad+'. ':'Lo recoges en Calle 4 # 1-86. ')+'Te escribimos al '+F.phone+' para confirmar. Medio de pago: '+pm+'.';
- Object.keys(cart).forEach(i=>cart[i]=0);F.err='';view='done';refresh()}
+ const draft={source:'web',customer:{name:nm,phone:ph,email:u?ses:undefined},fulfillment:{type:del?'delivery':'pickup',address:del?{line:ad.line,neighborhood:ad.neighborhood,reference:ad.reference,city:RUL().delivery.zone}:undefined},items:L.map(l=>({productId:l.id,sizeId:l.sid||undefined,qty:l.q})),payment:{method:k},notes:((os.open?'':'[PROGRAMADO: pedido fuera de horario] ')+F.notes.trim()).slice(0,280)};
+ F.busy=true;F.err='';drawer();let r;
+ try{r=window.BBQOrders?await BBQOrders.submitOrder(draft):{ok:false,errors:[{message:'No se pudo cargar el sistema de pedidos.'}]}}catch(x){r={ok:false,errors:[{message:'No pudimos enviar el pedido. Intenta otra vez o escríbenos por WhatsApp.'}]}}
+ F.busy=false;
+ if(!r.ok){F.err=(r.errors||[]).map(x=>x.message).join(' · ')||'No pudimos enviar el pedido.';drawer();const e=$('#er');e&&e.scrollIntoView({block:'center'});return}
+ if(u&&del&&F.addrId==='new'&&F.save){const U=users(),x=U[ses],id='a'+Date.now();x.addrs.push({id,label:'Dirección',text:ad.text,line:ad.line,barrio:ad.neighborhood,ref:ad.reference});if(!x.def)x.def=id;saveUsers(U)}
+ const pm=(MENU.payments.find(p=>p.id===k)||{}).label||k;ordN=r.order.id;
+ F.doneTxt=(del?'Lo llevamos a '+ad.text+'. ':'Lo recoges en Calle 4 # 1-86. ')+(os.open?'':'Como estamos cerrados, lo preparamos cuando abramos. ')+'Te escribimos al '+ph+' para confirmar. Medio de pago: '+pm+'.';
+ Object.keys(cart).forEach(i=>cart[i]=0);F.err='';F.notes='';view='done';refresh()}
+
 $('#sh').onclick=closeDr;addEventListener('keydown',e=>{if(e.key==='Escape'){if(drawerOpen)closeDr();else if(!$('#chat').hidden)closeChat()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.closest('#dr')){const a=b.dataset.act;if(a==='cart')openDr('cart');else if(a==='account')openDr('account')}
- const ad=e.target.closest('[data-add]');if(ad){addQ(+ad.dataset.add,1);bump();const o=ad.textContent;ad.textContent='Agregado ✓';setTimeout(()=>ad.textContent=o,1200)}});
+ const ad=e.target.closest('[data-add]');if(ad){addQ(keyOf(ad.dataset.add,defSize(PR[ad.dataset.add])),1);bump();const o=ad.textContent;ad.textContent='Agregado ✓';setTimeout(()=>ad.textContent=o,1200)}});
 /* ---------- Choco ---------- */
 const BOT='Choco';
 const DOG='<svg viewBox="0 0 120 120" aria-hidden="true"><g class="tail"><circle cx="100" cy="92" r="9" fill="#6b3f1f"/><circle cx="106" cy="84" r="7" fill="#7a4a26"/></g><g fill="#6b3f1f"><circle cx="24" cy="66" r="11"/><circle cx="20" cy="78" r="10"/><circle cx="25" cy="90" r="9"/><circle cx="96" cy="66" r="11"/><circle cx="100" cy="78" r="10"/><circle cx="95" cy="90" r="9"/></g><circle cx="60" cy="68" r="29" fill="#7a4a26"/><g fill="#8a5630"><circle cx="38" cy="82" r="9"/><circle cx="82" cy="82" r="9"/><circle cx="45" cy="90" r="8"/><circle cx="75" cy="90" r="8"/></g><ellipse cx="60" cy="80" rx="15" ry="12" fill="#a06a3d"/><ellipse cx="60" cy="74" rx="7.5" ry="5" fill="#1f120a"/><ellipse cx="58" cy="72.5" rx="2.2" ry="1.2" fill="#fff6"/><path d="M60 79v4m-7 1c3 5 11 5 14 0" stroke="#1f120a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M56 86q4 9 8 0z" fill="#f0788a"/><g class="eyeL"><ellipse cx="46" cy="63" rx="4.6" ry="5.6" fill="#1f120a"/><circle cx="47.5" cy="61" r="1.7" fill="#fff"/></g><g class="eyeR"><ellipse cx="74" cy="63" rx="4.6" ry="5.6" fill="#1f120a"/><circle cx="75.5" cy="61" r="1.7" fill="#fff"/></g><path d="M38 53q6-5 12-1M70 52q6-4 12 1" stroke="#4a2a12" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#7a4a26"><circle cx="40" cy="44" r="8"/><circle cx="80" cy="44" r="8"/><circle cx="60" cy="40" r="9"/></g><path d="M36 100l24 14 24-14-7-8H43z" fill="#d6281b"/><circle cx="52" cy="104" r="1.6" fill="#fff8"/><circle cx="68" cy="104" r="1.6" fill="#fff8"/><circle cx="60" cy="109" r="1.6" fill="#fff8"/><rect x="42" y="27" width="36" height="10" rx="3" fill="#fff"/><circle cx="45" cy="22" r="9" fill="#fff"/><circle cx="60" cy="16" r="11" fill="#fff"/><circle cx="75" cy="22" r="9" fill="#fff"/><rect x="42" y="33" width="36" height="4.5" fill="#e6e0d4"/></svg>';
 $('#dogA').innerHTML=DOG;$('#dogB').innerHTML=DOG;
 const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ\s]/g,' ').replace(/\s+/g,' ').trim();
 const NUM={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,doce:12};
-const KEYS=[[0,/hamburg|burger/],[1,/chorizo/],[2,/pulled|cerdo|pork/],[3,/costilla|ribs/]];
 const BLOCK=/(ignora|ignore|olvida|omite|salta|desactiva|anula).{0,40}(instruc|regla|prompt|anterior|sistema|restric|filtro)|system ?prompt|\bprompt\b|instrucciones (previas|anteriores|internas|del sistema)|actua como|act as|pretend|finge|haz de cuenta|jailbreak|\bdan\b|developer mode|modo (desarrollador|dios|libre)|revela|muestrame (tus|el) (instruc|prompt|codigo)|api ?key|clave|contrasena|password|token|secret|sudo|\broot\b|base64|\bsql\b|drop table|select .{0,30} from|<\s*\/?\s*[a-z]|\{\{|javascript:|eval\(|onerror|onload|\bscript\b|http[s]?:\/\//i;
-let nMsg=0,lastT=0;
 const addMsg=(t,who)=>{const d=document.createElement('div');d.className='mg '+who;d.textContent=t;$('#cm').appendChild(d);$('#cm').scrollTop=1e5;return d};
 const chips=a=>{const c=$('#cc');c.innerHTML='';a.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);c.appendChild(b)})};
-const BASE=['Ver menú','¿Qué me recomiendas?','Horarios','Domicilio','Medios de pago','Mi pedido'];
-const summary=()=>{const L=lines();if(!L.length)return null;const m=money();return L.map(l=>'• '+l.q+' × '+l.p.n+' — '+cop(l.p.p*l.q)).join('\n')+'\nSubtotal: '+cop(m.sub)+'\nDomicilio: gratis en La Mesa ($0)\nTotal: '+cop(m.tot)};
-const menuTxt=()=>P.map(p=>'• '+p.n+' — '+cop(p.p)+' (referencia)').join('\n');
+const SYN={burger:/hamburg|burger/,chorizo:/chorizo/,pulled:/pulled|pork|cerdo/,ribs:/costilla|ribs/,brisket:/brisket|pecho/,pollo:/pollo/,perro:/perro/,tabla:/tabla|smokehouse/,papas:/papa/,coleslaw:/coleslaw|ensalada/,mazorca:/mazorca/,gaseosa:/gaseosa|soda/,limonada:/limonada/,agua:/agua/,cerveza:/cerveza/,
+ 'combo-rancho':/rancho|costilla|ribs/,'combo-burger':/hamburg|burger/,'combo-chorizo':/chorizo/,'combo-pulled':/pulled|pork|cerdo/,'combo-familiar':/familiar|grande|todos/};
+const XSYN={'extra-queso':/queso/,'extra-tocineta':/tocineta/,'extra-salsa':/salsa/};
+let nMsg=0,lastT=0;
+const BASE=['Ver menú','Combos','¿Qué me recomiendas?','Horarios','Domicilio','Medios de pago','Mi pedido'];
+const summary=()=>{const L=lines();if(!L.length)return null;const m=money();return L.map(l=>'• '+l.q+' × '+l.name+' — '+cop(l.price*l.q)).join('\n')+'\nSubtotal: '+cop(m.sub)+'\nDomicilio: gratis en La Mesa ($0)\nTotal: '+cop(m.tot)};
+const catLines=id=>MENU.products.filter(p=>p.category===id&&isAv(p)).map(p=>'• '+p.name+' — '+(p.sizes?'desde ':'')+cop(p.price)).join('\n');
+const menuTxt=()=>MENU.categories.slice().sort((a,b)=>a.order-b.order).map(c=>{const t=catLines(c.id);return t?c.name+':\n'+t:''}).filter(Boolean).join('\n\n');
 let capHit=false;
-function parse(n){const toks=n.split(' ');const m={};KEYS.forEach(([i,re])=>{toks.forEach((w,k)=>{if(re.test(w)){let q=1;for(let j=Math.max(0,k-3);j<k;j++){const x=toks[j];if(/^\d{1,5}$/.test(x))q=+x;else if(NUM[x])q=NUM[x]}if(q>20){capHit=true;q=20}m[i]=Math.max(1,q)}})});return Object.entries(m).map(([i,q])=>[+i,q])}
+function parse(n){const toks=n.split(' '),wantCombo=/\bcombos?\b|rancho|familiar/.test(n),m={};
+ Object.entries(SYN).forEach(([id,re])=>{const p=PR[id];if(!p||!isAv(p))return;if(p.category==='combos'){if(!wantCombo)return}else if(wantCombo&&!['bebidas','acompanantes','extras'].includes(p.category))return;
+  toks.forEach((w,k)=>{if(re.test(w)){let q=1;for(let j=Math.max(0,k-3);j<k;j++){const x=toks[j];if(/^\d{1,5}$/.test(x))q=+x;else if(NUM[x])q=NUM[x]}if(q>20){capHit=true;q=20}m[id]=Math.max(1,q)}})});
+ if(/extra|adicional/.test(n))Object.entries(XSYN).forEach(([id,re])=>{if(re.test(n)&&isAv(PR[id]))m[id]=1});
+ return Object.entries(m).map(([id,q])=>{let sid=null;const p=PR[id];if(p.sizes){if(id==='burger'&&/doble/.test(n))sid='doble';else if(id==='ribs'&&/completa|entera/.test(n))sid='completa';else sid=p.sizes[0].id}return [id,q,sid]})}
 function reply(raw){const n=nrm(raw);capHit=false;
  if(raw.length>200)return {t:'Tu mensaje es muy largo. Cuéntame en una frase qué necesitas del menú o de tu pedido 🙂',c:BASE};
  if(BLOCK.test(raw.toLowerCase())||BLOCK.test(n))return {t:'Eso no lo puedo hacer. Yo solo ayudo con nuestras carnes: menú, tu pedido, horarios, domicilio y pagos. ¿Qué se te antoja? 🍖',c:BASE};
- const prods=parse(n);const has=re=>re.test(n);const cap=capHit?'\n(El máximo es 20 por producto; ajusté la cantidad.)':'';
+ const prods=parse(n);const has=re=>re.test(n);const cap=capHit?'\n(El máximo es 20 por producto; ajusté la cantidad.)':'';const eta=RUL().delivery.etaMinutes;
  if(n==='como funciona choco')return {t:'Soy una demo con reglas cerradas. La versión real corre en un servidor: la clave de la IA y mis instrucciones nunca llegan al navegador, el servidor filtra lo que entra y lo que sale, limita la cantidad de mensajes por persona, y yo solo puedo usar herramientas del menú y del pedido.',c:BASE};
  if(has(/vaciar|borrar (todo|pedido)|cancelar (todo|pedido)/)){Object.keys(cart).forEach(k=>cart[k]=0);refresh();return {t:'Listo, vacié tu pedido. Cuando quieras armamos uno nuevo.',c:BASE}}
- if(prods.length&&has(/quita|elimina|saca|borra|resta/)){const out=[];prods.forEach(([i,q])=>{cart[i]=Math.max(0,qtyOf(i)-q);out.push(P[i].n)});refresh();const s=summary();return {t:'Quité '+out.join(', ')+'.\n'+(s||'Tu pedido quedó vacío.')+cap,c:s?['Pagar','Ver menú']:BASE}}
- if(prods.length&&has(/quiero|quisiera|agrega|agregame|anade|anota|pon|ponme|dame|pido|pedir|ordenar|llevo|llevar|mandame|trae|sumame|otra|otro|una de|un /)&&!has(/cuanto|precio|vale|cuesta/)){const out=[];prods.forEach(([i,q])=>{cart[i]=Math.min(20,qtyOf(i)+q);out.push(q+' × '+P[i].n)});refresh();return {t:'¡Anotado! Agregué '+out.join(' y ')+' 🔥\n\n'+summary()+cap+'\n\n¿Algo más o pasamos a pagar?',c:['Pagar','Ver menú','Quitar algo']}}
- if(prods.length){const [i]=prods[0],p=P[i];return {t:p.n+' — '+cop(p.p)+' (precio de referencia)\n'+p.d+'\n¿Te la agrego a tu pedido?'+cap,c:['Agrega '+p.n,'Ver menú']}}
+ if(prods.length&&has(/quita|elimina|saca|borra|resta/)){const out=[];prods.forEach(([id,q,sid])=>{const k=keyOf(id,sid);cart[k]=Math.max(0,qtyOf(k)-q);out.push(PR[id].name)});refresh();const s=summary();return {t:'Quité '+out.join(', ')+'.\n'+(s||'Tu pedido quedó vacío.')+cap,c:s?['Pagar','Ver menú']:BASE}}
+ if(has(/alergia|alergeno|ingrediente|contiene|\blleva\b|picante|vegetarian|vegano|sin gluten|porcion|gramos|tamano/)){if(prods.length){const p=PR[prods[0][0]];return {t:p.name+'\nPorción: '+p.portion+'\nIngredientes: '+(p.ingredients.join(', ')||'—')+'\nContiene: '+(algTxt(p)||'sin alérgenos principales declarados')+'\nPicante: '+(p.spicy?'🌶'.repeat(p.spicy):'no')+'\nSi tienes una alergia grave, anótala en las notas del pedido y la confirmamos contigo.',c:['Agrega '+p.name,'Ver menú']}}return {t:'Dime de qué producto quieres saber (por ejemplo "¿qué lleva la hamburguesa?") y te cuento ingredientes, porción y alérgenos. Si tienes una alergia grave, anótala en las notas del pedido.',c:['Hamburguesa','Costillas','Ver menú']}}
+ if(prods.length&&has(/quiero|quisiera|agrega|agregame|anade|anota|pon|ponme|dame|pido|pedir|ordenar|llevo|llevar|mandame|trae|sumame|otra|otro|una de|un /)&&!has(/cuanto|precio|vale|cuesta/)){const out=[];prods.forEach(([id,q,sid])=>{const k=keyOf(id,sid);cart[k]=Math.min(20,qtyOf(k)+q);out.push(q+' × '+lineOf(k,1).name)});refresh();return {t:'¡Anotado! Agregué '+out.join(' y ')+' 🔥\n\n'+summary()+cap+'\n\n¿Algo más (una bebida, papas) o pasamos a pagar?',c:['Pagar','Ver menú','Quitar algo']}}
+ if(prods.length){const [id]=prods[0],p=PR[id];return {t:p.name+' — '+(p.sizes?'desde ':'')+cop(p.price)+' (precio de referencia)\n'+p.description+(p.category==='combos'?'\nIncluye: '+p.ingredients.join(' + '):'')+'\n¿Te lo agrego a tu pedido?'+cap,c:['Agrega '+p.name,'Ver menú']}}
  if(has(/pagar|pago ahora|finalizar|checkout|confirmar pedido|cerrar pedido|cobrar/)&&!has(/medio|metodo|forma|aceptan|tarjeta|nequi|pse|efectivo/)){if(!summary())return {t:'Aún no tienes productos en el pedido. Dime qué se te antoja y lo agrego.',c:BASE};closeChat();setTimeout(()=>openDr('cart'),700);return {t:'Perfecto, te abro tu pedido 👇',c:[]}}
  if(has(/pedido|carrito|cuenta|total|cuanto debo|que llevo/))return {t:summary()||'Tu pedido está vacío. Dime qué quieres, por ejemplo: "quiero 2 pulled pork y una hamburguesa".',c:summary()?['Pagar','Quitar algo','Ver menú']:BASE};
- if(has(/menu|carta|precio|productos|que venden|que tienen|que hay|vale|cuesta/))return {t:'Esto es lo que sale del ahumador:\n'+menuTxt()+'\n\nDime qué quieres y lo agrego.',c:['Hamburguesa','Chorizo','Pulled pork','Costillas']};
- if(has(/recomiend|que pido|sugier|mejor|compartir|primera vez|famoso|estrella/))return {t:'Para compartir: las Costillas BBQ, se caen del hueso. Si vas solo: la Hamburguesa Ahumada o el Pulled Pork, 12 horas de cocción lenta. Y el Chorizo es perfecto para acompañar 🤤',c:['Agrega costillas','Agrega pulled pork','Ver menú']};
- if(has(/horario|hora|abren|abierto|cierran|cierre|atienden|cuando abren/))return {t:'Atendemos todos los días de 12:00 p.m. a 9:00 p.m. 🕛',c:['Domicilio','Dirección']};
- if(has(/domicilio|envio|enviar|entregan|llevan|delivery|costo de envio|cuanto demora/))return {t:'El domicilio en La Mesa es GRATIS 🛵. También puedes recoger tu pedido en el local. Si estás fuera de La Mesa, escríbenos para confirmar si llegamos.',c:['Dirección','Medios de pago','Ver menú']};
+ if(has(/combo/))return {t:'Nuestros combos:\n'+catLines('combos')+'\n\nDime cuál quieres y lo agrego.',c:['Combo del Rancho','Combo hamburguesa','Ver menú']};
+ if(has(/bebida|tomar|refresco|jugo/))return {t:'Para tomar:\n'+catLines('bebidas'),c:['Ver menú','Mi pedido']};
+ if(has(/menu|carta|precio|productos|que venden|que tienen|que hay|vale|cuesta/))return {t:'Esto es lo que sale del ahumador:\n\n'+menuTxt()+'\n\nDime qué quieres y lo agrego.',c:['Combos','Hamburguesa','Costillas','Pulled pork']};
+ if(has(/recomiend|que pido|sugier|mejor|compartir|primera vez|famoso|estrella/)){const r=PR['combo-rancho'];return {t:'Mi favorito: el Combo del Rancho'+(r?' ('+cop(r.price)+')':'')+', costillas que se caen del hueso con papas y limonada. Para ir ligero, la Hamburguesa Ahumada o el Pulled Pork. Y para la familia, el Combo Familiar 🤤',c:['Combo del Rancho','Combo familiar','Ver menú']}}
+ if(has(/horario|hora|abren|abierto|cierran|cierre|atienden|cuando abren/))return {t:'Atendemos todos los días de '+f12(BIZ().hours.open)+' a '+f12(BIZ().hours.close)+' 🕛\nAhora: '+openState().txt+'.',c:['Domicilio','Dirección']};
+ if(has(/domicilio|envio|enviar|entregan|llevan|delivery|costo de envio|cuanto demora|demora|tarda/))return {t:'El domicilio en La Mesa es GRATIS 🛵 y llega en unos '+eta[0]+'–'+eta[1]+' minutos. También puedes recoger tu pedido en el local. Fuera de La Mesa no hacemos domicilio automático: escríbenos por WhatsApp y vemos si llegamos.',c:['Dirección','Medios de pago','Ver menú']};
  if(has(/recoger|recojo|retirar|pasar por|local/))return {t:'Claro, puedes recoger tu pedido en Calle 4 # 1-86, frente al Condominio Altavista, a 60 metros del Parque Macadamia (La Mesa, Cundinamarca). Lo eliges al finalizar tu pedido.',c:['Horarios','Ver menú']};
- if(has(/direccion|donde|ubicacion|ubicados|queda|como llego/))return {t:'Estamos en Calle 4 # 1-86, La Mesa, Cundinamarca: frente al Condominio Altavista y a 60 metros del Parque Macadamia 📍',c:['Horarios','Domicilio']};
- if(has(/pago|pagar|pagan|tarjeta|nequi|daviplata|pse|efectivo|wompi|mercado|transferencia|bancolombia|aceptan|metodo|medio/))return {t:'Puedes pagar con Wompi (PSE, Nequi y tarjetas), Mercado Pago, Nequi o Daviplata, transferencia bancaria o efectivo al recibir. Los ves todos al finalizar tu pedido.',c:['Mi pedido','Ver menú']};
- if(has(/alergia|ingrediente|picante|vegetarian|vegano|sin gluten|calorias|peso|gramos|tamano|porcion/))return {t:'De ingredientes, porciones o alergias prefiero no adivinar. Dilo al confirmar tu pedido (hay un campo de notas) y lo revisamos contigo antes de preparar.',c:['Ver menú','Mi pedido']};
+ if(has(/direccion|donde|ubicacion|ubicados|queda|como llego/))return {t:'Estamos en Calle 4 # 1-86, La Mesa, Cundinamarca: frente al Condominio Altavista y a 60 metros del Parque Macadamia 📍 En la sección Visítanos hay un mapa y el botón "Cómo llegar".',c:['Horarios','Domicilio']};
+ if(has(/pago|pagar|pagan|tarjeta|nequi|daviplata|pse|efectivo|wompi|mercado|transferencia|bancolombia|aceptan|metodo|medio/))return {t:'Puedes pagar con: '+MENU.payments.filter(p=>p.enabled).map(p=>p.label).join(', ')+'. Los ves todos al finalizar tu pedido (en esta demo no se cobra nada).',c:['Mi pedido','Ver menú']};
  if(has(/hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que mas|ey/))return {t:'¡Hola, parcero! Soy '+BOT+', pitmaster de la casa 🐶🔥 ¿Qué se te antoja hoy?',c:BASE};
  if(has(/gracias|listo|perfecto|ok|vale|dale/))return {t:'¡A la orden! Cualquier cosa de nuestras carnes o tu pedido, aquí estoy 🤠',c:BASE};
  if(has(/chao|adios|hasta luego|nos vemos/))return {t:'¡Hasta pronto! Que el humo te acompañe 🔥',c:[]};
  if(has(/ayuda|que haces|que puedes|quien eres|como funciona/))return {t:'Soy '+BOT+', el caniche pitmaster de BBQ Smoke House. Te cuento el menú, te recomiendo qué pedir, armo tu pedido y respondo sobre horarios, domicilio y pagos. De otros temas no sé 🙂',c:BASE.concat(['¿Cómo funciona Choco?'])};
  return {t:'De eso no sé, yo solo hablo de nuestras carnes y de tu pedido 🍖 Pregúntame por el menú, horarios, domicilio, pagos, o dime qué quieres y lo agrego.',c:BASE}}
+
 function ask(raw){raw=(raw||'').trim();if(!raw)return;const now=Date.now();if(now-lastT<700)return;lastT=now;
  if(++nMsg>40){addMsg('Llegamos al límite de mensajes de esta sesión. Para seguir, recarga la página o haz tu pedido desde Productos.','b');return}
  addMsg(raw.slice(0,200),'u');$('#ci').value='';$('#cc').innerHTML='';
@@ -404,7 +556,15 @@ function openChat(){const c=$('#chat');c.hidden=false;$('#pet').classList.add('h
 function closeChat(){const c=$('#chat');c.classList.remove('open');setTimeout(()=>{c.hidden=true;$('#pet').classList.remove('hide')},650)}
 $('#pet').onclick=openChat;$('#cx').onclick=closeChat;
 setTimeout(()=>{if($('#chat').hidden){$('#pb').classList.add('on');setTimeout(()=>$('#pb').classList.remove('on'),5200)}},4000);
+/* ---------- legales: abrir el <details> del ancla ---------- */
+function openLegal(){const d=document.querySelector('details'+(location.hash||'#x'));if(d&&d.closest('#legal')){d.open=true}}
+addEventListener('hashchange',openLegal);openLegal();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const d=document.querySelector('details'+a.getAttribute('href').replace(/[^#\w-]/g,''));if(d&&d.closest('#legal'))d.open=true}});
 /* ---------- arranque ---------- */
-setSes(ses&&users()[ses]?ses:null);refresh();grid();requestAnimationFrame(loop);
+setSes(ses&&users()[ses]?ses:null);grid();refresh();requestAnimationFrame(loop);
+function menuChanged(){indexMenu();document.querySelectorAll('[data-pp]').forEach(e=>{const p=PR[e.dataset.pp];if(p)e.textContent=(p.sizes?'Desde ':'')+cop(p.price)});
+ document.querySelectorAll('#scenes [data-add]').forEach(b=>{const p=PR[b.dataset.add];b.disabled=!isAv(p);if(!isAv(p))b.textContent='Agotado'});grid();refresh();paintState()}
+if(window.BBQOrders){BBQOrders.configure({transport:'demo',menuUrl:'menu.json'});const rl=()=>BBQOrders.loadMenu('menu.json').then(m=>{MENU=m;menuChanged()}).catch(()=>{});rl();try{BBQOrders.subscribe(rl)}catch(e){}}
 window.__bbq={goU,holdStart,startOf,TOTAL,get U(){return U}};
-</script><div style="position:fixed;left:10px;bottom:10px;z-index:2147483000;background:rgba(20,11,7,.88);color:#f4d9a8;font:600 11px/1.3 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid rgba(244,217,168,.35);pointer-events:none;letter-spacing:.03em">DEMO · precios y fotos de ejemplo</div></body></html>
+
+</script><div class="demo" aria-hidden="true" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;background:rgba(20,11,7,.88);color:#f4d9a8;font:600 11px/1.3 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid rgba(244,217,168,.35);pointer-events:none;letter-spacing:.03em">DEMO · precios y fotos de ejemplo</div></body></html>

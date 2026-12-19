@@ -25,3 +25,10 @@ Transiciones de página completa (puertas de saloon, cuchilla, iris, persianas),
 
 GitHub Pages desde la rama `main`, carpeta raíz. Sin paso de build.
 
+
+## Cambios de la ronda de correcciones
+
+- Carta única desde `menu.json` (copia de `shared/menu.json`; hay una copia inline de respaldo en `index.html`): combos, ahumados, acompañantes, bebidas y adicionales, con tamaños, alérgenos y agotados.
+- Los pedidos se envían con `bbq-orders.js` (`BBQOrders.submitOrder`) y quedan en el panel de administración. **Transporte demo**: usa `localStorage` + `BroadcastChannel` del mismo origen (`cesargonzandres.github.io`); no es multi-dispositivo ni seguro. Para producción hay que pasar al transporte `http` con un backend.
+- Estado abierto/cerrado (hora de Colombia), zona y tiempo de domicilio, mapa y "Cómo llegar", WhatsApp directo (número de ejemplo: `menu.json` → `business.whatsapp`), páginas legales (borrador), reseñas de muestra marcadas como ejemplo, soporte `prefers-reduced-motion`, modo liviano en equipos modestos.
+- El impoconsumo no se muestra hasta que `rules.impoconsumoConfirmed` sea `true` en `menu.json`.
