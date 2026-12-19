@@ -24,3 +24,4 @@ Transiciones de página completa (puertas de saloon, cuchilla, iris, persianas),
 ## Publicación
 
 GitHub Pages desde la rama `main`, carpeta raíz. Sin paso de build.
+
