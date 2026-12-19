@@ -234,7 +234,7 @@ body:has(#dr.open) .demo{display:none!important}
 <section id="visita" aria-labelledby="vh2"><canvas id="emb2" aria-hidden="true"></canvas><div class="in"><h2 id="vh2">Pide<br><em>hoy.</em></h2>
 <p class="st st-live"><i></i><span>Consultando horario…</span></p>
 <div class="cols"><div><h4>Domicilio</h4><p id="vdel">Gratis en La Mesa. También puedes recoger.</p></div><div><h4>Dirección</h4><p>Calle 4 # 1-86, frente al Condominio Altavista, a 60 m del Parque Macadamia.</p></div><div><h4>Horario</h4><p>Todos los días<br>12:00 p. m. a 9:00 p. m.</p></div></div>
-<div class="mapw"><iframe title="Mapa: BBQ Smoke House, Calle 4 # 1-86, La Mesa, Cundinamarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%204%20%23%201-86%2C%20La%20Mesa%2C%20Cundinamarca&amp;z=16&amp;output=embed"></iframe></div>
+<div class="mapw" id="mapw"><iframe title="Mapa: BBQ Smoke House, Calle 4 # 1-86, La Mesa, Cundinamarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Calle%204%20%23%201-86%2C%20La%20Mesa%2C%20Cundinamarca&amp;z=16&amp;output=embed"></iframe></div>
 <div class="acts2"><a class="cta" href="#productos">Armar mi pedido →</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+4+%23+1-86%2C+La+Mesa%2C+Cundinamarca">Cómo llegar</a><a class="pill" id="waV" target="_blank" rel="noopener" href="https://wa.me/573000000000">Escríbenos por WhatsApp</a></div></div></section>
 <section id="legal" class="legal" aria-labelledby="lh2"><h2 id="lh2">Información legal</h2>
 <p class="bor"><b>Borrador de demostración.</b> Estos textos son una base para la maqueta y deben ser revisados por un abogado antes de publicar el sitio de verdad.</p>
@@ -560,6 +560,8 @@ setTimeout(()=>{if($('#chat').hidden){$('#pb').classList.add('on');setTimeout(()
 function openLegal(){const d=document.querySelector('details'+(location.hash||'#x'));if(d&&d.closest('#legal')){d.open=true}}
 addEventListener('hashchange',openLegal);openLegal();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const d=document.querySelector('details'+a.getAttribute('href').replace(/[^#\w-]/g,''));if(d&&d.closest('#legal'))d.open=true}});
+/* mapa: solo donde se puede incrustar (sitio publicado); en otros visores queda el botón Cómo llegar */
+{const f=document.querySelector('#mapw iframe');if(/(^|\.)github\.io$|^localhost$/.test(location.hostname))f.src=f.dataset.src;else document.getElementById('mapw').hidden=true}
 /* ---------- arranque ---------- */
 setSes(ses&&users()[ses]?ses:null);grid();refresh();requestAnimationFrame(loop);
 function menuChanged(){indexMenu();document.querySelectorAll('[data-pp]').forEach(e=>{const p=PR[e.dataset.pp];if(p)e.textContent=(p.sizes?'Desde ':'')+cop(p.price)});
