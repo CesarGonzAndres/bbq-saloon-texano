@@ -6,7 +6,7 @@
  *    const menu = await BBQOrders.loadMenu('menu.json');
  *    const r = await BBQOrders.submitOrder({ source:'web', customer:{name,phone}, fulfillment:{type:'delivery',address:{line,neighborhood,reference}},
  *               items:[{productId:'burger',sizeId:'doble',qty:2}], payment:{method:'cash'} });
- *    r.ok ? r.order.id : r.errors   // errors: [{code,message,field?}]
+ *    r.ok ? r.order.id : r.errors   // errors: [{code,message,field?}]   (programar: fulfillment.scheduledFor = ISO-8601 dentro del horario)
  *
  *  TRANSPORTES (se elige con BBQOrders.configure({transport})):
  *   - 'demo'  : SOLO DEMO. localStorage + BroadcastChannel del mismo origen (todas las páginas de
@@ -98,14 +98,22 @@
     var pm = (draft.payment || {}).method, pay = menu.payments.filter(function (x) { return x.id === pm && x.enabled; })[0];
     if (!pay) E('bad_payment', 'Medio de pago no disponible', 'payment.method');
     if (subtotal < menu.rules.minOrder) E('min_order', 'Pedido mínimo ' + menu.rules.minOrder, 'items');
-    if (opts.enforceHours && !isOpen(menu, now)) E('closed', 'Estamos cerrados. Atendemos de ' + menu.business.hours.open + ' a ' + menu.business.hours.close, null);
+    var sched = null, sf = f.scheduledFor;
+    if (sf) {
+      var sd = new Date(sf), diff = sd - now;
+      if (isNaN(sd) || diff < 15 * 60e3) E('bad_schedule', 'La hora programada debe ser al menos 15 minutos en el futuro', 'fulfillment.scheduledFor');
+      else if (diff > 7 * 864e5) E('bad_schedule', 'Solo se puede programar hasta 7 días', 'fulfillment.scheduledFor');
+      else if (!isOpen(menu, sd)) E('bad_schedule', 'Esa hora está fuera del horario (' + menu.business.hours.open + ' a ' + menu.business.hours.close + ')', 'fulfillment.scheduledFor');
+      else sched = sd.toISOString();
+    }
+    if (opts.enforceHours && !sched && !isOpen(menu, now)) E('closed', 'Estamos cerrados; puedes programar tu pedido. Atendemos de ' + menu.business.hours.open + ' a ' + menu.business.hours.close, null);
     if (errs.length) return { ok: false, errors: errs };
     var total = subtotal + delivery, iso = now.toISOString();
     var order = {
       schemaVersion: 1, id: opts.id || newId(now), source: ['web', 'whatsapp', 'manual'].indexOf(draft.source) >= 0 ? draft.source : 'web',
       status: 'new', createdAt: iso, updatedAt: iso, history: [{ at: iso, status: 'new', note: 'Pedido recibido (' + (draft.source || 'web') + ')' }],
       customer: { name: name, phone: phone, email: String(c.email || '').trim().slice(0, 120) || null },
-      fulfillment: { type: type, address: addr, scheduledFor: null },
+      fulfillment: { type: type, address: addr, scheduledFor: sched },
       items: items,
       totals: { currency: menu.rules.currency, subtotal: subtotal, delivery: delivery, discount: 0, total: total, impoconsumoRate: menu.rules.impoconsumoRate, impoconsumoIncluded: total * menu.rules.impoconsumoRate / (1 + menu.rules.impoconsumoRate) },
       payment: { method: pm, status: 'pending', reference: null },

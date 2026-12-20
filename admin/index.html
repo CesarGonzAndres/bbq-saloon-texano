@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin · BBQ Smoke House</title>
+<style>
+:root{--bg:#1a110b;--card:#2a1c12;--line:#4a3322;--ac:#e8a33d;--tx:#f3e6d3;--mut:#a89580;--ok:#6bbf59;--bad:#d9534f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:2px solid var(--line);background:#120b07;position:sticky;top:0;z-index:5}
+header h1{color:var(--ac);font-size:20px}header .sp{flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px}
+nav button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:9px 14px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--ac);color:#1a110b;font-weight:700}
+main{padding:0 20px 60px;max-width:1000px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi b{display:block;font-size:26px;color:var(--ac)}.kpi span{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;background:#150e09;border:1px solid var(--line);color:var(--tx);border-radius:7px;font:inherit}
+input[type=checkbox]{width:auto}
+button.b{background:var(--ac);color:#1a110b;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--line);padding:7px 11px;border-radius:8px;cursor:pointer}
+button.d{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:7px 11px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.tag{padding:2px 9px;border-radius:20px;font-size:12px;background:#3a2a1c}
+.s-new{background:#7a5a10}.s-preparing{background:#1f5e8a}.s-ready{background:#5a3a8a}.s-delivered{background:#2f6d2f}.s-cancelled{background:#7a2a2a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:120px}
+.hide{display:none}.note{color:var(--mut);font-size:13px}
+#login{max-width:340px;margin:12vh auto;text-align:center}
+.thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#150e09;display:inline-block;text-align:center;line-height:48px;font-size:24px}
+</style></head><body><div style="background:#d9534f;color:#fff;text-align:center;padding:8px 12px;font:700 13px system-ui,sans-serif;position:sticky;top:0;z-index:99">⚠️ DEMO — panel de demostración. El PIN se guarda en tu navegador y NO es seguridad real. Solo ve los pedidos hechos en este mismo navegador. No uses datos reales.</div>
+
+<div id="login" class="card"><h2 style="color:var(--ac)">🔥 BBQ Smoke House</h2><p class="note">Panel de administración</p>
+<label>PIN de acceso</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN" autofocus>
+<p class="note" id="pinhelp"></p><p><button class="b" onclick="login()">Entrar</button></p></div>
+
+<div id="app" class="hide">
+<header><h1>🔥 BBQ Smoke House · Admin</h1><span class="sp"></span><span id="open" class="tag"></span><button class="g" onclick="logout()">Salir</button></header>
+<nav id="nav"></nav><main id="main"></main></div>
+
+<script src="../bbq-orders.js"></script>
+<script>
+const K='bbq_admin_v1';
+const COP=n=>'$'+Number(n||0).toLocaleString('es-CO');
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const ESTADOS=BBQOrders.STATUSES,EST=BBQOrders.STATUS_ES,PAGOS={cash:'Efectivo',transfer:'Transferencia',nequi:'Nequi',wompi:'Wompi',mercadopago:'Mercado Pago'};
+let MENU=null,ORD=[];
+const CFG=JSON.parse(localStorage.getItem('bbq_admin_cfg')||'{}');BBQOrders.configure({transport:CFG.transport||'demo',endpoint:CFG.endpoint||'',adminToken:CFG.token||''});
+async function refresh(){try{MENU=await BBQOrders.loadMenu('../menu.json')}catch(e){MENU=MENU||{products:[],categories:[],business:{hours:{open:'12:00',close:'21:00'}},rules:{},payments:[],err:1}}
+ try{ORD=await BBQOrders.listOrders()}catch(e){ORD=[]}
+ const n=ORD.filter(o=>o.status=='new').length;if(known!==null&&n>known){try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=').play()}catch{}document.title='🔔 Pedido nuevo · Admin'}known=n;if(!$('app').classList.contains('hide'))render()}
+let known=null;
+const def=()=>({pin:'',
+ negocio:{nombre:'BBQ Smoke House',direccion:'Calle 4 # 1-86, La Mesa, Cundinamarca (frente al Condominio Altavista, 60 m del Parque Macadamia)',whatsapp:'',costoDomicilio:0,zona:'La Mesa',pedidoMinimo:0,cerradoManual:false,aviso:''},
+ horario:DIAS.map((d,i)=>({dia:d,abierto:true,desde:'12:00',hasta:'21:00'})),
+ productos:[
+ {id:1,emoji:'🍔',nombre:'Hamburguesa Ahumada',desc:'Carne ahumada 8h, queso cheddar, salsa BBQ',precio:28000,foto:'',activo:true,agotado:false,destacado:true},
+ {id:2,emoji:'🌭',nombre:'Chorizo Artesanal',desc:'Receta de la casa, ahumado en leña',precio:18000,foto:'',activo:true,agotado:false,destacado:false},
+ {id:3,emoji:'🥩',nombre:'Pulled Pork',desc:'Cerdo deshebrado, cocción lenta 12h',precio:32000,foto:'',activo:true,agotado:false,destacado:false},
+ {id:4,emoji:'🍖',nombre:'Costillas BBQ',desc:'Media tira glaseada, se caen del hueso',precio:45000,foto:'',activo:true,agotado:false,destacado:true}],
+ pedidos:[],
+ pagos:{efectivo:true,transferencia:true,wompi:false,mercadopago:false,wompiPublica:'',mpPublica:'',nequi:''},
+ cupones:[]});
+let S=JSON.parse(localStorage.getItem(K)||'null')||def();
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tab='resumen';
+const TABS=[['resumen','📊 Resumen'],['pedidos','🧾 Pedidos'],['productos','🍖 Carta'],['horario','🕐 Horario y negocio'],['pagos','💳 Pagos'],['cupones','🏷️ Promos'],['datos','🔌 Conexión y datos']];
+
+// --- acceso (PIN local; ver nota en Datos) ---
+const h=s=>{let x=5381;for(const c of s)x=((x<<5)+x+c.charCodeAt(0))>>>0;return String(x)};
+$('pinhelp').textContent=S.pin?'':'Primera vez: el PIN que escribas será tu PIN.';
+function login(){const p=$('pin').value;if(!p)return;
+ if(!S.pin){S.pin=h(p);save()}else if(S.pin!==h(p)){alert('PIN incorrecto');return}
+ sessionStorage.ok=1;start()}
+function logout(){sessionStorage.removeItem('ok');location.reload()}
+$('pin').addEventListener('keydown',e=>e.key==='Enter'&&login());
+function start(){$('login').classList.add('hide');$('app').classList.remove('hide');refresh();BBQOrders.subscribe(refresh)}
+
+function estaAbierto(){if(S.negocio.cerradoManual)return false;const n=new Date(),d=S.horario[n.getDay()];if(!d.abierto)return false;
+ const m=n.getHours()*60+n.getMinutes(),f=t=>+t.slice(0,2)*60+ +t.slice(3);return m>=f(d.desde)&&m<f(d.hasta)}
+
+function render(){
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}${k=='pedidos'&&ORD.some(p=>p.status=='new')?' •':''}</button>`).join('');
+ const o=estaAbierto();$('open').textContent=o?'Abierto ahora':'Cerrado ahora';$('open').style.background=o?'#2f6d2f':'#7a2a2a';
+ $('main').innerHTML=V[tab]();}
+
+const V={
+resumen(){const hoy=new Date().toDateString(),ps=ORD.filter(p=>new Date(p.createdAt).toDateString()==hoy&&p.status!='cancelled');
+ const ing=ps.reduce((a,p)=>a+p.totals.total,0),cnt={};ORD.filter(p=>p.status!='cancelled').forEach(p=>p.items.forEach(i=>cnt[i.name]=(cnt[i.name]||0)+i.qty));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4),web=ORD.filter(o=>o.source=='web').length,wa=ORD.filter(o=>o.source=='whatsapp').length;
+ return `<div class="grid"><div class="card kpi"><b>${ps.length}</b><span>Pedidos hoy</span></div><div class="card kpi"><b>${COP(ing)}</b><span>Ventas hoy</span></div><div class="card kpi"><b>${ORD.filter(p=>p.status=='new').length}</b><span>Pedidos nuevos sin atender</span></div><div class="card kpi"><b>${ps.length?COP(Math.round(ing/ps.length)):'—'}</b><span>Ticket promedio</span></div></div>
+ <div class="card"><h3>Origen de los pedidos</h3><p>🌐 Web: <b>${web}</b> · 💬 WhatsApp: <b>${wa}</b> · ✍️ Manual: <b>${ORD.length-web-wa}</b></p></div>
+ <div class="card"><h3>Control rápido</h3><p><label><input type="checkbox" ${S.negocio.cerradoManual?'checked':''} onchange="S.negocio.cerradoManual=this.checked;save();render()"> Cerrar la tienda ahora (ignora el horario)</label></p>
+ <label>Aviso en el sitio (ej: «Hoy se acabó el pulled pork»)</label><input value="${esc(S.negocio.aviso)}" onchange="S.negocio.aviso=this.value;save()"></div>
+ <div class="card"><h3>Más vendidos</h3>${top.length?top.map(t=>`<p>${esc(t[0])} — <b>${t[1]}</b></p>`).join(''):'<p class="note">Aún no hay ventas registradas.</p>'}</div>`},
+
+pedidos(){
+ const act=p=>!['delivered','cancelled'].includes(p.status);
+ const cnt=e=>ORD.filter(p=>e=='activos'?act(p):e=='todos'?true:p.status==e).length;
+ const chips=[['activos','Activos'],...ESTADOS.map(e=>[e,EST[e]]),['todos','Todos']];
+ let L=ORD.filter(p=>fil=='activos'?act(p):fil=='todos'?true:p.status==fil);
+ if(q){const t=q.toLowerCase();L=L.filter(p=>(p.id+' '+p.customer.name+' '+p.customer.phone+' '+(p.fulfillment.address?.line||'')).toLowerCase().includes(t))}
+ const T=p=>new Date(p.createdAt).getTime();L=L.slice().sort((x,y)=>fil=='activos'?T(x)-T(y):T(y)-T(x));
+ const SRC={web:'🌐 Web',whatsapp:'💬 WhatsApp',manual:'✍️ Manual'};
+ return `<div class="card"><div class="row"><div style="flex:3"><input id="q" placeholder="Buscar por #, cliente, teléfono o dirección" value="${esc(q)}" oninput="q=this.value;render();$('q').focus();$('q').setSelectionRange(q.length,q.length)"></div><button class="b" style="flex:0 0 auto" onclick="nuevoPedido()">+ Pedido manual</button></div>
+ <p style="margin:10px 0 0">${chips.map(([k,l])=>`<button class="${fil==k?'b':'g'}" style="margin:2px" onclick="fil='${k}';render()">${l} (${cnt(k)})</button>`).join('')}</p></div>`+
+ (L.length?L.map(p=>{const i=ESTADOS.indexOf(p.status),sig=ESTADOS[i+1],mins=Math.round((Date.now()-T(p))/60000),del=p.fulfillment.type=='delivery',paid=p.payment.status=='paid';
+ return `<div class="card" style="border-left:5px solid ${act(p)?'var(--ac)':'var(--line)'}"><div class="row"><div style="flex:3"><b>${esc(p.id)}</b> · ${esc(p.customer.name)} <span class="tag s-${p.status}">${EST[p.status]}</span> <span class="tag">${paid?'💰 Pagado':'⏳ Pago pendiente'}</span> <span class="tag">${del?'🛵 Domicilio':'🏪 Recoger'}</span> <span class="tag">${SRC[p.source]||p.source}</span>
+ ${p.fulfillment.scheduledFor?`<div style="color:var(--ac)"><b>⏰ Programado para ${new Date(p.fulfillment.scheduledFor).toLocaleString('es-CO',{weekday:'short',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})}</b></div>`:''}<div class="note">${new Date(p.createdAt).toLocaleString('es-CO')} · hace ${mins<60?mins+' min':Math.floor(mins/60)+' h'} · ${esc(PAGOS[p.payment.method]||p.payment.method)}</div>
+ ${del?`<div>📍 ${esc(p.fulfillment.address.line)} ${esc(p.fulfillment.address.neighborhood||'')} ${p.fulfillment.address.reference?'· '+esc(p.fulfillment.address.reference):''}</div>`:''}<div>📞 ${esc(p.customer.phone)}</div>
+ <table style="margin-top:6px">${p.items.map(x=>`<tr><td>${x.qty}× ${esc(x.name)}${x.note?` <i class="note">(${esc(x.note)})</i>`:''}</td><td style="text-align:right">${COP(x.lineTotal)}</td></tr>`).join('')}${p.totals.delivery?`<tr><td>Domicilio</td><td style="text-align:right">${COP(p.totals.delivery)}</td></tr>`:''}<tr><td><b>Total</b> <span class="note">(incluye impoconsumo ${COP(p.totals.impoconsumoIncluded)})</span></td><td style="text-align:right"><b>${COP(p.totals.total)}</b></td></tr></table>
+ ${p.notes?`<div class="note">📝 Cliente: ${esc(p.notes)}</div>`:''}
+ <details style="margin-top:8px"><summary class="note" style="cursor:pointer">Historial (${p.history.length})</summary>${p.history.map(h=>`<div class="note">${new Date(h.at).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})} · ${EST[h.status]||h.status}${h.note?' · '+esc(h.note):''}</div>`).join('')}</details></div>
+ <div style="flex:1;min-width:190px">
+ ${sig&&sig!='cancelled'&&p.status!='cancelled'?`<button class="b" style="width:100%;margin-bottom:6px" onclick="estado('${p.id}','${sig}')">${{preparing:'▶ Empezar a preparar',ready:'✅ Marcar listo',delivered:'🛵 Entregado'}[sig]}</button>`:''}
+ <select onchange="estado('${p.id}',this.value)">${ESTADOS.map(e=>`<option value="${e}" ${e==p.status?'selected':''}>${EST[e]}</option>`).join('')}</select>
+ <button class="g" style="width:100%;margin-top:6px" onclick="BBQOrders.patchOrder('${p.id}',{payment:{status:'${paid?'pending':'paid'}'}}).then(refresh)">${paid?'Quitar pagado':'💰 Marcar pagado'}</button>
+ <a class="g" style="display:block;text-align:center;margin-top:6px;text-decoration:none;color:var(--ac)" target="_blank" rel="noopener" href="https://wa.me/57${p.customer.phone}?text=${encodeURIComponent(msg(p))}">💬 Avisar por WhatsApp</a>
+ <button class="g" style="width:100%;margin-top:6px" onclick="imprimir('${p.id}')">🖨 Imprimir comanda</button></div></div></div>`}).join(''):'<p class="note">No hay pedidos en esta vista. Los pedidos del sitio y del bot de WhatsApp aparecen aquí en la misma lista.</p>')},
+
+productos(){const demo=BBQOrders.config.transport=='demo';
+ return `<div class="card"><p class="note">La carta única vive en <b>menu.json</b> (la leen los sitios, el bot y este panel). ${demo?'En modo demo, agotar/precio se guardan en este navegador y los sitios del mismo origen los respetan.':'Con backend real, cambia la carta en menu.json (o en la base de datos) y el sitio la lee de ahí.'}${MENU.err?' <b style="color:var(--bad)">No se pudo cargar ../menu.json (abre el panel desde un servidor, no con file://).</b>':''}</p></div>`+
+ MENU.categories.slice().sort((a,b)=>a.order-b.order).map(c=>`<h3 style="margin:18px 0 4px">${esc(c.name)}</h3>`+MENU.products.filter(p=>p.category==c.id).map(p=>`<div class="card"><div class="row"><div style="flex:0 0 56px">${p.photo?`<img class="thumb" alt="" src="../${esc(p.photo)}">`:`<span class="thumb">${p.emoji}</span>`}</div>
+ <div style="flex:3"><b>${esc(p.name)}</b> ${p.featured?'⭐':''} ${!p.available?'<span class="tag s-cancelled">Agotado</span>':''}<div class="note">${esc(p.description)}</div><div class="note">Alérgenos: ${esc(p.allergens.join(', ')||'ninguno declarado')}</div></div>
+ <div><b>${COP(p.price)}</b>${p.sizes?`<div class="note">${p.sizes.map(z=>esc(z.label)+' '+COP(z.price)).join('<br>')}</div>`:''}</div>${demo?`<div style="flex:0 0 auto"><button class="g" onclick="BBQOrders.setMenuOverride('${p.id}',{available:${!p.available}});refresh()">${p.available?'Agotar':'Hay stock'}</button></div>`:''}</div></div>`).join('')).join('')},
+
+horario(){const n=S.negocio;return `<div class="card"><h3>Horario</h3><table>${S.horario.map((d,i)=>`<tr><td>${d.dia}</td><td><label style="margin:0"><input type="checkbox" ${d.abierto?'checked':''} onchange="S.horario[${i}].abierto=this.checked;save();render()"> Abierto</label></td><td><input type="time" value="${d.desde}" onchange="S.horario[${i}].desde=this.value;save()"></td><td><input type="time" value="${d.hasta}" onchange="S.horario[${i}].hasta=this.value;save()"></td></tr>`).join('')}</table></div>
+ <div class="card"><h3>Datos del negocio y domicilios</h3>
+ ${[['nombre','Nombre'],['direccion','Dirección'],['whatsapp','WhatsApp (solo números, ej 3001234567)'],['zona','Zona de domicilio gratis'],['costoDomicilio','Costo domicilio fuera de zona (COP)','number'],['pedidoMinimo','Pedido mínimo (COP)','number']].map(([k,l,t])=>`<label>${l}</label><input type="${t||'text'}" value="${esc(n[k])}" onchange="S.negocio['${k}']=this.type=='number'?+this.value:this.value;save()">`).join('')}</div>`},
+
+pagos(){const p=S.pagos,c=(k,l)=>`<p><label style="color:var(--tx)"><input type="checkbox" ${p[k]?'checked':''} onchange="S.pagos['${k}']=this.checked;save()"> ${l}</label></p>`;
+ return `<div class="card"><h3>Medios de pago activos</h3>${c('efectivo','Efectivo contra entrega / al recoger')}${c('transferencia','Transferencia (Nequi / Bancolombia)')}${c('wompi','Wompi (tarjeta, PSE, Nequi)')}${c('mercadopago','Mercado Pago')}
+ <label>Número Nequi / cuenta para transferencias</label><input value="${esc(p.nequi)}" onchange="S.pagos.nequi=this.value;save()">
+ <label>Wompi · llave pública</label><input value="${esc(p.wompiPublica)}" onchange="S.pagos.wompiPublica=this.value;save()">
+ <label>Mercado Pago · public key</label><input value="${esc(p.mpPublica)}" onchange="S.pagos.mpPublica=this.value;save()">
+ <p class="note">Solo llaves públicas aquí. Las llaves privadas nunca van en el navegador: irán en el servidor cuando se integre la pasarela.</p></div>`},
+
+cupones(){return `<div class="card"><h3>Cupones</h3><div class="row"><div><label>Código</label><input id="cc"></div><div><label>% descuento</label><input id="cp" type="number" min="1" max="100"></div><button class="b" style="flex:0 0 auto" onclick="addCup()">Crear</button></div></div>`+
+ `<div class="card">${S.cupones.length?S.cupones.map((c,i)=>`<p><b>${esc(c.codigo)}</b> — ${c.pct}% <button class="d" onclick="S.cupones.splice(${i},1);save();render()">Borrar</button></p>`).join(''):'<p class="note">Sin cupones.</p>'}</div>`},
+
+datos(){const c=BBQOrders.config;return `<div class="card"><h3>Conexión de pedidos</h3>
+ <p class="note"><b>Modo demo</b> (por defecto): los pedidos de los sitios llegan por el almacenamiento del navegador del <i>mismo origen</i> (BroadcastChannel/localStorage). Sirve para demostrar el flujo en un solo equipo; <b>no es seguro ni funciona entre dispositivos</b>. <b>Modo servidor</b>: usa un backend real (shared/orders-server.js u otro) con token de admin; ahí sí llegan los pedidos de cualquier celular y del bot de WhatsApp.</p>
+ <label>Transporte</label><select id="ct"><option value="demo" ${c.transport=='demo'?'selected':''}>Demo (mismo navegador)</option><option value="http" ${c.transport=='http'?'selected':''}>Servidor (HTTP)</option></select>
+ <label>URL del servidor</label><input id="ce" value="${esc(c.endpoint)}" placeholder="https://pedidos.tu-dominio.com">
+ <label>Token de administrador (se guarda solo en este navegador)</label><input id="ck" type="password" value="${esc(c.adminToken)}">
+ <p><button class="b" onclick="localStorage.setItem('bbq_admin_cfg',JSON.stringify({transport:$('ct').value,endpoint:$('ce').value.trim(),token:$('ck').value}));location.reload()">Guardar y recargar</button></p></div>
+ <div class="card"><h3>Pedidos del bot de WhatsApp (modo demo)</h3><p class="note">Sin servidor, el bot escribe <code>pedidos.jsonl</code>. Impórtalo aquí para verlo en la misma lista (se ignoran los repetidos).</p>
+ <label class="g" style="display:inline-block;border:1px solid var(--line);padding:7px 11px;border-radius:8px;cursor:pointer">Importar pedidos.jsonl<input type="file" accept=".jsonl,.json" class="hide" onchange="impJsonl(this.files[0])"></label></div>
+ <div class="card"><h3>Respaldo</h3><button class="b" onclick="exp()">Exportar pedidos (JSON)</button> <button class="d" onclick="if(confirm('¿Borrar los pedidos DEMO de este navegador?')){localStorage.removeItem('bbq_orders_v1');refresh()}">Borrar pedidos demo</button></div>
+ <div class="card"><h3>Importante</h3><p class="note">Este panel <b>no debe publicarse como herramienta de producción</b>: el PIN vive en el navegador y no es seguridad real. Para producción el acceso debe ser con login en el servidor (Supabase Auth, Cloudflare Access, etc.). Ver shared/BACKEND.md.</p></div>`}
+};
+
+let fil='activos',q='';
+function estado(id,e){let note='';if(e=='cancelled'){const r=prompt('Motivo de cancelación');if(r===null)return;note='Motivo: '+r}BBQOrders.updateStatus(id,e,note).then(refresh)}
+function msg(p){const t={new:'recibimos tu pedido',preparing:'estamos preparando tu pedido 🔥',ready:p.fulfillment.type=='delivery'?'tu pedido ya va en camino 🛵':'tu pedido está listo para recoger',delivered:'¡gracias por tu compra! 🤠',cancelled:'tuvimos que cancelar tu pedido'}[p.status];return `Hola ${p.customer.name}, BBQ Smoke House: ${t} (${p.id}). Total ${COP(p.totals.total)}.`}
+function imprimir(id){const p=ORD.find(x=>x.id==id),w=open('','_blank','width=380,height=600');const E=esc;w.document.write(`<pre style="font:14px monospace">BBQ SMOKE HOUSE\nPedido ${E(p.id)}  ${new Date(p.createdAt).toLocaleString('es-CO')}\n${E(p.customer.name)} ${E(p.customer.phone)}\n${p.fulfillment.type=='delivery'?'DOMICILIO: '+E(p.fulfillment.address.line):'RECOGER'}\n----------------\n${p.items.map(i=>i.qty+'x '+E(i.name)).join('\n')}\n----------------\nTOTAL ${COP(p.totals.total)} (${p.payment.status=='paid'?'PAGADO':'por cobrar'} - ${E(p.payment.method)})\n${E(p.notes||'')}</pre>`);w.print()}
+async function nuevoPedido(){const c=prompt('Nombre del cliente');if(!c)return;const ph=prompt('Celular (10 dígitos)');if(!ph)return;
+ const it=MENU.products.filter(p=>p.available);const txt=prompt('Escribe los números, ej: 2x1, 4\n'+it.map((p,i)=>(i+1)+'. '+p.name+' '+COP(p.price)).join('\n'));if(!txt)return;
+ const items=[];for(const part of txt.split(',')){const m=part.trim().match(/^(?:(\d+)\s*x\s*)?(\d+)$/i),p=m&&it[+m[2]-1];if(!p){alert('No entendí: '+part);return}items.push({productId:p.id,qty:+m[1]||1})}
+ const dom=confirm('¿Es domicilio? (Cancelar = recoger)');const line=dom?prompt('Dirección')||'':'';
+ const r=await BBQOrders.submitOrder({source:'manual',customer:{name:c,phone:ph},items,fulfillment:dom?{type:'delivery',address:{line}}:{type:'pickup'},payment:{method:'cash'}});
+ if(!r.ok)alert(r.errors.map(e=>e.message).join('\n'));refresh()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ORD,null,2)],{type:'application/json'}));a.download='pedidos-bbq.json';a.click()}
+function impJsonl(f){const r=new FileReader();r.onload=()=>{try{const arr=r.result.trim().split('\n').map(l=>JSON.parse(l));alert(BBQOrders.importOrders(arr)+' pedidos importados');refresh()}catch{alert('Archivo inválido')}};r.readAsText(f)}
+function addCup(){const c=$('cc').value.trim().toUpperCase(),p=+$('cp').value;if(!c||!p)return;S.cupones.push({codigo:c,pct:p});save();render()}
+if(sessionStorage.ok&&S.pin)start();
+</script></body></html>
