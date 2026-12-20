@@ -1,169 +1,603 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Admin · BBQ Smoke House</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBQ Smoke House · Centro de operaciones</title>
 <style>
-:root{--bg:#1a110b;--card:#2a1c12;--line:#4a3322;--ac:#e8a33d;--tx:#f3e6d3;--mut:#a89580;--ok:#6bbf59;--bad:#d9534f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
-h1,h2,h3{font-family:Georgia,serif;margin:0}
-header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:2px solid var(--line);background:#120b07;position:sticky;top:0;z-index:5}
-header h1{color:var(--ac);font-size:20px}header .sp{flex:1}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px}
-nav button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:9px 14px;border-radius:8px;cursor:pointer}
-nav button.on{background:var(--ac);color:#1a110b;font-weight:700}
-main{padding:0 20px 60px;max-width:1000px;margin:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.kpi b{display:block;font-size:26px;color:var(--ac)}.kpi span{color:var(--mut);font-size:13px}
-label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
-input,select,textarea{width:100%;padding:9px;background:#150e09;border:1px solid var(--line);color:var(--tx);border-radius:7px;font:inherit}
-input[type=checkbox]{width:auto}
-button.b{background:var(--ac);color:#1a110b;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer}
-button.g{background:transparent;color:var(--tx);border:1px solid var(--line);padding:7px 11px;border-radius:8px;cursor:pointer}
-button.d{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:7px 11px;border-radius:8px;cursor:pointer}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mut);font-size:12px;text-transform:uppercase}
-.tag{padding:2px 9px;border-radius:20px;font-size:12px;background:#3a2a1c}
-.s-new{background:#7a5a10}.s-preparing{background:#1f5e8a}.s-ready{background:#5a3a8a}.s-delivered{background:#2f6d2f}.s-cancelled{background:#7a2a2a}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:120px}
-.hide{display:none}.note{color:var(--mut);font-size:13px}
-#login{max-width:340px;margin:12vh auto;text-align:center}
-.thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#150e09;display:inline-block;text-align:center;line-height:48px;font-size:24px}
-</style></head><body><div style="background:#d9534f;color:#fff;text-align:center;padding:8px 12px;font:700 13px system-ui,sans-serif;position:sticky;top:0;z-index:99">⚠️ DEMO — panel de demostración. El PIN se guarda en tu navegador y NO es seguridad real. Solo ve los pedidos hechos en este mismo navegador. No uses datos reales.</div>
+:root{--bg:#0e0a07;--p1:#17100b;--p2:#1f1610;--p3:#2a1e15;--line:#33261a;--tx:#f4e9da;--mut:#a8957f;--ac:#f0a63a;--ac2:#e2552c;--ok:#6fcf6a;--warn:#f0c13a;--bad:#ef5d57;--info:#5aa9e6;--vio:#a78bfa;--r:14px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.hide{display:none!important}.mut{color:var(--mut)}.sm{font-size:12px}.r{text-align:right}.nw{white-space:nowrap}
+/* login */
+#login{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 70% -10%,#3a1d0e 0,transparent 60%),var(--bg)}
+.lbox{width:min(760px,100%)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#1a0f07;font-weight:900}
+.brand b{font:700 20px Georgia,serif;display:block}.brand span{color:var(--mut);font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.rc{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;transition:.15s}
+.rc:hover{border-color:var(--ac);transform:translateY(-2px)}
+.rc .av{margin-bottom:10px}.rc b{display:block}.rc span{color:var(--mut);font-size:12px}
+.pinbox{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px;max-width:340px;margin:auto}
+.pinbox input{text-align:center;font-size:22px;letter-spacing:.4em}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:6px 0}
+/* app shell */
+#demo{background:#7a4a10;color:#fff3dc;text-align:center;font-size:12.5px;padding:5px 10px;position:fixed;top:0;left:0;right:0;z-index:70}body{padding-top:28px}#app{display:grid;grid-template-columns:232px 1fr;height:100%}
+#side{background:var(--p1);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
+#side .brand{padding:4px 8px;margin-bottom:14px}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);padding:14px 10px 6px}
+.nv{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;border-radius:10px;padding:9px 10px;color:#d6c6b0;text-align:left;position:relative}
+.nv:hover{background:var(--p2)}.nv.on{background:var(--p3);color:var(--tx);box-shadow:inset 3px 0 0 var(--ac)}
+.nv svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bdg{margin-left:auto;background:var(--ac2);color:#fff;border-radius:20px;font-size:11px;font-weight:700;padding:1px 7px}
+.me{margin-top:auto;border-top:1px solid var(--line);padding:12px 6px 2px;display:flex;gap:10px;align-items:center}
+.me b{display:block;font-size:13px}.me span{font-size:12px;color:var(--mut)}
+#mainwrap{display:flex;flex-direction:column;min-width:0;height:100%}
+#top{display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid var(--line);background:rgba(14,10,7,.85);backdrop-filter:blur(8px)}
+#top h1{font-size:19px}
+.sp{flex:1}
+.srch{display:flex;align-items:center;gap:8px;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--mut);min-width:230px}
+.srch kbd{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+#view{flex:1;overflow:auto;padding:20px 22px 60px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:20px;padding:4px 11px;background:var(--p2);border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.dot.off{background:var(--bad)}
+/* components */
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#1a0f07;flex:none}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:15px;margin-bottom:2px}.card .sub{color:var(--mut);font-size:12px;margin-bottom:12px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:2fr 1fr}@media(max-width:1000px){.g3{grid-template-columns:1fr}}
+.kpi .lb{color:var(--mut);font-size:12px}.kpi .v{font-size:27px;font-weight:800;margin:4px 0;letter-spacing:-.02em}
+.dl{font-size:12px;font-weight:600}.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}.dl.fl{color:var(--mut)}
+.btn{background:var(--ac);color:#1a0f07;border:0;border-radius:10px;padding:9px 15px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}.btn.sec{background:var(--p3);color:var(--tx);border:1px solid var(--line)}
+.btn.dng{background:transparent;color:var(--bad);border:1px solid var(--bad)}.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.big{padding:14px 18px;font-size:16px;width:100%;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 9px;background:var(--p3);border:1px solid var(--line);color:#e4d3bd}
+.chip.ok{background:#173a1a;color:#9be296;border-color:#2b5a2e}.chip.warn{background:#3d3210;color:#f3d77a;border-color:#6a561a}
+.chip.bad{background:#40181a;color:#ff9b96;border-color:#6d2b2d}.chip.info{background:#142c42;color:#9fcdf2;border-color:#25507a}.chip.vio{background:#2a2145;color:#c9b8fb;border-color:#483a7c}
+.seg{display:inline-flex;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:none;border:0;border-radius:8px;padding:6px 12px;color:var(--mut)}.seg button.on{background:var(--p3);color:var(--tx);font-weight:600}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+table.t{width:100%;border-collapse:collapse}.t th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600}
+.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr.cl{cursor:pointer}.t tr.cl:hover td{background:var(--p2)}
+.empty{text-align:center;color:var(--mut);padding:34px 10px}
+.hb{display:flex;align-items:center;gap:10px;margin:7px 0}.hb .n{flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{flex:1;background:var(--p3);height:9px;border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:6px}.hb .q{flex:0 0 auto;min-width:58px;text-align:right;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-size:10.5px}
+.heat{display:grid;grid-template-columns:34px repeat(12,1fr);gap:3px;font-size:10px;color:var(--mut)}.heat div{aspect-ratio:1.5;border-radius:4px;display:grid;place-items:center}
+/* kanban & kds */
+.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;align-items:start;overflow-x:auto}
+.col{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:200px}
+.col h4{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;font-size:13px}.col h4 .c{margin-left:auto;background:var(--p3);border-radius:20px;padding:0 8px;font-size:12px}
+.oc{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;border-left:4px solid var(--info)}
+.oc:hover{border-color:var(--ac)}.oc.w{border-left-color:var(--warn)}.oc.l{border-left-color:var(--bad)}.oc.g{border-left-color:var(--ok)}
+.oc .h{display:flex;align-items:center;gap:8px}.oc ul{margin:8px 0;padding-left:16px;color:#dbc9b0}.oc .f{display:flex;align-items:center;gap:8px;margin-top:8px}
+.kds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tk{background:var(--p2);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tk.w{border-color:var(--warn)}.tk.l{border-color:var(--bad);box-shadow:0 0 0 3px #ef5d5726}.tk.g{border-color:#2b5a2e}
+.tk .top{display:flex;align-items:center;gap:10px}.tk .tm{margin-left:auto;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.tk .it{font-size:19px;font-weight:700;display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}.tk .it b{color:var(--ac);min-width:34px}
+.tk .nt{background:#3d3210;border:1px solid #6a561a;color:#f6e19a;border-radius:10px;padding:7px 10px;font-weight:600}
+.prod{display:flex;gap:10px;flex-wrap:wrap}.prod .pp{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px}.prod .pp b{color:var(--ac);font-size:22px;margin-right:6px}
+/* clients */
+.split{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}@media(max-width:1000px){.split{grid-template-columns:1fr}}
+.li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent}.li:hover{background:var(--p2)}.li.on{background:var(--p3);border-color:var(--line)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}.tl>div{position:relative;padding:6px 0}.tl>div:before{content:"";position:absolute;left:-22px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.stars{color:var(--ac);letter-spacing:2px}
+/* overlay */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;justify-content:flex-end}
+#ov.c{justify-content:center;align-items:flex-start;padding-top:9vh}
+.dw{width:min(480px,100%);background:var(--p1);border-left:1px solid var(--line);height:100%;overflow:auto;padding:20px}
+.mdl{width:min(480px,94%);background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px;max-height:84vh;overflow:auto}
+.steps{display:flex;gap:6px;margin:12px 0}.steps i{flex:1;height:6px;border-radius:4px;background:var(--p3)}.steps i.d{background:var(--ac)}
+.pal input{font-size:16px;padding:13px}.pal .res{margin-top:10px;max-height:50vh;overflow:auto}.pal .ri{padding:9px 10px;border-radius:9px;cursor:pointer;display:flex;gap:10px;align-items:center}.pal .ri.on,.pal .ri:hover{background:var(--p3)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center}
+#toast div{background:var(--p3);border:1px solid var(--ac);border-radius:12px;padding:10px 16px;box-shadow:0 8px 30px #0008}
+.note{background:var(--p2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--mut);font-size:12.5px}
+.demo{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mut);margin-left:6px;vertical-align:middle}
+@media(max-width:820px){
+ .board{grid-template-columns:1fr}
+ #app{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ #side{order:2;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--line);overflow-x:auto}
+ #side .brand,.grp,.me{display:none}.nv{flex-direction:column;gap:3px;font-size:10.5px;padding:7px 10px;min-width:64px;text-align:center}.nv.on{box-shadow:inset 0 3px 0 var(--ac)}.bdg{position:absolute;top:2px;right:6px;margin:0}
+ #top{padding:10px 14px}.srch{min-width:0}.srch span,.srch kbd{display:none}#view{padding:14px 14px 30px}
+}
+@media print{body{background:#fff;color:#000}}
+</style></head><body>
 
-<div id="login" class="card"><h2 style="color:var(--ac)">🔥 BBQ Smoke House</h2><p class="note">Panel de administración</p>
-<label>PIN de acceso</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN" autofocus>
-<p class="note" id="pinhelp"></p><p><button class="b" onclick="login()">Entrar</button></p></div>
-
+<div id="demo">DEMO · datos de ejemplo · el PIN no es seguridad real · los pedidos y la carta editada solo se ven en este mismo navegador</div><div id="login"><div class="lbox" id="lbox"></div></div>
 <div id="app" class="hide">
-<header><h1>🔥 BBQ Smoke House · Admin</h1><span class="sp"></span><span id="open" class="tag"></span><button class="g" onclick="logout()">Salir</button></header>
-<nav id="nav"></nav><main id="main"></main></div>
+ <aside id="side"></aside>
+ <div id="mainwrap"><header id="top"></header><main id="view"></main></div>
+</div>
+<div id="ov" class="hide"></div><div id="toast"></div>
 
 <script src="../bbq-orders.js"></script>
 <script>
-const K='bbq_admin_v1';
-const COP=n=>'$'+Number(n||0).toLocaleString('es-CO');
-const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const ESTADOS=BBQOrders.STATUSES,EST=BBQOrders.STATUS_ES,PAGOS={cash:'Efectivo',transfer:'Transferencia',nequi:'Nequi',wompi:'Wompi',mercadopago:'Mercado Pago'};
-let MENU=null,ORD=[];
-const CFG=JSON.parse(localStorage.getItem('bbq_admin_cfg')||'{}');BBQOrders.configure({transport:CFG.transport||'demo',endpoint:CFG.endpoint||'',adminToken:CFG.token||''});
-async function refresh(){try{MENU=await BBQOrders.loadMenu('../menu.json')}catch(e){MENU=MENU||{products:[],categories:[],business:{hours:{open:'12:00',close:'21:00'}},rules:{},payments:[],err:1}}
- try{ORD=await BBQOrders.listOrders()}catch(e){ORD=[]}
- const n=ORD.filter(o=>o.status=='new').length;if(known!==null&&n>known){try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=').play()}catch{}document.title='🔔 Pedido nuevo · Admin'}known=n;if(!$('app').classList.contains('hide'))render()}
-let known=null;
-const def=()=>({pin:'',
- negocio:{nombre:'BBQ Smoke House',direccion:'Calle 4 # 1-86, La Mesa, Cundinamarca (frente al Condominio Altavista, 60 m del Parque Macadamia)',whatsapp:'',costoDomicilio:0,zona:'La Mesa',pedidoMinimo:0,cerradoManual:false,aviso:''},
- horario:DIAS.map((d,i)=>({dia:d,abierto:true,desde:'12:00',hasta:'21:00'})),
- productos:[
- {id:1,emoji:'🍔',nombre:'Hamburguesa Ahumada',desc:'Carne ahumada 8h, queso cheddar, salsa BBQ',precio:28000,foto:'',activo:true,agotado:false,destacado:true},
- {id:2,emoji:'🌭',nombre:'Chorizo Artesanal',desc:'Receta de la casa, ahumado en leña',precio:18000,foto:'',activo:true,agotado:false,destacado:false},
- {id:3,emoji:'🥩',nombre:'Pulled Pork',desc:'Cerdo deshebrado, cocción lenta 12h',precio:32000,foto:'',activo:true,agotado:false,destacado:false},
- {id:4,emoji:'🍖',nombre:'Costillas BBQ',desc:'Media tira glaseada, se caen del hueso',precio:45000,foto:'',activo:true,agotado:false,destacado:true}],
- pedidos:[],
- pagos:{efectivo:true,transferencia:true,wompi:false,mercadopago:false,wompiPublica:'',mpPublica:'',nequi:''},
- cupones:[]});
-let S=JSON.parse(localStorage.getItem(K)||'null')||def();
-const save=()=>localStorage.setItem(K,JSON.stringify(S));
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tab='resumen';
-const TABS=[['resumen','📊 Resumen'],['pedidos','🧾 Pedidos'],['productos','🍖 Carta'],['horario','🕐 Horario y negocio'],['pagos','💳 Pagos'],['cupones','🏷️ Promos'],['datos','🔌 Conexión y datos']];
+'use strict';
+/* ===== utilidades ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COP=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n||0)).toLocaleString('es-CO');
+const NUM=n=>Math.round(n||0).toLocaleString('es-CO');
+const DAY=864e5,OFF=5*36e5;
+const bog=ms=>new Date(ms-OFF);
+const dkey=ms=>bog(ms).toISOString().slice(0,10);
+const hourOf=ms=>bog(ms).getUTCHours();
+const dowOf=ms=>bog(ms).getUTCDay();
+const sod=ms=>Math.floor((ms-OFF)/DAY)*DAY+OFF;
+const fdate=(ms,o)=>new Date(ms).toLocaleString('es-CO',Object.assign({timeZone:'America/Bogota',day:'numeric',month:'short'},o||{}));
+const ftime=ms=>new Date(ms).toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const PAGOS={cash:'Efectivo',transfer:'Transferencia',nequi:'Nequi',wompi:'Wompi',mercadopago:'Mercado Pago'};
+const COLORS=['#f0a63a','#e2552c','#5aa9e6','#6fcf6a','#a78bfa','#f0c13a','#ef7fb0'];
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const hue=s=>COLORS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const avatar=(n,sz)=>`<span class="av" style="background:${hue(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${sz/2.7}px`:''}">${esc(initials(n))}</span>`;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const sum=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x),0);
+const IC={
+ home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',flame:'M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
+ receipt:'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6',users:'M16 8a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM3 21c0-4 4-6 9-6s9 2 9 6',
+ star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+ wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2',brief:'M3 8h18v12H3zM9 8V5h6v3',
+ shield:'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',box:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+ cog:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4',
+ bike:'M5 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 15l4-8h5l5 8M9 7H7',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-5-5'};
+const ico=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
 
-// --- acceso (PIN local; ver nota en Datos) ---
-const h=s=>{let x=5381;for(const c of s)x=((x<<5)+x+c.charCodeAt(0))>>>0;return String(x)};
-$('pinhelp').textContent=S.pin?'':'Primera vez: el PIN que escribas será tu PIN.';
-function login(){const p=$('pin').value;if(!p)return;
- if(!S.pin){S.pin=h(p);save()}else if(S.pin!==h(p)){alert('PIN incorrecto');return}
- sessionStorage.ok=1;start()}
-function logout(){sessionStorage.removeItem('ok');location.reload()}
-$('pin').addEventListener('keydown',e=>e.key==='Enter'&&login());
-function start(){$('login').classList.add('hide');$('app').classList.remove('hide');refresh();BBQOrders.subscribe(refresh)}
+/* ===== estado persistente ===== */
+const KEY='bbq_crm_v1',SKEY='bbq_surveys_v1';
+const ROLES={
+ owner:{label:'Dueño / Administración',desc:'Todo el negocio: ventas, clientes, finanzas, nómina y equipo',tabs:['resumen','pedidos','cocina','despacho','clientes','satisfaccion','finanzas','nomina','equipo','stock','config'],home:'resumen'},
+ cocina:{label:'Cocina',desc:'Qué cocinar, cuánto y con qué indicaciones del cliente',tabs:['cocina','stock'],home:'cocina'},
+ caja:{label:'Caja y domicilios',desc:'Tomar pedidos, cobrar, despachar y atender clientes',tabs:['pedidos','despacho','clientes'],home:'pedidos'},
+ contador:{label:'Contabilidad',desc:'Finanzas, impuestos y liquidación de nómina',tabs:['finanzas','nomina','satisfaccion'],home:'finanzas'}};
+const TABS={resumen:['Panorama','chart','Negocio'],pedidos:['Pedidos','receipt','Operación'],cocina:['Cocina','flame','Operación'],despacho:['Despacho','bike','Operación'],
+ clientes:['Clientes','users','Relación'],satisfaccion:['Satisfacción','star','Relación'],finanzas:['Finanzas','wallet','Negocio'],nomina:['Nómina','brief','Negocio'],
+ equipo:['Equipo y roles','shield','Administración'],stock:['Carta y precios','box','Administración'],config:['Configuración','cog','Administración']};
+const hpin=s=>{let x=5381;for(const c of 'bbq'+s)x=((x<<5)+x+c.charCodeAt(0))>>>0;return String(x)};
+function defState(){return{v:1,showDemo:true,sound:true,
+ users:[{id:'u1',name:'Administrador',role:'owner',pin:hpin('1234'),active:true,phone:''},{id:'u2',name:'Jefe de cocina',role:'cocina',pin:hpin('2222'),active:true,phone:''},
+  {id:'u3',name:'Caja y domicilios',role:'caja',pin:hpin('3333'),active:true,phone:''},{id:'u4',name:'Contador',role:'contador',pin:hpin('4444'),active:true,phone:''}],
+ staff:[{id:'s1',name:'Andrés Gómez (ejemplo)',cargo:'Parrillero / jefe de cocina',salario:1900000,ingreso:'2025-03-01',aux:true},
+  {id:'s2',name:'Laura Pérez (ejemplo)',cargo:'Auxiliar de cocina',salario:1750905,ingreso:'2025-06-15',aux:true},
+  {id:'s3',name:'Camilo Rojas (ejemplo)',cargo:'Domiciliario y caja',salario:1750905,ingreso:'2025-09-01',aux:true}],
+ params:{smmlv:1750905,aux:249095,arl:0.00522,caja:0.04,exonera:true},payin:{},
+ expenses:null,notes:{},tags:{},resp:{},cfg:{transport:'demo',endpoint:'',token:''}}}
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(defState(),s)}catch(e){}return defState()})();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+BBQOrders.configure({menuUrl:'../menu.json',transport:S.cfg.transport,endpoint:S.cfg.endpoint,adminToken:S.cfg.token});
 
-function estaAbierto(){if(S.negocio.cerradoManual)return false;const n=new Date(),d=S.horario[n.getDay()];if(!d.abierto)return false;
- const m=n.getHours()*60+n.getMinutes(),f=t=>+t.slice(0,2)*60+ +t.slice(3);return m>=f(d.desde)&&m<f(d.hasta)}
+/* ===== datos de ejemplo (histórico sintético, marcado demo) ===== */
+const NAMES='Camila Torres,Juan Pablo Ruiz,Daniela Vargas,Sebastián Mora,Valentina Cruz,Andrés Felipe León,Natalia Ortiz,Carlos Mejía,Laura Sánchez,Mateo Ríos,Paula Castaño,Felipe Duarte,Sara Beltrán,Julián Salazar,Mariana Gil,David Herrera,Isabela Peña,Santiago Cano,Lucía Franco,Nicolás Parra,Juliana Rey,Esteban Mesa,Carolina Bernal,Miguel Ángel Soto,Andrea Pineda,Tomás Quintero,Gabriela Ávila,Hernán Cárdenas,Mónica Lozano,Jorge Silva,Alejandra Roa,Ricardo Patiño,Diana Montoya,Camilo Barrero,Fernanda Acosta,Iván Ospina,Karen Pardo,Óscar Neira,Melissa Prieto,Bryan Cortés,Yenny Rincón,Edwin Támara,Tatiana Guerrero,Fabián Ibarra,Viviana Cely,Rodrigo Arias,Sofía Escobar,Luis Carlos Mendoza,Pilar Acevedo'.split(',');
+const BARRIOS=['Centro','Altavista','Macadamia','La Esperanza','Los Pinos','San Isidro','Villa Paola','El Prado'];
+const CMT={pos:['Las costillas se caen del hueso, brutales','El pulled pork delicioso, llegó caliente','Excelente sabor ahumado, repetiremos','La mejor hamburguesa de La Mesa','Rápido y muy bien empacado','El chorizo es espectacular','Todo llegó perfecto, gracias'],neu:['Muy rico pero tardó más de lo dicho','Buen sabor, porción algo pequeña','Todo bien, las papas llegaron tibias'],neg:['Llegó frío y tardó más de una hora','Faltó un producto del pedido','La carne estaba algo seca']};
+let BASE=null,MENU=null,LIVE=[],DEMO=[],DEMOSURV=[],ALL=[],SURV=[],CUST=[],CMAP={};
+function genDemo(menu){
+ const rnd=mulberry32(20261220),now=Date.now(),today=sod(now);
+ const P=menu.products.filter(p=>p.available!==false);const main=P.filter(p=>['ahumados','combos'].includes(p.category)),side=P.filter(p=>['acompanantes','bebidas'].includes(p.category));
+ const FN='Camila,Juan,Daniela,Sebastián,Valentina,Andrés,Natalia,Carlos,Laura,Mateo,Paula,Felipe,Sara,Julián,Mariana,David,Isabela,Santiago,Lucía,Nicolás,Juliana,Esteban,Carolina,Miguel,Andrea,Tomás,Gabriela,Hernán,Mónica,Jorge'.split(','),LN='Torres,Ruiz,Vargas,Mora,Cruz,León,Ortiz,Mejía,Sánchez,Ríos,Castaño,Duarte,Beltrán,Salazar,Gil,Herrera,Peña,Cano,Franco,Parra,Rey,Mesa,Bernal,Soto,Pineda,Quintero,Ávila,Cárdenas,Lozano,Silva'.split(',');
+ const pool=NAMES.slice();while(pool.length<240){const n=FN[Math.floor(rnd()*FN.length)]+' '+LN[Math.floor(rnd()*LN.length)];if(!pool.includes(n))pool.push(n)}
+ const cs=pool.map((n,i)=>({name:n,phone:'3'+String(Math.floor(rnd()*9e8+1e8)),barrio:BARRIOS[Math.floor(rnd()*BARRIOS.length)],line:'Calle '+(1+Math.floor(rnd()*14))+' # '+(1+Math.floor(rnd()*9))+'-'+(10+Math.floor(rnd()*80))}));
+ const pick=(a,w)=>{let r=rnd()*sum(w),i=0;while((r-=w[i])>0)i++;return a[i]};
+ const orders=[],surv=[];let seq=0;
+ for(let d=75;d>=0;d--){const day=today-d*DAY,dow=dowOf(day+12*36e5);const fac=(dow==0||dow==6?2:dow==5?1.6:1)*(0.75+0.35*(75-d)/75);
+  const n=Math.round((10+rnd()*6)*fac);
+  for(let k=0;k<n;k++){
+   const hr=pick([12,13,14,15,16,17,18,19,20],[3,7,6,2,1.5,2.5,5,7,4]);const ts=day+hr*36e5+Math.floor(rnd()*60)*6e4;if(ts>now-40*6e4)continue;
+   const c=cs[Math.floor(Math.pow(rnd(),1.25)*cs.length)];const items=[];const m=main[Math.floor(rnd()*main.length)];const used=new Set();
+   const add=(p,q)=>{if(used.has(p.id))return;used.add(p.id);let size=null,price=p.price;if(p.sizes){size=p.sizes[Math.floor(rnd()*p.sizes.length)];price=size.price}items.push({productId:p.id,sizeId:size?size.id:null,name:p.name+(size?' ('+size.label+')':''),qty:q,unitPrice:price,lineTotal:price*q,note:''})};
+   add(m,rnd()<.2?2:1);if(rnd()<.22)add(main[Math.floor(rnd()*main.length)],1);if(rnd()<.5)add(side[Math.floor(rnd()*side.length)],1);if(rnd()<.15)add(side[Math.floor(rnd()*side.length)],1);
+   if(rnd()<.12)items[0].note=pick(['sin cebolla','bien cocido','sin picante','salsa aparte'],[1,1,1,1]);
+   const sub=sum(items,i=>i.lineTotal),cancelled=rnd()<.05,del=rnd()<.68,method=pick(['cash','nequi','transfer','wompi','mercadopago'],[35,25,15,15,10]);
+   const id='BBQ-D'+String(++seq).padStart(4,'0')+'-'+c.phone.slice(-4);
+   const prep=(12+rnd()*16)*6e4,done=(30+rnd()*25)*6e4;
+   const o={schemaVersion:1,id,demo:true,source:pick(['web','whatsapp','manual'],[50,40,10]),status:cancelled?'cancelled':'delivered',createdAt:new Date(ts).toISOString(),updatedAt:new Date(ts+done).toISOString(),
+    history:cancelled?[{at:new Date(ts).toISOString(),status:'new'},{at:new Date(ts+5*6e4).toISOString(),status:'cancelled',note:'Motivo: cliente no contestó'}]:[{at:new Date(ts).toISOString(),status:'new'},{at:new Date(ts+4*6e4).toISOString(),status:'preparing'},{at:new Date(ts+prep).toISOString(),status:'ready'},{at:new Date(ts+done).toISOString(),status:'delivered'}],
+    customer:{name:c.name,phone:c.phone,email:null},fulfillment:{type:del?'delivery':'pickup',address:del?{line:c.line,neighborhood:c.barrio,reference:'',city:'La Mesa'}:undefined,scheduledFor:null},
+    items,totals:{currency:'COP',subtotal:sub,delivery:0,discount:0,total:sub,impoconsumoRate:.08,impoconsumoIncluded:Math.round(sub*.08/1.08)},payment:{method,status:cancelled?'failed':'paid',reference:null},notes:''};
+   orders.push(o);
+   if(!cancelled&&rnd()<.45){const r=pick([5,4,3,2,1],[55,25,10,6,4]);const nps=r==5?9+Math.round(rnd()):r==4?7+Math.round(rnd()):r==3?5+Math.round(rnd()):r==2?3+Math.round(rnd()):Math.round(rnd()*2);
+    surv.push({id:'sv-'+id,orderId:id,at:ts+done+36e5*(1+rnd()*5),rating:r,nps,comment:rnd()<.7?CMT[r>=4?'pos':r==3?'neu':'neg'][Math.floor(rnd()*(r>=4?7:3))]:'',items:items.map(i=>i.productId),demo:true})}
+  }}
+ return{orders,surv,cs};
+}
+function seedExpenses(){const o=[],rnd=mulberry32(77),today=sod(Date.now());
+ const wk={};DEMO.filter(x=>x.status=='delivered').forEach(x=>{const w=Math.floor((today-sod(Date.parse(x.createdAt)))/DAY/7);wk[w]=(wk[w]||0)+x.totals.total});
+ const ex=(d,cat,desc,amount)=>o.push({id:'e'+o.length,date:dkey(today-d*DAY),cat,desc,amount:Math.round(amount/1000)*1000,demo:true});
+ for(let w=0;w<11;w++){ex(w*7+1,'Insumos','Carnes, pan y verduras (semana)',(wk[w]||2e6)*.34*(0.95+rnd()*.1));ex(w*7+3,'Gas y leña','Leña, carbón y gas',150000+rnd()*60000)}
+ for(let m=0;m<3;m++){const b=m*30+((new Date().getDate())-1);ex(b,'Arriendo','Arriendo del local',2200000);ex(b-4,'Servicios','Energía, agua e internet',720000+rnd()*90000);ex(b-8,'Marketing','Pauta y fotos',300000)}
+ for(let w=0;w<5;w++)ex(w*14+5,'Empaques','Cajas, bolsas y servilletas',240000+rnd()*50000);
+ return o}
 
-function render(){
- $('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}${k=='pedidos'&&ORD.some(p=>p.status=='new')?' •':''}</button>`).join('');
- const o=estaAbierto();$('open').textContent=o?'Abierto ahora':'Cerrado ahora';$('open').style.background=o?'#2f6d2f':'#7a2a2a';
- $('main').innerHTML=V[tab]();}
+/* ===== carga de datos ===== */
+async function load(){
+ try{MENU=await BBQOrders.loadMenu('../menu.json')}catch(e){MENU=MENU||{products:[],categories:[],business:{},rules:{},payments:[],err:1}}
+ try{BASE=await (await fetch(BBQOrders.config.menuUrl,{cache:'no-cache'})).json()}catch(e){}
+ try{LIVE=(await BBQOrders.listOrders())||[]}catch(e){LIVE=[]}
+ if(!DEMO.length&&MENU.products.length){const g=genDemo(MENU);DEMO=g.orders;DEMOSURV=g.surv}
+ if(!S.expenses){S.expenses=seedExpenses();save()}
+ rebuild()}
+function liveSurveys(){try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}}
+function rebuild(){
+ ALL=(S.showDemo?DEMO:[]).concat(LIVE).map(o=>(o.ts=Date.parse(o.createdAt),o)).sort((a,b)=>a.ts-b.ts);
+ SURV=(S.showDemo?DEMOSURV:[]).concat(liveSurveys());
+ const m={};ALL.forEach(o=>{const p=o.customer.phone,c=m[p]||(m[p]={phone:p,name:o.customer.name,orders:[],total:0,addrs:{},fav:{}});c.name=o.customer.name;c.orders.push(o);
+  if(o.status!='cancelled'){c.total+=o.totals.total;o.items.forEach(i=>c.fav[i.name]=(c.fav[i.name]||0)+i.qty)}
+  const a=o.fulfillment.address;if(a&&a.line)c.addrs[a.line+(a.neighborhood?', '+a.neighborhood:'')]=1});
+ const now=Date.now();CMAP=m;CUST=Object.values(m);
+ const tot=CUST.map(c=>c.total).sort((a,b)=>a-b),p90=tot[Math.floor(tot.length*.9)]||1e9;
+ CUST.forEach(c=>{const v=c.orders.filter(o=>o.status!='cancelled');c.n=v.length;c.first=c.orders[0].ts;c.last=c.orders[c.orders.length-1].ts;c.avg=c.n?c.total/c.n:0;c.days=(now-c.last)/DAY;
+  c.seg=c.total>=p90&&c.n>=4?'vip':c.n>=2&&c.days>30?'riesgo':c.n>=3?'frecuente':c.n<=1&&(now-c.first)<30*DAY?'nuevo':'ocasional'})}
+const SEG={vip:['VIP','warn'],frecuente:['Frecuente','ok'],nuevo:['Nuevo','info'],riesgo:['En riesgo','bad'],ocasional:['Ocasional','']};
+const segChip=s=>`<span class="chip ${SEG[s][1]}">${SEG[s][0]}</span>`;
+const valid=o=>o.status!='cancelled';
+const rng=(a,from,to)=>a.filter(o=>o.ts>=from&&o.ts<to);
+const LIVE_ACTIVE=()=>LIVE.filter(o=>!['delivered','cancelled'].includes(o.status));
+const orderById=id=>ALL.find(o=>o.id==id)||LIVE.find(o=>o.id==id);
+const shortId=id=>String(id).split('-').slice(-1)[0];
 
-const V={
-resumen(){const hoy=new Date().toDateString(),ps=ORD.filter(p=>new Date(p.createdAt).toDateString()==hoy&&p.status!='cancelled');
- const ing=ps.reduce((a,p)=>a+p.totals.total,0),cnt={};ORD.filter(p=>p.status!='cancelled').forEach(p=>p.items.forEach(i=>cnt[i.name]=(cnt[i.name]||0)+i.qty));
- const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4),web=ORD.filter(o=>o.source=='web').length,wa=ORD.filter(o=>o.source=='whatsapp').length;
- return `<div class="grid"><div class="card kpi"><b>${ps.length}</b><span>Pedidos hoy</span></div><div class="card kpi"><b>${COP(ing)}</b><span>Ventas hoy</span></div><div class="card kpi"><b>${ORD.filter(p=>p.status=='new').length}</b><span>Pedidos nuevos sin atender</span></div><div class="card kpi"><b>${ps.length?COP(Math.round(ing/ps.length)):'—'}</b><span>Ticket promedio</span></div></div>
- <div class="card"><h3>Origen de los pedidos</h3><p>🌐 Web: <b>${web}</b> · 💬 WhatsApp: <b>${wa}</b> · ✍️ Manual: <b>${ORD.length-web-wa}</b></p></div>
- <div class="card"><h3>Control rápido</h3><p><label><input type="checkbox" ${S.negocio.cerradoManual?'checked':''} onchange="S.negocio.cerradoManual=this.checked;save();render()"> Cerrar la tienda ahora (ignora el horario)</label></p>
- <label>Aviso en el sitio (ej: «Hoy se acabó el pulled pork»)</label><input value="${esc(S.negocio.aviso)}" onchange="S.negocio.aviso=this.value;save()"></div>
- <div class="card"><h3>Más vendidos</h3>${top.length?top.map(t=>`<p>${esc(t[0])} — <b>${t[1]}</b></p>`).join(''):'<p class="note">Aún no hay ventas registradas.</p>'}</div>`},
+/* ===== gráficos SVG ===== */
+function area(data,o){o=o||{};const W=640,H=o.h||190,pl=48,pr=8,pt=10,pb=22,fmt=o.fmt||COP;const mx=Math.max(1,...data.map(d=>d.y))*1.12;
+ const X=i=>pl+(W-pl-pr)*(data.length<2?.5:i/(data.length-1)),Y=v=>pt+(H-pt-pb)*(1-v/mx);
+ const line=data.map((d,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(d.y).toFixed(1)).join('');
+ const step=Math.ceil(data.length/7);
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Gráfico')}"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a63a" stop-opacity=".5"/><stop offset="1" stop-color="#f0a63a" stop-opacity="0"/></linearGradient></defs>
+ ${[0,1,2,3].map(i=>{const v=mx/1.12*(i/3);return `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#33261a"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end">${o.axis?o.axis(v):NUM(v/1000)+'k'}</text>`}).join('')}
+ <path d="${line}L${X(data.length-1)} ${H-pb}L${X(0)} ${H-pb}Z" fill="url(#gA)"/><path d="${line}" fill="none" stroke="#f0a63a" stroke-width="2.4" stroke-linejoin="round"/>
+ ${data.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.y)}" r="9" fill="transparent"><title>${esc(d.x)}: ${fmt(d.y)}</title></circle>${i%step==0?`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(d.x)}</text>`:''}`).join('')}</svg>`}
+function bars(series,o){o=o||{};const W=640,H=o.h||190,pl=48,pr=8,pt=10,pb=22,fmt=o.fmt||COP;const n=series[0].data.length,mx=Math.max(1,...series.flatMap(s=>s.data.map(d=>d.y)))*1.12;
+ const bw=(W-pl-pr)/n,sw=bw*.72/series.length,Y=v=>pt+(H-pt-pb)*(1-v/mx);
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Gráfico')}">${[0,1,2,3].map(i=>{const v=mx/1.12*(i/3);return `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#33261a"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end">${NUM(v/1000)}k</text>`}).join('')}
+ ${series.map((s,si)=>s.data.map((d,i)=>`<rect x="${pl+i*bw+bw*.14+si*sw}" y="${Y(d.y)}" width="${sw-2}" height="${Math.max(0,H-pb-Y(d.y))}" rx="3" fill="${s.color}"><title>${esc(s.name)} · ${esc(d.x)}: ${fmt(d.y)}</title></rect>`).join('')).join('')}
+ ${series[0].data.map((d,i)=>`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${esc(d.x)}</text>`).join('')}</svg>`}
+function donut(parts,o){o=o||{};const tot=sum(parts,p=>p.v)||1,R=52,C=2*Math.PI*R;let off=0;
+ return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="${esc(o.label||'Distribución')}"><g transform="rotate(-90 70 70)">${parts.map((p,i)=>{const l=p.v/tot*C,s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${COLORS[i%7]}" stroke-width="22" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"><title>${esc(p.l)}: ${o.fmt?o.fmt(p.v):COP(p.v)}</title></circle>`;off+=l;return s}).join('')}</g><text x="70" y="75" text-anchor="middle" style="fill:#f4e9da;font-size:15px;font-weight:700">${o.center||''}</text></svg>
+ <div class="legend" style="flex-direction:column;gap:5px;margin:0">${parts.map((p,i)=>`<span><i style="background:${COLORS[i%7]}"></i>${esc(p.l)} · <b style="color:#f4e9da">${Math.round(p.v/tot*100)}%</b></span>`).join('')}</div></div>`}
+const hbars=(rows,fmt)=>{const mx=Math.max(1,...rows.map(r=>r.v));return rows.map(r=>`<div class="hb"><span class="n" title="${esc(r.l)}">${esc(r.l)}</span><span class="tr"><i style="width:${r.v/mx*100}%"></i></span><span class="q">${fmt?fmt(r.v):NUM(r.v)}</span></div>`).join('')||'<div class="empty">Sin datos en este período</div>'};
+const delta=(c,p,inv)=>{if(!p)return '<span class="dl fl">— sin base</span>';const d=(c-p)/p*100,up=inv?d<0:d>0;return `<span class="dl ${Math.abs(d)<1?'fl':up?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(0)}% vs. período anterior</span>`};
+const kpi=(l,v,d)=>`<div class="card kpi"><div class="lb">${l}</div><div class="v">${v}</div>${d||''}</div>`;
 
-pedidos(){
- const act=p=>!['delivered','cancelled'].includes(p.status);
- const cnt=e=>ORD.filter(p=>e=='activos'?act(p):e=='todos'?true:p.status==e).length;
- const chips=[['activos','Activos'],...ESTADOS.map(e=>[e,EST[e]]),['todos','Todos']];
- let L=ORD.filter(p=>fil=='activos'?act(p):fil=='todos'?true:p.status==fil);
- if(q){const t=q.toLowerCase();L=L.filter(p=>(p.id+' '+p.customer.name+' '+p.customer.phone+' '+(p.fulfillment.address?.line||'')).toLowerCase().includes(t))}
- const T=p=>new Date(p.createdAt).getTime();L=L.slice().sort((x,y)=>fil=='activos'?T(x)-T(y):T(y)-T(x));
- const SRC={web:'🌐 Web',whatsapp:'💬 WhatsApp',manual:'✍️ Manual'};
- return `<div class="card"><div class="row"><div style="flex:3"><input id="q" placeholder="Buscar por #, cliente, teléfono o dirección" value="${esc(q)}" oninput="q=this.value;render();$('q').focus();$('q').setSelectionRange(q.length,q.length)"></div><button class="b" style="flex:0 0 auto" onclick="nuevoPedido()">+ Pedido manual</button></div>
- <p style="margin:10px 0 0">${chips.map(([k,l])=>`<button class="${fil==k?'b':'g'}" style="margin:2px" onclick="fil='${k}';render()">${l} (${cnt(k)})</button>`).join('')}</p></div>`+
- (L.length?L.map(p=>{const i=ESTADOS.indexOf(p.status),sig=ESTADOS[i+1],mins=Math.round((Date.now()-T(p))/60000),del=p.fulfillment.type=='delivery',paid=p.payment.status=='paid';
- return `<div class="card" style="border-left:5px solid ${act(p)?'var(--ac)':'var(--line)'}"><div class="row"><div style="flex:3"><b>${esc(p.id)}</b> · ${esc(p.customer.name)} <span class="tag s-${p.status}">${EST[p.status]}</span> <span class="tag">${paid?'💰 Pagado':'⏳ Pago pendiente'}</span> <span class="tag">${del?'🛵 Domicilio':'🏪 Recoger'}</span> <span class="tag">${SRC[p.source]||p.source}</span>
- ${p.fulfillment.scheduledFor?`<div style="color:var(--ac)"><b>⏰ Programado para ${new Date(p.fulfillment.scheduledFor).toLocaleString('es-CO',{weekday:'short',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})}</b></div>`:''}<div class="note">${new Date(p.createdAt).toLocaleString('es-CO')} · hace ${mins<60?mins+' min':Math.floor(mins/60)+' h'} · ${esc(PAGOS[p.payment.method]||p.payment.method)}</div>
- ${del?`<div>📍 ${esc(p.fulfillment.address.line)} ${esc(p.fulfillment.address.neighborhood||'')} ${p.fulfillment.address.reference?'· '+esc(p.fulfillment.address.reference):''}</div>`:''}<div>📞 ${esc(p.customer.phone)}</div>
- <table style="margin-top:6px">${p.items.map(x=>`<tr><td>${x.qty}× ${esc(x.name)}${x.note?` <i class="note">(${esc(x.note)})</i>`:''}</td><td style="text-align:right">${COP(x.lineTotal)}</td></tr>`).join('')}${p.totals.delivery?`<tr><td>Domicilio</td><td style="text-align:right">${COP(p.totals.delivery)}</td></tr>`:''}<tr><td><b>Total</b> <span class="note">(incluye impoconsumo ${COP(p.totals.impoconsumoIncluded)})</span></td><td style="text-align:right"><b>${COP(p.totals.total)}</b></td></tr></table>
- ${p.notes?`<div class="note">📝 Cliente: ${esc(p.notes)}</div>`:''}
- <details style="margin-top:8px"><summary class="note" style="cursor:pointer">Historial (${p.history.length})</summary>${p.history.map(h=>`<div class="note">${new Date(h.at).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})} · ${EST[h.status]||h.status}${h.note?' · '+esc(h.note):''}</div>`).join('')}</details></div>
- <div style="flex:1;min-width:190px">
- ${sig&&sig!='cancelled'&&p.status!='cancelled'?`<button class="b" style="width:100%;margin-bottom:6px" onclick="estado('${p.id}','${sig}')">${{preparing:'▶ Empezar a preparar',ready:'✅ Marcar listo',delivered:'🛵 Entregado'}[sig]}</button>`:''}
- <select onchange="estado('${p.id}',this.value)">${ESTADOS.map(e=>`<option value="${e}" ${e==p.status?'selected':''}>${EST[e]}</option>`).join('')}</select>
- <button class="g" style="width:100%;margin-top:6px" onclick="BBQOrders.patchOrder('${p.id}',{payment:{status:'${paid?'pending':'paid'}'}}).then(refresh)">${paid?'Quitar pagado':'💰 Marcar pagado'}</button>
- <a class="g" style="display:block;text-align:center;margin-top:6px;text-decoration:none;color:var(--ac)" target="_blank" rel="noopener" href="https://wa.me/57${p.customer.phone}?text=${encodeURIComponent(msg(p))}">💬 Avisar por WhatsApp</a>
- <button class="g" style="width:100%;margin-top:6px" onclick="imprimir('${p.id}')">🖨 Imprimir comanda</button></div></div></div>`}).join(''):'<p class="note">No hay pedidos en esta vista. Los pedidos del sitio y del bot de WhatsApp aparecen aquí en la misma lista.</p>')},
+/* ===== estado de interfaz ===== */
+const ui={tab:'resumen',period:'30',board:'tablero',q:'',cq:'',seg:'todos',csel:null,fcat:'',pq:'',scq:'',fin:'30'};
+let user=null,known=null;
+const can=t=>user&&ROLES[user.role].tabs.includes(t);
+function periodRange(p){const e=sod(Date.now())+DAY;const n=p=='hoy'?1:+p;return{from:e-n*DAY,to:e,pf:e-2*n*DAY,pt:e-n*DAY,n}}
+function toast(m){const d=document.createElement('div');d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
+function beep(){if(!S.sound)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+const waLink=(ph,t)=>`https://wa.me/57${String(ph).replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(t)}`;
 
-productos(){const demo=BBQOrders.config.transport=='demo';
- return `<div class="card"><p class="note">La carta única vive en <b>menu.json</b> (la leen los sitios, el bot y este panel). ${demo?'En modo demo, agotar/precio se guardan en este navegador y los sitios del mismo origen los respetan.':'Con backend real, cambia la carta en menu.json (o en la base de datos) y el sitio la lee de ahí.'}${MENU.err?' <b style="color:var(--bad)">No se pudo cargar ../menu.json (abre el panel desde un servidor, no con file://).</b>':''}</p></div>`+
- MENU.categories.slice().sort((a,b)=>a.order-b.order).map(c=>`<h3 style="margin:18px 0 4px">${esc(c.name)}</h3>`+MENU.products.filter(p=>p.category==c.id).map(p=>`<div class="card"><div class="row"><div style="flex:0 0 56px">${p.photo?`<img class="thumb" alt="" src="../${esc(p.photo)}">`:`<span class="thumb">${p.emoji}</span>`}</div>
- <div style="flex:3"><b>${esc(p.name)}</b> ${p.featured?'⭐':''} ${!p.available?'<span class="tag s-cancelled">Agotado</span>':''}<div class="note">${esc(p.description)}</div><div class="note">Alérgenos: ${esc(p.allergens.join(', ')||'ninguno declarado')}</div></div>
- <div><b>${COP(p.price)}</b>${p.sizes?`<div class="note">${p.sizes.map(z=>esc(z.label)+' '+COP(z.price)).join('<br>')}</div>`:''}</div>${demo?`<div style="flex:0 0 auto"><button class="g" onclick="BBQOrders.setMenuOverride('${p.id}',{available:${!p.available}});refresh()">${p.available?'Agotar':'Hay stock'}</button></div>`:''}</div></div>`).join('')).join('')},
+/* ===== login ===== */
+function renderLogin(sel,err){
+ const act=S.users.filter(u=>u.active);
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
+ (sel?`<div class="pinbox"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${avatar(sel.name,44)}<div><b>${esc(sel.name)}</b><div class="mut sm">${ROLES[sel.role].label}</div></div></div>
+  <label for="pin">PIN de acceso</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" autofocus data-uid="${sel.id}"><div class="err" id="perr">${err||''}</div>
+  <button class="btn big" data-act="login" data-id="${sel.id}">Entrar</button><p class="sm mut" style="text-align:center;margin:12px 0 0"><a href="#" data-act="relogin" style="color:var(--mut)">← Cambiar de usuario</a></p><p class="note" style="margin-top:12px">PINs de la demo: Admin 1234 · Cocina 2222 · Caja 3333 · Contador 4444</p></div>`
+ :`<h2 style="margin-bottom:6px">¿Quién va a trabajar hoy?</h2><p class="mut" style="margin:0 0 16px">Cada rol ve solo lo que necesita para su trabajo.</p><div class="roles">${act.map(u=>`<button class="rc" data-act="pick" data-id="${u.id}">${avatar(u.name,40)}<b>${esc(u.name)}</b><span>${ROLES[u.role].label}</span><div class="sm mut" style="margin-top:6px">${ROLES[u.role].desc}</div></button>`).join('')}</div>
+ <p class="note" style="margin-top:16px">Modo demo: el acceso por PIN vive en el navegador y no es seguridad real. Para producción se necesita inicio de sesión en el servidor.</p>`);
+ const p=$('#pin');if(p){p.focus();p.addEventListener('keydown',e=>e.key==='Enter'&&ACT.login({id:sel.id}))}}
+function startApp(u){user=u;sessionStorage.bbqUser=u.id;$('#login').classList.add('hide');$('#app').classList.remove('hide');
+ const h=location.hash.slice(1);ui.tab=can(h)?h:ROLES[u.role].home;known=null;
+ load().then(()=>{render();BBQOrders.subscribe(()=>load().then(softRender));setInterval(()=>{if(!typing())render(true)},30000)})}
+const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#view').contains(a)};
+function softRender(){if(!user)return;if(typing()){renderChrome();return}render(true)}
 
-horario(){const n=S.negocio;return `<div class="card"><h3>Horario</h3><table>${S.horario.map((d,i)=>`<tr><td>${d.dia}</td><td><label style="margin:0"><input type="checkbox" ${d.abierto?'checked':''} onchange="S.horario[${i}].abierto=this.checked;save();render()"> Abierto</label></td><td><input type="time" value="${d.desde}" onchange="S.horario[${i}].desde=this.value;save()"></td><td><input type="time" value="${d.hasta}" onchange="S.horario[${i}].hasta=this.value;save()"></td></tr>`).join('')}</table></div>
- <div class="card"><h3>Datos del negocio y domicilios</h3>
- ${[['nombre','Nombre'],['direccion','Dirección'],['whatsapp','WhatsApp (solo números, ej 3001234567)'],['zona','Zona de domicilio gratis'],['costoDomicilio','Costo domicilio fuera de zona (COP)','number'],['pedidoMinimo','Pedido mínimo (COP)','number']].map(([k,l,t])=>`<label>${l}</label><input type="${t||'text'}" value="${esc(n[k])}" onchange="S.negocio['${k}']=this.type=='number'?+this.value:this.value;save()">`).join('')}</div>`},
+/* ===== shell ===== */
+function newCount(){return LIVE.filter(o=>o.status=='new').length}
+function renderChrome(){
+ const r=ROLES[user.role],groups={};r.tabs.forEach(t=>(groups[TABS[t][2]]=groups[TABS[t][2]]||[]).push(t));
+ const bd=t=>t=='pedidos'||t=='cocina'?(newCount()?`<span class="bdg">${newCount()}</span>`:''):t=='despacho'?(LIVE.filter(o=>o.status=='ready').length?`<span class="bdg">${LIVE.filter(o=>o.status=='ready').length}</span>`:''):'';
+ $('#side').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b style="font-size:16px">BBQ Smoke House</b><span>Centro de operaciones</span></div></div>`+
+  Object.entries(groups).map(([g,ts])=>`<div class="grp">${g}</div>`+ts.map(t=>`<button class="nv ${ui.tab==t?'on':''}" data-act="tab" data-t="${t}" aria-label="${TABS[t][0]}">${ico(TABS[t][1])}<span>${TABS[t][0]}</span>${bd(t)}</button>`).join('')).join('')+
+  `<div class="me">${avatar(user.name)}<div style="min-width:0"><b>${esc(user.name)}</b><span>${r.label}</span></div><button class="btn sec sm" style="margin-left:auto" data-act="logout">Salir</button></div>`;
+ const open=MENU&&MENU.business&&MENU.business.hours?BBQOrders.isOpen(MENU):true;
+ $('#top').innerHTML=`<h1>${TABS[ui.tab][0]}</h1><span class="sp"></span><button class="srch" data-act="pal" aria-label="Buscar">${ico('search').replace('<svg','<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Buscar clientes, pedidos, secciones…</span><kbd>Ctrl K</kbd></button><span class="pill"><i class="dot ${open?'':'off'}"></i>${open?'Local abierto':'Local cerrado'}</span>`}
+function render(soft){if(!user)return;if(!can(ui.tab))ui.tab=ROLES[user.role].home;
+ const n=newCount();if(known!==null&&n>known&&['owner','cocina','caja'].includes(user.role)){beep();toast('🔔 Nuevo pedido recibido')}known=n;
+ renderChrome();const v=$('#view'),st=v.scrollTop;v.innerHTML=(V[ui.tab]||V.resumen)();if(soft)v.scrollTop=st;
+ if(ui.restore){const e=document.querySelector(`[data-q="${ui.restore}"]`);if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}ui.restore=null}
+ renderOverlay()}
+const chips=(opts,cur,key)=>`<div class="seg" role="tablist">${opts.map(([k,l])=>`<button class="${cur==k?'on':''}" data-act="set" data-k="${key}" data-v="${k}">${l}</button>`).join('')}</div>`;
+const search=(key,ph,val)=>`<input data-q="${key}" value="${esc(val)}" placeholder="${ph}" style="max-width:340px" aria-label="${ph}">`;
 
-pagos(){const p=S.pagos,c=(k,l)=>`<p><label style="color:var(--tx)"><input type="checkbox" ${p[k]?'checked':''} onchange="S.pagos['${k}']=this.checked;save()"> ${l}</label></p>`;
- return `<div class="card"><h3>Medios de pago activos</h3>${c('efectivo','Efectivo contra entrega / al recoger')}${c('transferencia','Transferencia (Nequi / Bancolombia)')}${c('wompi','Wompi (tarjeta, PSE, Nequi)')}${c('mercadopago','Mercado Pago')}
- <label>Número Nequi / cuenta para transferencias</label><input value="${esc(p.nequi)}" onchange="S.pagos.nequi=this.value;save()">
- <label>Wompi · llave pública</label><input value="${esc(p.wompiPublica)}" onchange="S.pagos.wompiPublica=this.value;save()">
- <label>Mercado Pago · public key</label><input value="${esc(p.mpPublica)}" onchange="S.pagos.mpPublica=this.value;save()">
- <p class="note">Solo llaves públicas aquí. Las llaves privadas nunca van en el navegador: irán en el servidor cuando se integre la pasarela.</p></div>`},
+/* ===== vistas ===== */
+const V={};
+const pdata=(p)=>{const r=periodRange(p),cur=rng(ALL,r.from,r.to).filter(valid),prev=rng(ALL,r.pf,r.pt).filter(valid);return{r,cur,prev}};
+V.resumen=function(){const{r,cur,prev}=pdata(ui.period);
+ const rev=sum(cur,o=>o.totals.total),prv=sum(prev,o=>o.totals.total),nC=cur.length,nP=prev.length;
+ const newC=CUST.filter(c=>c.first>=r.from).length,newP=CUST.filter(c=>c.first>=r.pf&&c.first<r.pt).length;
+ const sv=SURV.filter(s=>s.at>=r.from&&s.at<r.to),prs=SURV.filter(s=>s.at>=r.pf&&s.at<r.pt);
+ const nps=a=>a.length?Math.round((a.filter(s=>s.nps>=9).length-a.filter(s=>s.nps<=6).length)/a.length*100):null;
+ const prep=cur.map(o=>{const a=o.history.find(h=>h.status=='preparing'),b=o.history.find(h=>h.status=='ready');return a&&b?(Date.parse(b.at)-Date.parse(a.at))/6e4:null}).filter(x=>x!=null),prepAvg=prep.length?sum(prep)/prep.length:0;
+ const days=[];const n=r.n==1?1:r.n;for(let i=0;i<n;i++){const f=r.from+i*DAY;days.push({x:r.n<=1?'Hoy':fdate(f+12*36e5,{day:'numeric',month:'short'}),y:sum(rng(cur,f,f+DAY),o=>o.totals.total)})}
+ const byH=r.n==1?null:true;
+ const heat=Array.from({length:7},()=>Array(12).fill(0));cur.forEach(o=>{const h=hourOf(o.ts);if(h>=10&&h<22)heat[dowOf(o.ts)][h-10]++});const hm=Math.max(1,...heat.flat());
+ const cat={};const cm={};MENU.products.forEach(p=>cm[p.id]=p.category);const cn={};MENU.categories.forEach(c=>cn[c.id]=c.name);
+ cur.forEach(o=>o.items.forEach(i=>{const k=cn[cm[i.productId]]||'Otros';cat[k]=(cat[k]||0)+i.lineTotal}));
+ const top={};cur.forEach(o=>o.items.forEach(i=>{const k=i.name.replace(/ \(.*\)/,'');top[k]=(top[k]||0)+i.qty}));
+ const src={web:0,whatsapp:0,manual:0};cur.forEach(o=>src[o.source]=(src[o.source]||0)+1);
+ const al=alerts();
+ return `<div class="bar">${chips([['hoy','Hoy'],['7','7 días'],['30','30 días'],['90','90 días']],ui.period,'period')}<span class="mut sm">${S.showDemo?'Incluye datos de ejemplo para mostrar el panel lleno · se pueden ocultar en Configuración':''}</span></div>
+ <div class="grid g4">${kpi('Ventas',COP(rev),delta(rev,prv))}${kpi('Pedidos',NUM(nC),delta(nC,nP))}${kpi('Ticket promedio',COP(nC?rev/nC:0),delta(nC?rev/nC:0,nP?prv/nP:0))}${kpi('Clientes nuevos',NUM(newC),delta(newC,newP))}</div>
+ <div class="grid g4" style="margin-top:14px">${kpi('Satisfacción (NPS)',nps(sv)==null?'—':nps(sv),`<span class="dl fl">${sv.length} encuestas · prom. ${sv.length?(sum(sv,s=>s.rating)/sv.length).toFixed(1):'—'} ★</span>`)}${kpi('Preparación promedio',prepAvg?Math.round(prepAvg)+' min':'—','<span class="dl fl">desde “En el ahumador” hasta “Listo”</span>')}${kpi('Pedidos por domicilio',cur.length?Math.round(cur.filter(o=>o.fulfillment.type=='delivery').length/cur.length*100)+'%':'—','<span class="dl fl">domicilio gratis en La Mesa</span>')}${kpi('Clientes en riesgo',CUST.filter(c=>c.seg=='riesgo').length,'<span class="dl fl">sin pedir hace más de 30 días</span>')}</div>
+ <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Ventas por día</h3><div class="sub">Ingresos de pedidos no cancelados</div>${area(days,{label:'Ventas por día'})}</div>
+  <div class="card"><h3>Atención requerida</h3><div class="sub">Lo que conviene revisar ahora</div>${al.length?al.map(a=>`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="chip ${a.t}">${a.i}</span><div style="flex:1">${a.m}</div>${a.go?`<button class="btn sm sec" data-act="tab" data-t="${a.go}">Ver</button>`:''}</div>`).join(''):'<div class="empty">Todo en orden ✅</div>'}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Ventas por categoría</h3><div class="sub">Qué deja más ingresos</div>${donut(Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v})),{center:COP(rev).replace(/\.\d{3}$/,'k')})}</div>
+  <div class="card"><h3>Más vendidos</h3><div class="sub">Unidades en el período</div>${hbars(Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([l,v])=>({l,v})))}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Horas pico</h3><div class="sub">Pedidos por día y hora · más claro = más pedidos</div><div class="heat"><div></div>${Array.from({length:12},(_,i)=>`<div>${10+i}h</div>`).join('')}${[1,2,3,4,5,6,0].map(d=>`<div style="justify-content:start">${DIAS[d]}</div>`+heat[d].map(v=>`<div title="${DIAS[d]} ${v} pedidos" style="background:rgba(240,166,58,${.07+v/hm*.93});color:${v/hm>.5?'#1a0f07':'var(--mut)'}">${v||''}</div>`).join('')).join('')}</div></div>
+  <div class="card"><h3>Origen y pago</h3><div class="sub">Por dónde llegan y cómo pagan</div>${donut(Object.entries(src).filter(a=>a[1]).map(([k,v])=>({l:{web:'Sitio web',whatsapp:'WhatsApp',manual:'Manual'}[k],v})),{fmt:NUM,center:nC})}<div style="height:14px"></div>${hbars(Object.entries(cur.reduce((m,o)=>(m[PAGOS[o.payment.method]||o.payment.method]=(m[PAGOS[o.payment.method]||o.payment.method]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v})))}</div></div>`};
+function alerts(){const a=[],now=Date.now();
+ const old=LIVE.filter(o=>o.status=='new'&&now-o.ts>5*6e4);if(old.length)a.push({t:'bad',i:'⏱',m:`<b>${old.length}</b> pedido(s) nuevo(s) sin atender hace más de 5 min`,go:'pedidos'});
+ const un=LIVE.filter(o=>o.status=='delivered'&&o.payment.status!='paid');if(un.length)a.push({t:'warn',i:'💰',m:`<b>${un.length}</b> pedido(s) entregado(s) sin marcar como pagados`,go:'pedidos'});
+ const ag=MENU.products.filter(p=>!p.available);if(ag.length)a.push({t:'info',i:'📦',m:`<b>${ag.length}</b> producto(s) agotado(s): ${esc(ag.slice(0,3).map(p=>p.name).join(', '))}`,go:'stock'});
+ const bad=SURV.filter(s=>s.rating<=2&&!S.resp[s.id]&&now-s.at<14*DAY);if(bad.length)a.push({t:'bad',i:'★',m:`<b>${bad.length}</b> reseña(s) negativa(s) sin responder (últimos 14 días)`,go:'satisfaccion'});
+ const rk=CUST.filter(c=>c.seg=='riesgo'&&c.n>=4);if(rk.length)a.push({t:'warn',i:'👥',m:`<b>${rk.length}</b> cliente(s) frecuente(s) llevan más de 30 días sin pedir`,go:'clientes'});
+ if(MENU.rules&&MENU.rules.impoconsumoConfirmed===false)a.push({t:'info',i:'§',m:'El impoconsumo (8 %) aún no está confirmado con el contador',go:'finanzas'});
+ return a}
 
-cupones(){return `<div class="card"><h3>Cupones</h3><div class="row"><div><label>Código</label><input id="cc"></div><div><label>% descuento</label><input id="cp" type="number" min="1" max="100"></div><button class="b" style="flex:0 0 auto" onclick="addCup()">Crear</button></div></div>`+
- `<div class="card">${S.cupones.length?S.cupones.map((c,i)=>`<p><b>${esc(c.codigo)}</b> — ${c.pct}% <button class="d" onclick="S.cupones.splice(${i},1);save();render()">Borrar</button></p>`).join(''):'<p class="note">Sin cupones.</p>'}</div>`},
+/* --- pedidos --- */
+const NEXT={new:['preparing','Empezar a preparar'],preparing:['ready','Marcar listo'],ready:['delivered','Marcar entregado']};
+function ageCls(o){const m=(Date.now()-o.ts)/6e4;return o.status=='ready'?'g':m>25?'l':m>12?'w':''}
+function orderCard(o){const m=Math.round((Date.now()-o.ts)/6e4),nx=NEXT[o.status],del=o.fulfillment.type=='delivery';
+ return `<article class="oc ${ageCls(o)}" data-act="order" data-id="${o.id}" tabindex="0"><div class="h"><b>#${shortId(o.id)}</b><span class="chip ${del?'info':'vio'}">${del?'🛵 Domicilio':'🏪 Recoger'}</span><span class="mut sm" style="margin-left:auto">${m<60?m+' min':Math.floor(m/60)+' h'}</span></div>
+ <div style="margin-top:6px"><b>${esc(o.customer.name)}</b></div><ul>${o.items.slice(0,3).map(i=>`<li>${i.qty}× ${esc(i.name)}${i.note?` <i class="mut">· ${esc(i.note)}</i>`:''}</li>`).join('')}${o.items.length>3?`<li class="mut">+${o.items.length-3} más…</li>`:''}</ul>
+ <div class="f"><b>${COP(o.totals.total)}</b><span class="chip ${o.payment.status=='paid'?'ok':'warn'}">${o.payment.status=='paid'?'Pagado':'Por cobrar'}</span>${nx?`<button class="btn sm" style="margin-left:auto" data-act="adv" data-id="${o.id}">${nx[1]}</button>`:''}</div></article>`}
+V.pedidos=function(){
+ const q=ui.q.toLowerCase(),match=o=>!q||(o.id+' '+o.customer.name+' '+o.customer.phone).toLowerCase().includes(q);
+ const head=`<div class="bar">${chips([['tablero','Tablero'],['historial','Historial']],ui.board,'board')}${search('q','Buscar por #, nombre o teléfono',ui.q)}<span class="sp"></span><button class="btn" data-act="newOrder">+ Pedido manual</button></div>`;
+ if(ui.board=='historial'){const L=ALL.filter(match).slice().reverse().slice(0,120);return head+`<div class="card" style="padding:6px 6px"><table class="t"><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Tipo</th><th>Pago</th><th class="r">Total</th><th>Estado</th></tr></thead><tbody>${L.map(o=>`<tr class="cl" data-act="order" data-id="${o.id}"><td><b>#${shortId(o.id)}</b>${o.demo?'<span class="demo">ejemplo</span>':''}</td><td>${esc(o.customer.name)}</td><td class="nw">${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})}</td><td>${o.fulfillment.type=='delivery'?'Domicilio':'Recoger'}</td><td>${PAGOS[o.payment.method]||''}</td><td class="r">${COP(o.totals.total)}</td><td><span class="chip ${{delivered:'ok',cancelled:'bad',new:'warn',preparing:'info',ready:'vio'}[o.status]}">${BBQOrders.STATUS_ES[o.status]}</span></td></tr>`).join('')||`<tr><td colspan=7 class="empty">Sin resultados</td></tr>`}</tbody></table></div>`}
+ const cols=[['new','Nuevos','🔔'],['preparing','En el ahumador','🔥'],['ready','Listos','✅'],['delivered','Entregados hoy','🛵']];const t0=sod(Date.now());
+ return head+`<div class="board">${cols.map(([s,l,i])=>{const L=(s=='delivered'?ALL.filter(o=>o.status=='delivered'&&o.ts>=t0):LIVE.filter(o=>o.status==s)).filter(match).sort((a,b)=>s=='delivered'?b.ts-a.ts:a.ts-b.ts);
+  return `<section class="col"><h4>${i} ${l}<span class="c">${L.length}</span></h4>${L.map(orderCard).join('')||'<div class="empty sm">Sin pedidos</div>'}</section>`}).join('')}</div>
+ <p class="note" style="margin-top:14px">Los pedidos del sitio web y del bot de WhatsApp caen solos en “Nuevos”. Toca una tarjeta para ver el detalle, cobrar, avisar al cliente o imprimir la comanda.</p>`};
 
-datos(){const c=BBQOrders.config;return `<div class="card"><h3>Conexión de pedidos</h3>
- <p class="note"><b>Modo demo</b> (por defecto): los pedidos de los sitios llegan por el almacenamiento del navegador del <i>mismo origen</i> (BroadcastChannel/localStorage). Sirve para demostrar el flujo en un solo equipo; <b>no es seguro ni funciona entre dispositivos</b>. <b>Modo servidor</b>: usa un backend real (shared/orders-server.js u otro) con token de admin; ahí sí llegan los pedidos de cualquier celular y del bot de WhatsApp.</p>
- <label>Transporte</label><select id="ct"><option value="demo" ${c.transport=='demo'?'selected':''}>Demo (mismo navegador)</option><option value="http" ${c.transport=='http'?'selected':''}>Servidor (HTTP)</option></select>
- <label>URL del servidor</label><input id="ce" value="${esc(c.endpoint)}" placeholder="https://pedidos.tu-dominio.com">
- <label>Token de administrador (se guarda solo en este navegador)</label><input id="ck" type="password" value="${esc(c.adminToken)}">
- <p><button class="b" onclick="localStorage.setItem('bbq_admin_cfg',JSON.stringify({transport:$('ct').value,endpoint:$('ce').value.trim(),token:$('ck').value}));location.reload()">Guardar y recargar</button></p></div>
- <div class="card"><h3>Pedidos del bot de WhatsApp (modo demo)</h3><p class="note">Sin servidor, el bot escribe <code>pedidos.jsonl</code>. Impórtalo aquí para verlo en la misma lista (se ignoran los repetidos).</p>
- <label class="g" style="display:inline-block;border:1px solid var(--line);padding:7px 11px;border-radius:8px;cursor:pointer">Importar pedidos.jsonl<input type="file" accept=".jsonl,.json" class="hide" onchange="impJsonl(this.files[0])"></label></div>
- <div class="card"><h3>Respaldo</h3><button class="b" onclick="exp()">Exportar pedidos (JSON)</button> <button class="d" onclick="if(confirm('¿Borrar los pedidos DEMO de este navegador?')){localStorage.removeItem('bbq_orders_v1');refresh()}">Borrar pedidos demo</button></div>
- <div class="card"><h3>Importante</h3><p class="note">Este panel <b>no debe publicarse como herramienta de producción</b>: el PIN vive en el navegador y no es seguridad real. Para producción el acceso debe ser con login en el servidor (Supabase Auth, Cloudflare Access, etc.). Ver shared/BACKEND.md.</p></div>`}
-};
+/* --- cocina (KDS) --- */
+function expandItems(o){return o.items.map(i=>{const p=MENU.products.find(x=>x.id==i.productId);const inc=p&&p.includes?p.includes.map(c=>{const q=MENU.products.find(x=>x.id==c.productId);return q?((c.qty||1)>1?(c.qty+'× '):'')+q.name:''}).filter(Boolean):[];return Object.assign({inc},i)})}
+V.cocina=function(){const act=LIVE.filter(o=>o.status=='new'||o.status=='preparing').sort((a,b)=>(a.fulfillment.scheduledFor?Date.parse(a.fulfillment.scheduledFor):a.ts)-(b.fulfillment.scheduledFor?Date.parse(b.fulfillment.scheduledFor):b.ts));
+ const tot={};act.forEach(o=>expandItems(o).forEach(i=>{if(i.inc.length)i.inc.forEach(n=>tot[n]=(tot[n]||0)+i.qty);else tot[i.name]=(tot[i.name]||0)+i.qty}));
+ return `<div class="bar"><h2 style="font-size:17px">A producir ahora</h2><span class="mut sm">suma de todos los pedidos activos, combos desglosados</span><span class="sp"></span><span class="pill">${act.length} pedido(s) activo(s)</span></div>
+ <div class="prod" style="margin-bottom:20px">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<span class="pp"><b>${q}</b>${esc(n)}</span>`).join('')||'<span class="mut">Nada por cocinar. Cuando llegue un pedido, sonará un aviso.</span>'}</div>
+ <div class="kds">${act.map(o=>{const m=Math.round((Date.now()-o.ts)/6e4),nx=NEXT[o.status],c=ageCls(o),del=o.fulfillment.type=='delivery';
+  return `<article class="tk ${c}"><div class="top"><b style="font-size:20px">#${shortId(o.id)}</b><span class="chip ${o.status=='new'?'warn':'info'}">${o.status=='new'?'NUEVO':'EN EL AHUMADOR'}</span><span class="tm" style="color:${c=='l'?'var(--bad)':c=='w'?'var(--warn)':'var(--tx)'}">${m}′</span></div>
+  <div class="mut">${esc(o.customer.name)} · ${del?'🛵 Domicilio':'🏪 Recoge en local'}${o.fulfillment.scheduledFor?` · <b style="color:var(--ac)">⏰ para las ${ftime(Date.parse(o.fulfillment.scheduledFor))}</b>`:''}</div>
+  <div>${expandItems(o).map(i=>`<div class="it"><b>${i.qty}×</b><div>${esc(i.name)}${i.inc.length?`<div class="sm mut" style="font-weight:400">${esc(i.inc.join(' · '))}</div>`:''}${i.note?`<div class="nt" style="margin-top:4px;font-size:14px">⚠ ${esc(i.note)}</div>`:''}</div></div>`).join('')}</div>
+  ${o.notes?`<div class="nt">📝 ${esc(o.notes)}</div>`:''}
+  <button class="btn big" data-act="adv" data-id="${o.id}">${nx[1]}</button></article>`}).join('')}</div>
+ ${act.length?'':'<div class="card empty" style="margin-top:10px"><div style="font-size:40px">🔥</div>El ahumador está tranquilo.</div>'}`};
 
-let fil='activos',q='';
-function estado(id,e){let note='';if(e=='cancelled'){const r=prompt('Motivo de cancelación');if(r===null)return;note='Motivo: '+r}BBQOrders.updateStatus(id,e,note).then(refresh)}
-function msg(p){const t={new:'recibimos tu pedido',preparing:'estamos preparando tu pedido 🔥',ready:p.fulfillment.type=='delivery'?'tu pedido ya va en camino 🛵':'tu pedido está listo para recoger',delivered:'¡gracias por tu compra! 🤠',cancelled:'tuvimos que cancelar tu pedido'}[p.status];return `Hola ${p.customer.name}, BBQ Smoke House: ${t} (${p.id}). Total ${COP(p.totals.total)}.`}
-function imprimir(id){const p=ORD.find(x=>x.id==id),w=open('','_blank','width=380,height=600');const E=esc;w.document.write(`<pre style="font:14px monospace">BBQ SMOKE HOUSE\nPedido ${E(p.id)}  ${new Date(p.createdAt).toLocaleString('es-CO')}\n${E(p.customer.name)} ${E(p.customer.phone)}\n${p.fulfillment.type=='delivery'?'DOMICILIO: '+E(p.fulfillment.address.line):'RECOGER'}\n----------------\n${p.items.map(i=>i.qty+'x '+E(i.name)).join('\n')}\n----------------\nTOTAL ${COP(p.totals.total)} (${p.payment.status=='paid'?'PAGADO':'por cobrar'} - ${E(p.payment.method)})\n${E(p.notes||'')}</pre>`);w.print()}
-async function nuevoPedido(){const c=prompt('Nombre del cliente');if(!c)return;const ph=prompt('Celular (10 dígitos)');if(!ph)return;
- const it=MENU.products.filter(p=>p.available);const txt=prompt('Escribe los números, ej: 2x1, 4\n'+it.map((p,i)=>(i+1)+'. '+p.name+' '+COP(p.price)).join('\n'));if(!txt)return;
- const items=[];for(const part of txt.split(',')){const m=part.trim().match(/^(?:(\d+)\s*x\s*)?(\d+)$/i),p=m&&it[+m[2]-1];if(!p){alert('No entendí: '+part);return}items.push({productId:p.id,qty:+m[1]||1})}
- const dom=confirm('¿Es domicilio? (Cancelar = recoger)');const line=dom?prompt('Dirección')||'':'';
- const r=await BBQOrders.submitOrder({source:'manual',customer:{name:c,phone:ph},items,fulfillment:dom?{type:'delivery',address:{line}}:{type:'pickup'},payment:{method:'cash'}});
- if(!r.ok)alert(r.errors.map(e=>e.message).join('\n'));refresh()}
-function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ORD,null,2)],{type:'application/json'}));a.download='pedidos-bbq.json';a.click()}
-function impJsonl(f){const r=new FileReader();r.onload=()=>{try{const arr=r.result.trim().split('\n').map(l=>JSON.parse(l));alert(BBQOrders.importOrders(arr)+' pedidos importados');refresh()}catch{alert('Archivo inválido')}};r.readAsText(f)}
-function addCup(){const c=$('cc').value.trim().toUpperCase(),p=+$('cp').value;if(!c||!p)return;S.cupones.push({codigo:c,pct:p});save();render()}
-if(sessionStorage.ok&&S.pin)start();
+/* --- despacho --- */
+V.despacho=function(){const L=LIVE.filter(o=>o.status=='ready'||o.status=='preparing').sort((a,b)=>a.ts-b.ts);
+ return `<div class="bar"><h2 style="font-size:17px">Para entregar</h2><span class="mut sm">Pedidos listos o a punto de salir</span></div>
+ <div class="grid g2">${L.map(o=>{const del=o.fulfillment.type=='delivery',a=o.fulfillment.address||{},ad=a.line?a.line+(a.neighborhood?', '+a.neighborhood:'')+', La Mesa':'';
+  return `<div class="card"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:16px">#${shortId(o.id)}</b><span class="chip ${o.status=='ready'?'ok':'info'}">${BBQOrders.STATUS_ES[o.status]}</span><span class="chip ${del?'info':'vio'}">${del?'🛵 Domicilio':'🏪 Recoger'}</span><b style="margin-left:auto">${COP(o.totals.total)}</b></div>
+  <p style="margin:10px 0 2px"><b>${esc(o.customer.name)}</b> · ${esc(o.customer.phone)}</p>${del?`<p style="margin:2px 0" class="mut">📍 ${esc(ad)} ${a.reference?'· '+esc(a.reference):''}</p>`:''}
+  <p style="margin:2px 0">${o.payment.status=='paid'?'<span class="chip ok">Pagado</span>':`<span class="chip warn">Cobrar ${COP(o.totals.total)} en ${esc(PAGOS[o.payment.method]||'')}</span>`}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn sec sm" style="text-decoration:none" href="tel:${esc(o.customer.phone)}">📞 Llamar</a><a class="btn sec sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(o.customer.phone,'Hola '+o.customer.name+', tu pedido de BBQ Smoke House ya va en camino 🛵')}">💬 WhatsApp</a>${del&&ad?`<a class="btn sec sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(ad)}">🗺 Mapa</a>`:''}
+  ${NEXT[o.status]?`<button class="btn sm" style="margin-left:auto" data-act="adv" data-id="${o.id}">${NEXT[o.status][1]}</button>`:''}</div></div>`}).join('')}</div>${L.length?'':'<div class="card empty">No hay pedidos por despachar.</div>'}`};
+
+/* --- clientes (CRM) --- */
+V.clientes=function(){const q=ui.cq.toLowerCase();let L=CUST.filter(c=>(ui.seg=='todos'||c.seg==ui.seg)&&(!q||(c.name+c.phone).toLowerCase().includes(q))).sort((a,b)=>b.total-a.total);
+ const cnt=s=>s=='todos'?CUST.length:CUST.filter(c=>c.seg==s).length;
+ const sel=ui.csel&&CMAP[ui.csel]||L[0];if(sel)ui.csel=sel.phone;
+ return `<div class="bar">${search('cq','Buscar cliente por nombre o celular',ui.cq)}<div class="seg">${[['todos','Todos'],['vip','VIP'],['frecuente','Frecuentes'],['nuevo','Nuevos'],['riesgo','En riesgo']].map(([k,l])=>`<button class="${ui.seg==k?'on':''}" data-act="set" data-k="seg" data-v="${k}">${l} ${cnt(k)}</button>`).join('')}</div><span class="sp"></span><button class="btn sec" data-act="expClients">Exportar CSV</button></div>
+ <div class="split"><div class="card" style="padding:8px;max-height:calc(100vh - 190px);overflow:auto">${L.slice(0,150).map(c=>`<div class="li ${sel&&sel.phone==c.phone?'on':''}" data-act="client" data-p="${c.phone}" tabindex="0">${avatar(c.name)}<div style="min-width:0;flex:1"><b>${esc(c.name)}</b><div class="mut sm">${c.n} pedido(s) · ${COP(c.total)}</div></div>${segChip(c.seg)}</div>`).join('')||'<div class="empty">Sin clientes con ese filtro</div>'}</div>
+ <div>${sel?clientDetail(sel):'<div class="card empty">Selecciona un cliente</div>'}</div></div>`};
+function clientDetail(c){const sv=SURV.filter(s=>c.orders.some(o=>o.id==s.orderId)),fav=Object.entries(c.fav).sort((a,b)=>b[1]-a[1]).slice(0,4),notes=S.notes[c.phone]||[],tg=S.tags[c.phone]||[];
+ const TAGS=['Corporativo','Alergias','Sin picante','Pide para eventos','Cumpleaños'];
+ const lastO=c.orders[c.orders.length-1],freq=c.n>1?Math.round((c.last-c.first)/DAY/(c.n-1)):null;
+ return `<div class="card"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${avatar(c.name,56)}<div style="flex:1;min-width:180px"><h2 style="font-size:20px">${esc(c.name)}</h2><div class="mut">📞 ${esc(c.phone)} ${segChip(c.seg)}</div></div>
+  <a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(c.phone,'Hola '+c.name.split(' ')[0]+', te escribimos de BBQ Smoke House 🔥')}">💬 WhatsApp</a><button class="btn sec sm" data-act="newOrder" data-p="${c.phone}">+ Pedido</button></div>
+  <div class="grid g4" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">${[['Pedidos',c.n],['Gasto total',COP(c.total)],['Ticket prom.',COP(c.avg)],['Última compra',c.days<1?'Hoy':'hace '+Math.round(c.days)+' d'],['Frecuencia',freq?'cada '+freq+' d':'—'],['Satisfacción',sv.length?(sum(sv,s=>s.rating)/sv.length).toFixed(1)+' ★':'—']].map(([l,v])=>`<div class="card" style="padding:10px;background:var(--p2)"><div class="mut sm">${l}</div><b style="font-size:16px">${v}</b></div>`).join('')}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Le gusta</h3><div class="sub">Productos que más pide</div>${hbars(fav.map(([l,v])=>({l,v})))}<h3 style="margin-top:14px">Direcciones</h3><div class="sub">La primera es la predeterminada</div>${Object.keys(c.addrs).map((a,i)=>`<div style="padding:5px 0">📍 ${esc(a)}${i==0?' <span class="chip">predeterminada</span>':''}</div>`).join('')||'<div class="mut">Solo recoge en local</div>'}</div>
+  <div class="card"><h3>Etiquetas y notas internas</h3><div class="sub">Solo las ve el equipo</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${TAGS.map(t=>`<button class="chip ${tg.includes(t)?'warn':''}" style="cursor:pointer" data-act="tag" data-p="${c.phone}" data-t="${t}">${tg.includes(t)?'✓ ':'+ '}${t}</button>`).join('')}</div>
+  ${notes.map(n=>`<div class="note" style="margin-bottom:6px"><b style="color:var(--tx)">${esc(n.by)}</b> · ${fdate(n.at,{hour:'2-digit',minute:'2-digit'})}<br>${esc(n.text)}</div>`).join('')}<button class="btn sec sm" data-act="addNote" data-p="${c.phone}">+ Agregar nota</button></div></div>
+ <div class="card" style="margin-top:14px"><h3>Historial</h3><div class="sub">Pedidos más recientes</div><div class="tl">${c.orders.slice(-8).reverse().map(o=>`<div><a href="#" data-act="order" data-id="${o.id}" style="color:var(--ac)"><b>#${shortId(o.id)}</b></a> · ${fdate(o.ts)} · ${COP(o.totals.total)} <span class="chip ${o.status=='delivered'?'ok':o.status=='cancelled'?'bad':'info'}">${BBQOrders.STATUS_ES[o.status]}</span><div class="mut sm">${o.items.map(i=>i.qty+'× '+esc(i.name)).join(', ')}</div></div>`).join('')}</div></div>`}
+
+/* --- satisfacción --- */
+V.satisfaccion=function(){const r=periodRange(ui.period=='hoy'?'7':ui.period),sv=SURV.filter(s=>s.at>=r.from&&s.at<r.to).sort((a,b)=>b.at-a.at);
+ const prom=sv.filter(s=>s.nps>=9).length,det=sv.filter(s=>s.nps<=6).length,nps=sv.length?Math.round((prom-det)/sv.length*100):0,avg=sv.length?sum(sv,s=>s.rating)/sv.length:0;
+ const dist=[5,4,3,2,1].map(k=>({l:k+' ★',v:sv.filter(s=>s.rating==k).length}));
+ const wk=[];const nW=Math.min(12,Math.ceil(r.n/7));for(let i=nW-1;i>=0;i--){const f=r.to-(i+1)*7*DAY,a=SURV.filter(s=>s.at>=f&&s.at<f+7*DAY);wk.push({x:fdate(f+12*36e5),y:a.length?sum(a,s=>s.rating)/a.length:0})}
+ const pr={};sv.forEach(s=>s.items.forEach(id=>{const p=MENU.products.find(x=>x.id==id);if(!p||['extras','bebidas'].includes(p.category))return;(pr[p.name]=pr[p.name]||[]).push(s.rating)}));
+ const pend=LIVE.filter(o=>o.status=='delivered'&&!SURV.some(s=>s.orderId==o.id)).slice(-6).reverse();
+ const base=location.href.replace(/[^/]*$/,'')+'encuesta.html?o=';
+ return `<div class="bar">${chips([['7','7 días'],['30','30 días'],['90','90 días']],ui.period=='hoy'?'7':ui.period,'period')}</div>
+ <div class="grid g4">${kpi('NPS',nps,`<span class="dl ${nps>=50?'up':nps>=0?'fl':'dn'}">${nps>=50?'Excelente':nps>=0?'Bueno, con espacio para mejorar':'Crítico'}</span>`)}${kpi('Calificación promedio',avg.toFixed(1)+' ★',`<span class="dl fl">${sv.length} respuestas</span>`)}${kpi('Promotores',sv.length?Math.round(prom/sv.length*100)+'%':'—','<span class="dl fl">califican 9–10</span>')}${kpi('Detractores',sv.length?Math.round(det/sv.length*100)+'%':'—','<span class="dl fl">califican 0–6</span>')}</div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Calificación por semana</h3><div class="sub">Promedio de estrellas</div>${area(wk,{fmt:v=>v.toFixed(2)+' ★',axis:v=>v.toFixed(1),label:'Calificación por semana'})}</div>
+ <div class="card"><h3>Distribución</h3><div class="sub">Cuántos clientes dieron cada nota</div>${hbars(dist)}<h3 style="margin-top:14px">Por producto</h3><div class="sub">Promedio de estrellas</div>${hbars(Object.entries(pr).filter(a=>a[1].length>=3).map(([l,a])=>({l,v:sum(a)/a.length})).sort((a,b)=>b.v-a.v).slice(0,6),v=>v.toFixed(1)+' ★')}</div></div>
+ <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Comentarios</h3><div class="sub">Lo que dicen los clientes</div>${sv.filter(s=>s.comment).slice(0,12).map(s=>{const o=orderById(s.orderId),n=o?o.customer.name:'Cliente',ph=o?o.customer.phone:'';return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center"><span class="stars">${'★'.repeat(s.rating)}${'☆'.repeat(5-s.rating)}</span><b>${esc(n)}</b><span class="mut sm">${fdate(s.at)}</span>${S.resp[s.id]?'<span class="chip ok" style="margin-left:auto">Respondida</span>':s.rating<=3&&ph?`<a class="btn sm sec" style="margin-left:auto;text-decoration:none" target="_blank" rel="noopener" data-act="resp" data-id="${s.id}" href="${waLink(ph,'Hola '+n.split(' ')[0]+', gracias por tu opinión. Lamentamos la experiencia y queremos compensarte. ¿Nos cuentas qué pasó?')}">Responder</a>`:''}</div><div style="margin-top:4px">“${esc(s.comment)}”</div></div>`}).join('')||'<div class="empty">Sin comentarios en el período</div>'}</div>
+ <div class="card"><h3>Pedir opinión</h3><div class="sub">Pedidos entregados sin encuesta</div>${pend.map(o=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>#${shortId(o.id)}</b> ${esc(o.customer.name)}</span><a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(o.customer.phone,'Hola '+o.customer.name.split(' ')[0]+'! Gracias por pedir en BBQ Smoke House 🔥 ¿Nos regalas 20 segundos para calificar tu pedido? '+base+encodeURIComponent(o.id))}">Enviar</a></div>`).join('')||'<div class="empty">Cuando entregues pedidos reales aparecerán aquí.</div>'}<p class="note" style="margin-top:12px">La encuesta (<code>admin/encuesta.html</code>) guarda las respuestas en este navegador en modo demo; con backend real quedarán en la base de datos.</p></div></div>`};
+
+/* --- finanzas --- */
+function payroll(){return S.staff.map(st=>Object.assign({st},liquidar(st,S.payin[st.id]||{})))}
+function liquidar(st,inp){const P=S.params,dias=inp.dias==null||inp.dias===''?30:+inp.dias,sal=st.salario/30*dias,extras=+inp.extras||0,bonos=+inp.bonos||0,otros=+inp.otros||0;
+ const aux=st.aux&&st.salario<=2*P.smmlv?P.aux/30*dias:0,ibc=Math.max(sal+extras,P.smmlv/30*dias);
+ const salud=ibc*.04,pension=ibc*.04,fsp=ibc>=4*P.smmlv?ibc*.01:0,dev=sal+aux+extras+bonos,ded=salud+pension+fsp+otros;
+ const base=sal+aux+extras,ces=base*.0833,int=ces*.12,prima=base*.0833,vac=(sal+extras)*.0417;
+ const ap={pension:ibc*.12,arl:ibc*P.arl,caja:ibc*P.caja,salud:P.exonera&&st.salario<10*P.smmlv?0:ibc*.085,sena_icbf:P.exonera&&st.salario<10*P.smmlv?0:ibc*.05};
+ const aportes=sum(Object.values(ap)),prov=ces+int+prima+vac;
+ return{dias,sal,aux,extras,bonos,otros,dev,salud,pension,fsp,ded,neto:dev-ded,ap,aportes,ces,int,prima,vac,prov,costo:dev+aportes+prov,ibc}}
+V.finanzas=function(){const r=periodRange(ui.fin),cur=rng(ALL,r.from,r.to).filter(valid);const rev=sum(cur,o=>o.totals.total),imp=sum(cur,o=>o.totals.impoconsumoIncluded||0);
+ const ex=S.expenses.filter(e=>(S.showDemo||!e.demo)&&e.date>=dkey(r.from)&&e.date<dkey(r.to)),gx=sum(ex,e=>e.amount);
+ const nom=sum(payroll(),p=>p.costo)*r.n/30,util=rev-imp-gx-nom;
+ const byCat={};ex.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+e.amount);byCat['Nómina (prorrata)']=nom;
+ const nb=Math.min(12,Math.max(4,Math.ceil(r.n/7))),wk=[];for(let i=nb-1;i>=0;i--){const f=r.to-(i+1)*(r.n<=7?1:7)*DAY,t=f+(r.n<=7?1:7)*DAY;wk.push({x:fdate(f+12*36e5),i:sum(rng(ALL,f,t).filter(valid),o=>o.totals.total),g:sum(S.expenses.filter(e=>(S.showDemo||!e.demo)&&e.date>=dkey(f)&&e.date<dkey(t)),e=>e.amount)+sum(payroll(),p=>p.costo)/30*(t-f)/DAY})}
+ const pay={};cur.forEach(o=>{const k=PAGOS[o.payment.method]||o.payment.method;pay[k]=(pay[k]||0)+o.totals.total});const por=sum(LIVE.filter(o=>o.payment.status!='paid'&&o.status!='cancelled'),o=>o.totals.total);
+ return `<div class="bar">${chips([['7','7 días'],['30','30 días'],['90','90 días']],ui.fin,'fin')}<span class="sp"></span><button class="btn sec" data-act="expCsv">Exportar gastos CSV</button><button class="btn" data-act="addExpense">+ Registrar gasto</button></div>
+ <div class="grid g4">${kpi('Ingresos',COP(rev),`<span class="dl fl">${cur.length} pedidos</span>`)}${kpi('Gastos + nómina',COP(gx+nom),`<span class="dl fl">gastos ${COP(gx)} · nómina ${COP(nom)}</span>`)}${kpi('Utilidad estimada',`<span style="color:${util>=0?'var(--ok)':'var(--bad)'}">${COP(util)}</span>`,`<span class="dl fl">margen ${rev?Math.round(util/rev*100):0}%</span>`)}${kpi('Impoconsumo incluido',COP(imp),`<span class="dl ${MENU.rules&&MENU.rules.impoconsumoConfirmed?'up':'dn'}">${MENU.rules&&MENU.rules.impoconsumoConfirmed?'confirmado':'por confirmar con el contador'}</span>`)}</div>
+ <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Ingresos vs. gastos</h3><div class="sub">${r.n<=7?'Por día':'Por semana'} · incluye nómina prorrateada</div>${bars([{name:'Ingresos',color:'#6fcf6a',data:wk.map(w=>({x:w.x,y:w.i}))},{name:'Gastos',color:'#e2552c',data:wk.map(w=>({x:w.x,y:w.g}))}],{label:'Ingresos vs gastos'})}<div class="legend"><span><i style="background:#6fcf6a"></i>Ingresos</span><span><i style="background:#e2552c"></i>Gastos y nómina</span></div></div>
+  <div class="card"><h3>Dónde se va el dinero</h3><div class="sub">Gastos por categoría</div>${donut(Object.entries(byCat).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v})),{center:''})}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Ingresos por medio de pago</h3><div class="sub">Conciliación rápida</div>${hbars(Object.entries(pay).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v})),COP)}<p class="mut sm" style="margin-top:10px">Por cobrar en pedidos activos: <b style="color:var(--tx)">${COP(por)}</b></p></div>
+  <div class="card"><h3>Gastos recientes</h3><div class="sub">Últimos registros del período</div><table class="t"><tbody>${ex.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(e=>`<tr><td class="nw">${e.date.slice(5)}</td><td>${esc(e.cat)}<div class="mut sm">${esc(e.desc)}</div></td><td class="r">${COP(e.amount)}</td><td>${e.demo?'':`<button class="btn sm dng" data-act="delExp" data-id="${e.id}" aria-label="Eliminar">✕</button>`}</td></tr>`).join('')||'<tr><td class="empty">Sin gastos</td></tr>'}</tbody></table></div></div>
+ <p class="note" style="margin-top:14px">Cifras orientativas para gestión interna. No reemplazan la contabilidad ni la declaración de impuestos: valida con el contador (impoconsumo, retenciones, facturación electrónica).</p>`};
+
+/* --- nómina --- */
+V.nomina=function(){const P=S.params,L=payroll(),tot=k=>sum(L,p=>p[k]);
+ return `<div class="bar"><h2 style="font-size:17px">Liquidación mensual</h2><span class="mut sm">Período: ${new Date().toLocaleDateString('es-CO',{month:'long',year:'numeric',timeZone:'America/Bogota'})}</span><span class="sp"></span><button class="btn sec" data-act="params">Parámetros de ley</button><button class="btn" data-act="addStaff">+ Empleado</button></div>
+ <div class="grid g4">${kpi('Neto a pagar',COP(tot('neto')),'<span class="dl fl">lo que recibe el equipo</span>')}${kpi('Aportes empleador',COP(tot('aportes')),'<span class="dl fl">pensión, ARL, caja…</span>')}${kpi('Provisiones',COP(tot('prov')),'<span class="dl fl">cesantías, prima, vacaciones</span>')}${kpi('Costo total del equipo',COP(tot('costo')),'<span class="dl fl">por mes</span>')}</div>
+ <div class="card" style="margin-top:14px;padding:6px"><table class="t"><thead><tr><th>Empleado</th><th>Días</th><th>Extras/bonos</th><th class="r">Devengado</th><th class="r">Deducciones</th><th class="r">Neto</th><th class="r">Costo empresa</th><th></th></tr></thead><tbody>
+ ${L.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${avatar(p.st.name)}<div><b>${esc(p.st.name)}</b><div class="mut sm">${esc(p.st.cargo)} · ${COP(p.st.salario)}</div></div></div></td>
+  <td><input type="number" min="0" max="30" style="width:64px" value="${p.dias}" data-chg="payin" data-id="${p.st.id}" data-k="dias" aria-label="Días trabajados"></td>
+  <td><input type="number" min="0" style="width:110px" value="${(+p.extras||0)+(+p.bonos||0)||''}" placeholder="0" data-chg="payin" data-id="${p.st.id}" data-k="extras" aria-label="Extras y bonos"></td>
+  <td class="r">${COP(p.dev)}</td><td class="r">${COP(p.ded)}</td><td class="r"><b>${COP(p.neto)}</b></td><td class="r">${COP(p.costo)}</td>
+  <td class="nw"><button class="btn sm sec" data-act="slip" data-id="${p.st.id}">Comprobante</button> <button class="btn sm sec" data-act="finiq" data-id="${p.st.id}">Liquidación final</button> <button class="btn sm dng" data-act="delStaff" data-id="${p.st.id}" aria-label="Eliminar">✕</button></td></tr>`).join('')||'<tr><td colspan=8 class="empty">Agrega al primer empleado</td></tr>'}</tbody></table></div>
+ <p class="note" style="margin-top:14px">Cálculo simplificado con SMMLV ${COP(P.smmlv)} y auxilio de transporte ${COP(P.aux)} (editables en “Parámetros de ley”; verifica los valores vigentes). Salud 4 % y pensión 4 % del trabajador; pensión 12 %, ARL, caja ${P.caja*100}% del empleador; ${P.exonera?'empleador exonerado de salud/SENA/ICBF (art. 114-1 E.T.)':'sin exoneración'}. Los comprobantes son un apoyo: revisa con tu contador antes de pagar o presentar PILA.</p>`};
+function slipHtml(p){const f=COP,s=p.st;return `<!doctype html><meta charset=utf-8><title>Comprobante</title><style>body{font:14px system-ui;max-width:640px;margin:24px auto;padding:0 16px}table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #ddd}td:last-child{text-align:right}h2{margin:0}.t td{font-weight:700}</style>
+ <h2>BBQ Smoke House</h2><p>Comprobante de pago de nómina · ${new Date().toLocaleDateString('es-CO',{month:'long',year:'numeric'})}<br><b>${esc(s.name)}</b> — ${esc(s.cargo)}<br>Días trabajados: ${p.dias}</p>
+ <table><tr><td>Salario (${p.dias} días)</td><td>${f(p.sal)}</td></tr><tr><td>Auxilio de transporte</td><td>${f(p.aux)}</td></tr><tr><td>Extras</td><td>${f(p.extras)}</td></tr><tr><td>Bonos</td><td>${f(p.bonos)}</td></tr><tr class=t><td>Total devengado</td><td>${f(p.dev)}</td></tr>
+ <tr><td>Salud 4 %</td><td>-${f(p.salud)}</td></tr><tr><td>Pensión 4 %</td><td>-${f(p.pension)}</td></tr>${p.fsp?`<tr><td>Fondo de solidaridad 1 %</td><td>-${f(p.fsp)}</td></tr>`:''}<tr><td>Otras deducciones</td><td>-${f(p.otros)}</td></tr><tr class=t><td>Total deducciones</td><td>-${f(p.ded)}</td></tr><tr class=t><td>NETO A PAGAR</td><td>${f(p.neto)}</td></tr></table>
+ <p style="margin-top:40px">______________________<br>Firma del trabajador</p><p style="color:#888;font-size:12px">Documento de apoyo generado por el sistema de gestión; no sustituye la nómina electrónica.</p><script>print()<\/script>`}
+
+/* --- equipo y roles --- */
+V.equipo=function(){return `<div class="bar"><h2 style="font-size:17px">Usuarios del sistema</h2><span class="sp"></span><button class="btn" data-act="addUser">+ Usuario</button></div>
+ <div class="card" style="padding:6px"><table class="t"><thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th></th></tr></thead><tbody>${S.users.map(u=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${avatar(u.name)}<b>${esc(u.name)}</b></div></td><td>${ROLES[u.role].label}</td><td><span class="chip ${u.active?'ok':'bad'}">${u.active?'Activo':'Desactivado'}</span></td><td class="r nw"><button class="btn sm sec" data-act="editUser" data-id="${u.id}">Editar</button> <button class="btn sm sec" data-act="toggleUser" data-id="${u.id}">${u.active?'Desactivar':'Activar'}</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>¿Qué ve cada rol?</h3><div class="sub">Los permisos están definidos por rol; si necesitas uno nuevo (por ejemplo “Mesero”), se agrega aquí.</div><div style="overflow:auto"><table class="t"><thead><tr><th>Sección</th>${Object.values(ROLES).map(r=>`<th style="text-align:center">${r.label}</th>`).join('')}</tr></thead><tbody>${Object.keys(TABS).map(t=>`<tr><td>${TABS[t][0]}</td>${Object.values(ROLES).map(r=>`<td style="text-align:center">${r.tabs.includes(t)?'<span style="color:var(--ok)">●</span>':'<span class="mut">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`};
+
+/* --- carta y stock (editable por el dueño; se refleja en el sitio) --- */
+const CORE=['burger','chorizo','pulled','ribs'];
+V.stock=function(){const demo=BBQOrders.config.transport=='demo',own=user.role=='owner'&&demo,q=ui.pq.toLowerCase(),ovr=demo?BBQOrders.getMenuOverrides():{};
+ const del=Object.keys(ovr).filter(id=>ovr[id].deleted&&BASE&&BASE.products.some(p=>p.id==id));
+ const edited=id=>ovr[id]&&(ovr[id]._new||Object.keys(ovr[id]).some(k=>k!='available'));
+ return `<div class="bar">${search('pq','Buscar producto',ui.pq)}<span class="mut sm">${MENU.products.filter(p=>!p.available).length} agotado(s) · ${MENU.products.length} productos</span><span class="sp"></span>${own?`<button class="btn sec" data-act="prodNew" data-c="combos">+ Combo</button><button class="btn" data-act="prodNew" data-c="ahumados">+ Producto</button>`:''}</div>
+ ${own?`<div class="note" style="margin-bottom:14px">✏️ Lo que cambies aquí (precios, nombres, combos, disponibilidad) se refleja en el sitio al instante. Para productos nuevos usa un emoji o una de las fotos existentes.</div>`:''}
+ ${MENU.categories.slice().sort((a,b)=>a.order-b.order).map(c=>{const ps=MENU.products.filter(p=>p.category==c.id&&(!q||p.name.toLowerCase().includes(q)));return ps.length?`<h3 style="margin:18px 0 8px">${esc(c.name)}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${ps.map(p=>`<div class="card" style="display:flex;gap:12px;align-items:center;${p.available?'':'opacity:.65'}"><span style="font-size:28px">${p.emoji||'🍖'}</span><div style="flex:1;min-width:0"><b>${esc(p.name)}</b> ${edited(p.id)?'<span class="chip warn">editado</span>':''}<div class="mut sm">${p.sizes?p.sizes.map(z=>esc(z.label.replace(/ \(.*\)/,''))+' '+COP(z.price)).join(' · '):COP(p.price)}${p.includes?' · '+p.includes.length+' ítems':''}</div></div><div style="display:flex;flex-direction:column;gap:6px">${demo?`<button class="btn sm ${p.available?'sec':''}" data-act="stk" data-id="${p.id}" data-v="${p.available?0:1}">${p.available?'Agotar':'Hay stock'}</button>`:''}${own?`<button class="btn sm sec" data-act="prodEdit" data-id="${p.id}">Editar</button>`:''}</div></div>`).join('')}</div>`:''}).join('')}
+ ${own&&del.length?`<h3 style="margin:22px 0 8px">Eliminados</h3><div class="card">${del.map(id=>{const bp=BASE.products.find(p=>p.id==id);return `<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="flex:1">${bp.emoji||''} ${esc(bp.name)}</span><button class="btn sm sec" data-act="prodRestore" data-id="${id}">Restaurar</button></div>`}).join('')}</div>`:''}
+ ${own?`<p style="margin-top:18px"><button class="btn dng sm" data-act="resetMenu">Restablecer la carta original</button></p>`:''}
+ <p class="note" style="margin-top:14px">${demo?'En modo demo las ediciones viven en este navegador y las ve el sitio publicado en el mismo origen. Con backend real la carta se guardará en la base de datos (ver BACKEND.md).':'Con backend real la carta se edita en el servidor.'} Los productos de la portada (hamburguesa, chorizo, pulled pork y costillas) no se pueden eliminar, solo agotar.</p>`};
+const csv=t=>String(t||'').split(',').map(x=>x.trim()).filter(Boolean);
+const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+function prodForm(p,cat){const isNew=!p,base=p&&BASE&&BASE.products.find(x=>x.id==p.id),combo=(p?p.category:cat)=='combos',sz=(p&&p.sizes)||[],inc={};(p&&p.includes||[]).forEach(i=>inc[i.productId]=i.qty);
+ const F=[{k:'n',l:'Nombre',v:p?p.name:''},{k:'c',l:'Categoría',type:'select',o:MENU.categories.map(c=>[c.id,c.name]),v:p?p.category:cat},{k:'pr',l:'Precio (COP) — se ignora si defines tamaños',type:'number',v:p?p.price:''},{k:'d',l:'Descripción (lo que ve el cliente)',type:'textarea',v:p?p.description:''},
+  {k:'po',l:'Porción',v:p?p.portion:'',ph:'Ej: 200 g de cerdo'},{k:'em',l:'Emoji',v:p?p.emoji:'🍖'},{k:'ph',l:'Foto',type:'select',o:[['','Sin foto (usa el emoji)'],['burger.jpg','Hamburguesa'],['chorizo.jpg','Chorizo'],['pulled.jpg','Pulled pork'],['ribs.jpg','Costillas']],v:p&&p.photo||''},
+  {k:'ft',l:'Destacado en el sitio',type:'select',o:[['0','No'],['1','Sí ⭐']],v:p&&p.featured?'1':'0'},{k:'av',l:'Disponibilidad',type:'select',o:[['1','Disponible'],['0','Agotado']],v:!p||p.available?'1':'0'},
+  {k:'h1',type:'h',l:'Tamaños (opcional)',s:'Llena al menos dos para ofrecer tamaños; el precio base será el del primero.'}];
+ for(let i=0;i<3;i++)F.push({k:'sl'+i,l:'Tamaño '+(i+1)+' · nombre',v:sz[i]?sz[i].label:'',ph:i?'':'Ej: Sencilla (180 g)'},{k:'sp'+i,l:'Tamaño '+(i+1)+' · precio',type:'number',v:sz[i]?sz[i].price:''});
+ F.push({k:'h2',type:'h',l:'Detalles'},{k:'ing',l:'Ingredientes (separados por coma)',v:p?(p.ingredients||[]).join(', '):''},{k:'al',l:'Alérgenos (separados por coma)',v:p?(p.allergens||[]).join(', '):''});
+ if(combo){F.push({k:'h3',type:'h',l:'¿Qué incluye el combo?',s:'Cantidad de cada producto (0 = no incluido). Cocina lo verá desglosado.'});MENU.products.filter(x=>x.category!='combos'&&x.category!='extras'&&(!p||x.id!=p.id)).forEach(x=>F.push({k:'inc_'+x.id,l:x.name,type:'number',v:inc[x.id]||0}))}
+ const own={t:'form',title:isNew?(combo?'Nuevo combo':'Nuevo producto'):'Editar · '+p.name,fields:F,ok:'Guardar y publicar en el sitio'};
+ own.del=!isNew&&!CORE.includes(p.id)?()=>{if(!confirm('¿Eliminar «'+p.name+'» de la carta?'))return;const o=BBQOrders.getMenuOverrides()[p.id];if(o&&o._new)BBQOrders.replaceMenuOverride(p.id,null);else BBQOrders.replaceMenuOverride(p.id,{deleted:true});closeOv();load().then(()=>{render();toast('Producto eliminado de la carta')})}:null;
+ own.fn=v=>{const err=m=>{$('#ferr').textContent=m;return false};if(!v.n.trim())return err('Escribe el nombre');
+  const sizes=[0,1,2].filter(i=>v['sl'+i].trim()||v['sp'+i]).map(i=>({i,label:v['sl'+i].trim(),price:+v['sp'+i]}));
+  if(sizes.length==1)return err('Para usar tamaños llena al menos dos; si no, deja los tamaños vacíos');if(sizes.some(z=>!z.label||!(z.price>0)))return err('Cada tamaño necesita nombre y precio mayor a 0');
+  if(!sizes.length&&!(+v.pr>0))return err('Escribe un precio mayor a 0');
+  const cm=v.c=='combos',inc2=cm?MENU.products.filter(x=>inc.hasOwnProperty(x.id)||('inc_'+x.id) in v).filter(x=>+v['inc_'+x.id]>0).map(x=>({productId:x.id,qty:Math.round(+v['inc_'+x.id])})):undefined;
+  const prod={name:v.n.trim(),category:v.c,description:v.d.trim(),portion:v.po.trim(),emoji:v.em.trim()||'🍖',photo:v.ph||null,featured:v.ft=='1',available:v.av=='1',ingredients:csv(v.ing),allergens:csv(v.al)};
+  if(cm&&('inc_'+MENU.products.find(x=>x.category!='combos'&&x.category!='extras'&&(!p||x.id!=p.id)).id) in v)prod.includes=inc2;
+  prod.sizes=sizes.length?sizes.map((z,j)=>({id:(sz[z.i]&&sz[z.i].id)||slug(z.label),label:z.label,price:Math.round(z.price)})):null;prod.price=sizes.length?prod.sizes[0].price:Math.round(+v.pr);
+  const id=isNew?slug(v.n)+'-'+Math.random().toString(36).slice(2,6):p.id;
+  if(isNew){const o=Object.assign({_new:true},prod);if(!o.sizes)delete o.sizes;BBQOrders.replaceMenuOverride(id,o)}
+  else{const patch={},bs=base||{};Object.keys(prod).forEach(k=>{const a=prod[k]==null?undefined:prod[k],b=bs[k]==null?undefined:bs[k];if(JSON.stringify(a)!==JSON.stringify(b))patch[k]=prod[k]});
+   if(prod.sizes==null){delete patch.price;if(prod.price!==bs.price)patch.price=prod.price}else delete patch.price;
+   const cur=BBQOrders.getMenuOverrides()[id];if(cur&&cur._new){BBQOrders.replaceMenuOverride(id,Object.assign({_new:true},prod,prod.sizes?{}:{sizes:undefined}))}else BBQOrders.replaceMenuOverride(id,Object.keys(patch).length?patch:null)}
+  closeOv();load().then(()=>{render();toast('Carta actualizada: ya se ve en el sitio')});return 1};
+ ui.ov=own;renderOverlay();const e=$('[data-f]');e&&e.focus()}
+/* --- configuración --- */
+V.config=function(){const c=S.cfg;return `<div class="grid g2"><div class="card"><h3>Datos de ejemplo</h3><div class="sub">Historial inventado para ver el panel con vida</div><label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin:0"><input type="checkbox" style="width:auto" ${S.showDemo?'checked':''} data-chg="showDemo"> Mostrar pedidos, clientes, encuestas y gastos de ejemplo</label><p class="mut sm">Al apagarlo solo verás datos reales (pedidos del sitio y de WhatsApp).</p>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto" ${S.sound?'checked':''} data-chg="sound"> Sonido al llegar un pedido nuevo</label></div>
+ <div class="card"><h3>Conexión de pedidos</h3><div class="sub">De dónde llegan los pedidos</div><label>Transporte</label><select id="cf-t"><option value="demo" ${c.transport=='demo'?'selected':''}>Demo (mismo navegador)</option><option value="http" ${c.transport=='http'?'selected':''}>Servidor (HTTP)</option></select><label>URL del servidor</label><input id="cf-e" value="${esc(c.endpoint)}" placeholder="https://pedidos.tu-dominio.com"><label>Token de administrador</label><input id="cf-k" type="password" value="${esc(c.token)}"><p><button class="btn" data-act="saveCfg">Guardar y recargar</button></p></div></div>
+ <div class="card" style="margin-top:14px"><h3>Respaldo</h3><div class="sub">Exporta todo lo que vive en este navegador</div><button class="btn sec" data-act="backup">Descargar respaldo (JSON)</button> <button class="btn dng" data-act="reset">Restablecer panel</button></div>
+ <p class="note" style="margin-top:14px">Este panel no debe publicarse como herramienta de producción: los PIN viven en el navegador. Ver <code>shared/BACKEND.md</code> para el camino a un backend con login real y permisos por rol en el servidor.</p>`};
+
+/* ===== overlay: drawer, modal, paleta ===== */
+function renderOverlay(){const o=$('#ov'),d=ui.ov;if(!d){o.classList.add('hide');o.innerHTML='';return}
+ o.classList.remove('hide');o.classList.toggle('c',d.t!='order');
+ if(d.t=='order')o.innerHTML=`<div class="dw" role="dialog" aria-label="Detalle del pedido">${orderDetail(orderById(d.id))}</div>`;
+ else if(d.t=='form')o.innerHTML=`<div class="mdl" role="dialog" aria-label="${esc(d.title)}"><h3 style="font-size:17px;margin-bottom:6px">${esc(d.title)}</h3>${d.intro?`<p class="mut sm">${d.intro}</p>`:''}${d.fields.map(f=>f.type=='h'?`<h4 style="margin:18px 0 0">${f.l}</h4>${f.s?`<div class="mut sm">${f.s}</div>`:''}`:`<label for="f-${f.k}">${f.l}</label>${f.type=='select'?`<select id="f-${f.k}" data-f="${f.k}">${f.o.map(([v,l])=>`<option value="${v}" ${v==f.v?'selected':''}>${l}</option>`).join('')}</select>`:f.type=='textarea'?`<textarea id="f-${f.k}" data-f="${f.k}" rows="3">${esc(f.v||'')}</textarea>`:`<input id="f-${f.k}" data-f="${f.k}" type="${f.type||'text'}" value="${esc(f.v??'')}" ${f.ph?`placeholder="${esc(f.ph)}"`:''}>`}`).join('')}<div class="err" id="ferr"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">${d.del?'<button class="btn dng" data-act="formdel" style="margin-right:auto">Eliminar</button>':''}<button class="btn sec" data-act="close">Cancelar</button><button class="btn" data-act="submit">${d.ok||'Guardar'}</button></div></div>`;
+ else if(d.t=='info')o.innerHTML=`<div class="mdl"><h3 style="font-size:17px;margin-bottom:8px">${esc(d.title)}</h3>${d.html}<div style="text-align:right;margin-top:12px"><button class="btn" data-act="close">Cerrar</button></div></div>`;
+ else if(d.t=='pal'){const q=(d.q||'').toLowerCase(),res=[];ROLES[user.role].tabs.forEach(t=>{if(!q||TABS[t][0].toLowerCase().includes(q))res.push({i:'→',l:TABS[t][0],s:'Ir a la sección',a:['tab',t]})});
+  if(q&&can('clientes')){CUST.filter(c=>(c.name+c.phone).toLowerCase().includes(q)).slice(0,5).forEach(c=>res.push({i:'👤',l:c.name,s:c.phone+' · '+c.n+' pedidos',a:['client',c.phone]}))}
+  if(q&&(can('pedidos')||can('cocina'))){ALL.filter(x=>(x.id+x.customer.name).toLowerCase().includes(q)).slice(-5).forEach(x=>res.push({i:'🧾',l:'Pedido #'+shortId(x.id),s:x.customer.name+' · '+COP(x.totals.total),a:['order',x.id]}))}
+  d.res=res;d.sel=Math.min(d.sel||0,Math.max(0,res.length-1));
+  o.innerHTML=`<div class="mdl pal" role="dialog" aria-label="Buscar"><input id="palq" placeholder="Busca un cliente, un pedido o una sección…" value="${esc(d.q||'')}" autocomplete="off"><div class="res">${res.map((r,i)=>`<div class="ri ${i==d.sel?'on':''}" data-act="palgo" data-i="${i}"><span>${r.i}</span><div><b>${esc(r.l)}</b><div class="mut sm">${esc(r.s)}</div></div></div>`).join('')||'<div class="empty">Sin resultados</div>'}</div></div>`;
+  const e=$('#palq');e.focus();e.setSelectionRange(e.value.length,e.value.length)}
+ else if(d.t=='cancel')o.innerHTML=''}
+function orderDetail(o){if(!o)return '<p>Pedido no encontrado</p>';const live=!o.demo&&LIVE.some(x=>x.id==o.id),del=o.fulfillment.type=='delivery',a=o.fulfillment.address||{},idx=['new','preparing','ready','delivered'].indexOf(o.status),nx=NEXT[o.status];
+ return `<div style="display:flex;align-items:center;gap:10px"><h2>Pedido #${shortId(o.id)}</h2><span class="chip ${{delivered:'ok',cancelled:'bad',new:'warn',preparing:'info',ready:'vio'}[o.status]}">${BBQOrders.STATUS_ES[o.status]}</span>${o.demo?'<span class="demo">ejemplo</span>':''}<button class="btn sec sm" style="margin-left:auto" data-act="close" aria-label="Cerrar">✕</button></div>
+ <div class="mut sm">${esc(o.id)} · ${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})} · ${{web:'Sitio web',whatsapp:'WhatsApp',manual:'Manual'}[o.source]||o.source}</div>
+ ${o.status!='cancelled'?`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=idx?'d':''}"></i>`).join('')}</div>`:''}
+ <div class="card" style="margin-top:12px;padding:12px"><div style="display:flex;align-items:center;gap:10px">${avatar(o.customer.name)}<div style="flex:1"><b>${esc(o.customer.name)}</b><div class="mut sm">${esc(o.customer.phone)}</div></div>${can('clientes')?`<button class="btn sec sm" data-act="client" data-p="${o.customer.phone}">Ver ficha</button>`:''}</div>
+  <div style="margin-top:8px">${del?`📍 ${esc(a.line||'')} ${esc(a.neighborhood||'')} ${a.reference?'· '+esc(a.reference):''}`:'🏪 Recoge en el local'}</div>${o.fulfillment.scheduledFor?`<div style="color:var(--ac);margin-top:4px"><b>⏰ Programado para ${fdate(Date.parse(o.fulfillment.scheduledFor),{hour:'2-digit',minute:'2-digit'})}</b></div>`:''}</div>
+ <div class="card" style="margin-top:12px;padding:6px"><table class="t"><tbody>${expandItems(o).map(i=>`<tr><td>${i.qty}× ${esc(i.name)}${i.inc.length?`<div class="mut sm">${esc(i.inc.join(' · '))}</div>`:''}${i.note?`<div class="sm" style="color:var(--warn)">⚠ ${esc(i.note)}</div>`:''}</td><td class="r">${COP(i.lineTotal)}</td></tr>`).join('')}${o.totals.delivery?`<tr><td>Domicilio</td><td class="r">${COP(o.totals.delivery)}</td></tr>`:''}<tr><td><b>Total</b><div class="mut sm">incluye impoconsumo ${COP(o.totals.impoconsumoIncluded)}</div></td><td class="r"><b style="font-size:17px">${COP(o.totals.total)}</b></td></tr></tbody></table></div>
+ ${o.notes?`<div class="note" style="margin-top:10px">📝 ${esc(o.notes)}</div>`:''}
+ <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="chip ${o.payment.status=='paid'?'ok':'warn'}">${o.payment.status=='paid'?'Pagado':'Por cobrar'}</span><span class="mut">${esc(PAGOS[o.payment.method]||o.payment.method)}</span>${live?`<button class="btn sec sm" style="margin-left:auto" data-act="pay" data-id="${o.id}">${o.payment.status=='paid'?'Quitar pagado':'💰 Marcar pagado'}</button>`:''}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${live&&nx?`<button class="btn" style="flex:1" data-act="adv" data-id="${o.id}">${nx[1]}</button>`:''}<a class="btn sec" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(o.customer.phone,'Hola '+o.customer.name.split(' ')[0]+', BBQ Smoke House: '+({new:'recibimos tu pedido',preparing:'estamos preparando tu pedido 🔥',ready:del?'tu pedido ya va en camino 🛵':'tu pedido está listo para recoger',delivered:'¡gracias por tu compra! 🤠',cancelled:'tuvimos que cancelar tu pedido'}[o.status])+' ('+shortId(o.id)+'). Total '+COP(o.totals.total)+'.')}">💬 Avisar</a><button class="btn sec" data-act="print" data-id="${o.id}">🖨 Comanda</button>${live&&!['delivered','cancelled'].includes(o.status)?`<button class="btn dng" data-act="cancel" data-id="${o.id}">Cancelar</button>`:''}</div>
+ <h4 style="margin:18px 0 6px">Historial</h4><div class="tl">${o.history.map(h=>`<div><b>${BBQOrders.STATUS_ES[h.status]||h.status}</b> <span class="mut sm">${ftime(Date.parse(h.at))}${h.note?' · '+esc(h.note):''}</span></div>`).join('')}</div>`}
+function form(title,fields,fn,ok,intro){ui.ov={t:'form',title,fields,fn,ok,intro};renderOverlay();const f=$('[data-f]');f&&f.focus()}
+function closeOv(){ui.ov=null;renderOverlay()}
+
+/* ===== acciones ===== */
+const ACT={
+ pick:d=>renderLogin(S.users.find(u=>u.id==d.id)),relogin:(d,t,e)=>{e.preventDefault();renderLogin()},
+ login:d=>{const u=S.users.find(x=>x.id==d.id);if(u.pin===hpin($('#pin').value)){startApp(u)}else{$('#perr').textContent='PIN incorrecto';$('#pin').select()}},
+ logout:()=>{sessionStorage.removeItem('bbqUser');location.hash='';location.reload()},
+ tab:d=>{ui.tab=d.t;ui.ov=null;location.hash=d.t;render();$('#view').scrollTop=0},
+ set:d=>{ui[d.k]=d.v;render()},
+ order:(d,t,e)=>{e.preventDefault();ui.ov={t:'order',id:d.id};if(!can('pedidos')&&!can('cocina'))return;renderOverlay()},
+ close:()=>closeOv(),
+ adv:(d,t,e)=>{e.stopPropagation();const o=LIVE.find(x=>x.id==d.id),nx=o&&NEXT[o.status];if(!nx)return;BBQOrders.updateStatus(o.id,nx[0],'').then(()=>load().then(()=>{render();toast('Pedido #'+shortId(o.id)+' → '+BBQOrders.STATUS_ES[nx[0]])}))},
+ pay:d=>{const o=LIVE.find(x=>x.id==d.id);BBQOrders.patchOrder(o.id,{payment:{status:o.payment.status=='paid'?'pending':'paid'}}).then(()=>load().then(render))},
+ cancel:d=>form('Cancelar pedido #'+shortId(d.id),[{k:'r',l:'Motivo (queda en el historial)',type:'textarea'}],v=>{BBQOrders.updateStatus(d.id,'cancelled','Motivo: '+(v.r||'sin motivo')).then(()=>load().then(()=>{closeOv();render()}));return 1},'Cancelar pedido'),
+ print:d=>{const o=orderById(d.id),w=open('','_blank','width=380,height=600');if(!w)return;w.document.write(`<pre style="font:14px monospace">BBQ SMOKE HOUSE\nPedido ${esc(o.id)}  ${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})}\n${esc(o.customer.name)} ${esc(o.customer.phone)}\n${o.fulfillment.type=='delivery'?'DOMICILIO: '+esc((o.fulfillment.address||{}).line):'RECOGER'}\n----------------\n${o.items.map(i=>i.qty+'x '+esc(i.name)+(i.note?'  ('+esc(i.note)+')':'')).join('\n')}\n----------------\nTOTAL ${COP(o.totals.total)} (${o.payment.status=='paid'?'PAGADO':'por cobrar'})\n${esc(o.notes||'')}</pre><script>print()<\/script>`);w.document.close()},
+ newOrder:d=>{const ps=MENU.products.filter(p=>p.available),c=d.p&&CMAP[d.p];
+  form('Pedido manual',[{k:'n',l:'Nombre del cliente',v:c?c.name:''},{k:'p',l:'Celular (10 dígitos)',v:c?c.phone:'',type:'tel'},{k:'it',l:'Producto',type:'select',o:ps.map(p=>[p.id,p.name+' · '+COP(p.price)])},{k:'q',l:'Cantidad',type:'number',v:1},{k:'ft',l:'Entrega',type:'select',o:[['pickup','Recoger en el local'],['delivery','Domicilio en La Mesa']]},{k:'a',l:'Dirección (si es domicilio)'},{k:'nt',l:'Indicaciones de preparación',type:'textarea'}],async v=>{
+   const r=await BBQOrders.submitOrder({source:'manual',customer:{name:v.n,phone:v.p},items:[{productId:v.it,qty:+v.q||1,note:v.nt}],fulfillment:v.ft=='delivery'?{type:'delivery',address:{line:v.a}}:{type:'pickup'},payment:{method:'cash'}});
+   if(!r.ok){$('#ferr').textContent=r.errors.map(e=>e.message).join(' · ');return false}await load();closeOv();render();toast('Pedido creado');return 1},'Crear pedido')},
+ client:(d,t,e)=>{e&&e.preventDefault();ui.csel=d.p;ui.ov=null;if(ui.tab!='clientes'){ui.tab='clientes';location.hash='clientes'}render()},
+ tag:d=>{const a=S.tags[d.p]=S.tags[d.p]||[],i=a.indexOf(d.t);i<0?a.push(d.t):a.splice(i,1);save();render()},
+ addNote:d=>form('Nota sobre el cliente',[{k:'t',l:'Nota interna',type:'textarea',ph:'Ej: prefiere las costillas bien doradas'}],v=>{if(!v.t.trim())return false;(S.notes[d.p]=S.notes[d.p]||[]).push({at:Date.now(),by:user.name,text:v.t.trim()});save();closeOv();render();return 1}),
+ expClients:()=>download('clientes-bbq.csv','Nombre,Celular,Segmento,Pedidos,Gasto total,Ticket promedio,Ultima compra\n'+CUST.map(c=>[c.name,c.phone,SEG[c.seg][0],c.n,Math.round(c.total),Math.round(c.avg),dkey(c.last)].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv'),
+ resp:d=>{S.resp[d.id]=1;save();setTimeout(render,300)},
+ addExpense:()=>form('Registrar gasto',[{k:'c',l:'Categoría',type:'select',o:['Insumos','Gas y leña','Arriendo','Servicios','Empaques','Marketing','Mantenimiento','Otros'].map(x=>[x,x])},{k:'d',l:'Descripción'},{k:'m',l:'Valor (COP)',type:'number'},{k:'f',l:'Fecha',type:'date',v:dkey(Date.now())}],v=>{if(!(+v.m>0)){$('#ferr').textContent='Escribe un valor';return false}S.expenses.push({id:'e'+Date.now(),date:v.f,cat:v.c,desc:v.d,amount:+v.m});save();closeOv();render();return 1}),
+ delExp:d=>{S.expenses=S.expenses.filter(e=>e.id!=d.id);save();render()},
+ expCsv:()=>download('gastos-bbq.csv','Fecha,Categoria,Descripcion,Valor\n'+S.expenses.filter(e=>S.showDemo||!e.demo).map(e=>[e.date,e.cat,e.desc,e.amount].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv'),
+ addStaff:()=>form('Nuevo empleado',[{k:'n',l:'Nombre completo'},{k:'c',l:'Cargo'},{k:'s',l:'Salario mensual (COP)',type:'number',v:S.params.smmlv},{k:'i',l:'Fecha de ingreso',type:'date',v:dkey(Date.now())},{k:'a',l:'Auxilio de transporte',type:'select',o:[['1','Sí (si gana hasta 2 SMMLV)'],['0','No']]}],v=>{if(!v.n.trim()||!(+v.s>0)){$('#ferr').textContent='Nombre y salario son obligatorios';return false}S.staff.push({id:'s'+Date.now(),name:v.n.trim(),cargo:v.c,salario:+v.s,ingreso:v.i,aux:v.a=='1'});save();closeOv();render();return 1}),
+ delStaff:d=>{if(confirm('¿Eliminar a este empleado de la nómina?')){S.staff=S.staff.filter(s=>s.id!=d.id);save();render()}},
+ params:()=>{const P=S.params;form('Parámetros de ley',[{k:'a',l:'Salario mínimo mensual (SMMLV)',type:'number',v:P.smmlv},{k:'b',l:'Auxilio de transporte mensual',type:'number',v:P.aux},{k:'c',l:'ARL (tasa; riesgo I = 0,00522)',type:'number',v:P.arl},{k:'d',l:'Caja de compensación (tasa)',type:'number',v:P.caja},{k:'e',l:'Exoneración art. 114-1 (salud/SENA/ICBF)',type:'select',o:[['1','Aplica'],['0','No aplica']],v:P.exonera?'1':'0'}],v=>{S.params={smmlv:+v.a,aux:+v.b,arl:+v.c,caja:+v.d,exonera:v.e=='1'};save();closeOv();render();return 1},'Guardar','Verifica estos valores con tu contador: cambian cada año y según el tipo de empresa.')},
+ slip:d=>{const p=payroll().find(x=>x.st.id==d.id),w=open('','_blank','width=720,height=800');if(w){w.document.write(slipHtml(p));w.document.close()}},
+ finiq:d=>{const s=S.staff.find(x=>x.id==d.id);form('Liquidación final · '+s.name,[{k:'r',l:'Fecha de retiro',type:'date',v:dkey(Date.now())}],v=>{
+   const P=S.params,ing=Date.parse(s.ingreso),ret=Date.parse(v.r);if(!(ret>ing)){$('#ferr').textContent='La fecha de retiro debe ser posterior al ingreso';return false}
+   const dias=Math.round((ret-ing)/DAY)+1,y=new Date(ret).getUTCFullYear(),sem=Date.UTC(y,ret>=Date.UTC(y,6,1)?6:0,1),dSem=Math.round((ret-Math.max(ing,sem))/DAY)+1,aux=s.aux&&s.salario<=2*P.smmlv?P.aux:0,base=s.salario+aux;
+   const dCes=Math.min(dias,Math.round((ret-Math.max(ing,Date.UTC(y,0,1)))/DAY)+1),ces=base*dCes/360,int=ces*dCes*.12/360,prima=base*dSem/360,vac=s.salario*dias/720;
+   ui.ov={t:'info',title:'Liquidación final · '+s.name,html:`<table class="t"><tbody><tr><td>Cesantías (${dCes} d, año en curso)</td><td class="r">${COP(ces)}</td></tr><tr><td>Intereses de cesantías</td><td class="r">${COP(int)}</td></tr><tr><td>Prima de servicios (${dSem} d)</td><td class="r">${COP(prima)}</td></tr><tr><td>Vacaciones (proporcional, sin descontar las ya tomadas)</td><td class="r">${COP(vac)}</td></tr><tr><td><b>Total estimado</b></td><td class="r"><b>${COP(ces+int+prima+vac)}</b></td></tr></tbody></table><p class="note" style="margin-top:10px">Estimación simple (año de 360 días). No incluye salario pendiente, indemnización ni descuentos. Confirma con el contador o un abogado laboral.</p>`};renderOverlay();return 'keep'},'Calcular')},
+ addUser:()=>userForm(),editUser:d=>userForm(S.users.find(u=>u.id==d.id)),
+ toggleUser:d=>{const u=S.users.find(x=>x.id==d.id);if(u.active&&u.role=='owner'&&S.users.filter(x=>x.active&&x.role=='owner').length<2){toast('Debe quedar al menos un administrador activo');return}u.active=!u.active;save();render()},
+ prodNew:d=>prodForm(null,d.c),prodEdit:d=>prodForm(MENU.products.find(p=>p.id==d.id)),
+ prodRestore:d=>{BBQOrders.replaceMenuOverride(d.id,null);load().then(render)},
+ resetMenu:()=>{if(confirm('¿Descartar todos los cambios de la carta y volver a menu.json?')){BBQOrders.resetMenuOverrides();load().then(()=>{render();toast('Carta restablecida')})}},
+ formdel:()=>{ui.ov&&ui.ov.del&&ui.ov.del()},
+ stk:d=>{BBQOrders.setMenuOverride(d.id,{available:d.v=='1'});load().then(render)},
+ saveCfg:()=>{S.cfg={transport:$('#cf-t').value,endpoint:$('#cf-e').value.trim(),token:$('#cf-k').value};save();location.reload()},
+ backup:()=>download('respaldo-bbq-crm.json',JSON.stringify({crm:S,orders:LIVE,surveys:liveSurveys()},null,2),'application/json'),
+ reset:()=>{if(confirm('¿Restablecer usuarios, empleados, gastos y notas de este navegador? Los pedidos reales no se tocan.')){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}},
+ pal:()=>{ui.ov={t:'pal',q:'',sel:0};renderOverlay()},
+ palgo:d=>{const r=ui.ov.res[+d.i];if(!r)return;const[a,x]=r.a;ui.ov=null;ACT[a]({t:x,p:x,id:x},null,{preventDefault(){},stopPropagation(){}})},
+ submit:()=>{const d=ui.ov,v={};document.querySelectorAll('[data-f]').forEach(e=>v[e.dataset.f]=e.value);Promise.resolve(d.fn(v)).then(r=>{if(r===false)return;if(r!=='keep'&&r!==1)closeOv()})}};
+function userForm(u){form(u?'Editar usuario':'Nuevo usuario',[{k:'n',l:'Nombre',v:u?u.name:''},{k:'r',l:'Rol',type:'select',o:Object.entries(ROLES).map(([k,r])=>[k,r.label]),v:u?u.role:'caja'},{k:'p',l:u?'Nuevo PIN (déjalo vacío para no cambiarlo)':'PIN (4 a 8 dígitos)',type:'password'}],v=>{
+ if(!v.n.trim()){$('#ferr').textContent='Escribe un nombre';return false}if((!u||v.p)&&!/^\d{4,8}$/.test(v.p)){$('#ferr').textContent='El PIN debe tener 4 a 8 dígitos';return false}
+ if(u&&u.role=='owner'&&v.r!='owner'&&S.users.filter(x=>x.active&&x.role=='owner').length<2){$('#ferr').textContent='Debe quedar al menos un administrador';return false}
+ if(u){u.name=v.n.trim();u.role=v.r;if(v.p)u.pin=hpin(v.p)}else S.users.push({id:'u'+Date.now(),name:v.n.trim(),role:v.r,pin:hpin(v.p),active:true});save();closeOv();render();return 1})}
+function download(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ===== eventos ===== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t){if(e.target.id=='ov')closeOv();return}const f=ACT[t.dataset.act];if(f){if(t.tagName=='A'&&t.dataset.act!='resp'&&t.dataset.act!='order'&&t.dataset.act!='client'&&t.dataset.act!='relogin')return;f(t.dataset,t,e)}});
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'&&user){e.preventDefault();ACT.pal()}
+ else if(e.key=='Escape'&&ui.ov)closeOv();
+ else if(ui.ov&&ui.ov.t=='pal'){if(e.key=='ArrowDown'){ui.ov.sel++;renderOverlay()}else if(e.key=='ArrowUp'){ui.ov.sel=Math.max(0,ui.ov.sel-1);renderOverlay()}else if(e.key=='Enter'){ACT.palgo({i:ui.ov.sel})}}
+ else if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.act&&e.target.tagName!='BUTTON'){e.target.click()}
+ else if(e.key=='Enter'&&ui.ov&&ui.ov.t=='form'&&e.target.tagName=='INPUT')ACT.submit()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='palq'){ui.ov.q=t.value;ui.ov.sel=0;renderOverlay()}else if(t.dataset.q){ui[t.dataset.q]=t.value;ui.restore=t.dataset.q;render(true)}});
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)return;
+ if(c=='payin'){const o=S.payin[t.dataset.id]=S.payin[t.dataset.id]||{};if(t.dataset.k=='extras'){o.extras=+t.value||0;o.bonos=0}else o[t.dataset.k]=t.value;save();render(true)}
+ else if(c=='showDemo'){S.showDemo=t.checked;save();rebuild();render()}else if(c=='sound'){S.sound=t.checked;save()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(user&&can(h)&&h!=ui.tab){ui.tab=h;render()}});
+window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender()}});
+/* ===== arranque ===== */
+(function(){const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()})();
 </script></body></html>

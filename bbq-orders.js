@@ -28,19 +28,37 @@
   function configure(o) { for (var k in o) cfg[k] = o[k]; return cfg; }
 
   /* ---------- menú ---------- */
+  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes'];
+  function readOvr() { try { return JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); } catch (e) { return {}; } }
+  /* Ediciones de la carta hechas desde el panel (solo demo, mismo origen). Cada entrada: parche de campos,
+     { deleted:true } para ocultar un producto de menu.json, o { _new:true, ...campos } para un producto nuevo. */
   function applyOverrides(menu) {
     if (cfg.transport !== 'demo' || !hasLS()) return menu;
-    var ovr; try { ovr = JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); } catch (e) { ovr = {}; }
-    menu.products.forEach(function (p) {
-      var o = ovr[p.id]; if (!o) return;
-      if (typeof o.available === 'boolean') p.available = o.available;
-      if (typeof o.price === 'number') { p.price = o.price; if (p.sizes && p.sizes[0]) p.sizes[0].price = o.price; }
+    var ovr = readOvr(), ids = Object.keys(ovr); if (!ids.length) return menu;
+    var seen = {};
+    menu.products = menu.products.filter(function (p) { seen[p.id] = 1; return !(ovr[p.id] && ovr[p.id].deleted); });
+    ids.forEach(function (id) {
+      var o = ovr[id]; if (!o || o.deleted || seen[id] || !o._new) return;
+      var p = { id: id, name: id, category: 'ahumados', description: '', price: 0, ingredients: [], allergens: [], portion: '', spicy: 0, photo: null, emoji: '🍖', available: true, featured: false, tags: [] };
+      Object.keys(o).forEach(function (k) { if (k !== '_new') p[k] = o[k]; }); menu.products.push(p);
     });
+    menu.products.forEach(function (p) {
+      var o = ovr[p.id]; if (!o || o._new) { if (o && o._new && p.sizes && p.sizes.length) p.price = p.sizes[0].price; return; }
+      EDITABLE.forEach(function (k) { if (o[k] !== undefined) p[k] = o[k]; });
+      if (o.sizes !== undefined) { if (o.sizes && o.sizes.length) { p.sizes = o.sizes; p.price = o.sizes[0].price; } else delete p.sizes; }
+      if (typeof o.price === 'number') { p.price = o.price; if (p.sizes && p.sizes[0] && o.sizes === undefined) p.sizes[0].price = o.price; }
+    });
+    var av = menu.products.filter(function (p) { return p.available !== false; }), mn = function (c) { var a = av.filter(function (p) { return p.category === c; }).map(function (p) { return p.price; }); return a.length ? Math.min.apply(null, a) : null; };
+    menu.meta = menu.meta || {}; var c1 = mn('combos'), c2 = mn('ahumados');
+    if (c1 != null) menu.meta.comboFromPrice = c1; if (c2 != null) menu.meta.fromPrice = c2;
     return menu;
   }
   function loadMenu(url) {
     return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides);
   }
+  function getMenuOverrides() { return hasLS() ? readOvr() : {}; }
+  function replaceMenuOverride(id, obj) { var ovr = readOvr(); if (obj) ovr[id] = obj; else delete ovr[id]; localStorage.setItem(KEY_OVR, JSON.stringify(ovr)); bc({ t: 'menu' }); }
+  function resetMenuOverrides() { localStorage.removeItem(KEY_OVR); bc({ t: 'menu' }); }
   function setMenuOverride(id, patch) { // solo demo (admin)
     var ovr = JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); ovr[id] = Object.assign(ovr[id] || {}, patch);
     localStorage.setItem(KEY_OVR, JSON.stringify(ovr)); bc({ t: 'menu' });
@@ -174,7 +192,7 @@
     return function () { ch && ch.close(); window.removeEventListener('storage', st); };
   }
 
-  return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
+  return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg };
 });
