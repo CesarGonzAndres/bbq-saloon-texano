@@ -11,6 +11,8 @@
  *  TRANSPORTES (se elige con BBQOrders.configure({transport})):
  *   - 'demo'  : SOLO DEMO. localStorage + BroadcastChannel del mismo origen (todas las páginas de
  *               cesargonzandres.github.io comparten origen). No es seguro ni multi-dispositivo.
+ *   - 'supabase' : REAL. Supabase (REST + Auth, sin SDK). configure({transport:'supabase', supabaseUrl, supabaseKey}) con la clave PUBLICABLE.
+ *               Los precios los calcula la función create_order en la base de datos; el personal entra con correo y contraseña (signIn).
  *   - 'http'  : REAL. POST/GET/PATCH contra un backend (ver orders-server.js y BACKEND.md). El servidor
  *               vuelve a validar precios; el cliente nunca es de fiar.
  */
@@ -22,7 +24,7 @@
   var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', CHAN = 'bbq-orders';
   var STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
   var STATUS_ES = { new: 'Nuevo', preparing: 'En el ahumador', ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado' };
-  var cfg = { transport: 'demo', endpoint: '', adminToken: '', menuUrl: 'menu.json' };
+  var cfg = { transport: 'demo', endpoint: '', adminToken: '', menuUrl: 'menu.json', supabaseUrl: '', supabaseKey: '' };
   var hasLS = function () { try { return typeof localStorage !== 'undefined' && localStorage; } catch (e) { return false; } };
 
   function configure(o) { for (var k in o) cfg[k] = o[k]; return cfg; }
@@ -54,6 +56,7 @@
     return menu;
   }
   function loadMenu(url) {
+    if (cfg.transport === 'supabase') return sbMenu(url);
     return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides);
   }
   function getMenuOverrides() { return hasLS() ? readOvr() : {}; }
@@ -153,9 +156,61 @@
       .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
   }
 
+  /* ---------- transporte supabase (REST + Auth, sin SDK) ---------- */
+  var KEY_SB = 'bbq_sb_session_v1', memSession = null;
+  function sbSession() { try { return JSON.parse((hasLS() ? localStorage.getItem(KEY_SB) : null) || 'null') || memSession; } catch (e) { return memSession; } }
+  function sbSave(s) { memSession = s; if (hasLS()) { if (s) localStorage.setItem(KEY_SB, JSON.stringify(s)); else localStorage.removeItem(KEY_SB); } }
+  function sbFetch(path, o) {
+    o = o || {}; var h = { apikey: cfg.supabaseKey, 'Content-Type': 'application/json' };
+    if (o.token) h.Authorization = 'Bearer ' + o.token;
+    return fetch(cfg.supabaseUrl.replace(/\/$/, '') + path, { method: o.method || 'GET', headers: Object.assign(h, o.headers || {}), body: o.body ? JSON.stringify(o.body) : undefined })
+      .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) { var er = new Error((j && (j.message || j.msg || j.error_description)) || ('HTTP ' + r.status)); er.status = r.status; throw er; } return j; }); });
+  }
+  function sbToken() { // token vigente (renueva con refresh_token si venció)
+    var s = sbSession(); if (!s) return Promise.resolve(null);
+    if (s.expires_at * 1000 > Date.now() + 30e3) return Promise.resolve(s.access_token);
+    return sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token } })
+      .then(function (j) { sbSave(sbPack(j)); return j.access_token; }, function () { sbSave(null); return null; });
+  }
+  function sbPack(j) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: j.user && j.user.id, email: j.user && j.user.email } }; }
+  function sbRpc(name, args, authed) { return (authed ? sbToken() : Promise.resolve(null)).then(function (t) { return sbFetch('/rest/v1/rpc/' + name, { method: 'POST', body: args, token: t }); }); }
+  function sbMenu(url) { // carta desde la base; si falla, usa menu.json (respaldo)
+    return Promise.all([sbFetch('/rest/v1/settings?select=key,value'), sbFetch('/rest/v1/products?select=data,position,available&order=position')]).then(function (a) {
+      var m = {}; a[0].forEach(function (r) { m[r.key] = r.value; });
+      m.products = a[1].map(function (r) { var p = r.data; p.available = r.available; return p; });
+      if (!m.rules || !m.products.length) throw new Error('carta vacía'); return m;
+    }).catch(function () { return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }); });
+  }
+  /* Inicio de sesión del personal: devuelve { user, role: 'admin'|'cocina'|'caja'|'contador', name } */
+  function signIn(email, password) {
+    return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } }).then(function (j) {
+      sbSave(sbPack(j)); return whoAmI().then(function (w) { if (!w) { sbSave(null); throw new Error('Esta cuenta no tiene un rol en el negocio'); } return w; });
+    });
+  }
+  function whoAmI() { // sesión actual + rol (null si no hay sesión o no es personal)
+    var s = sbSession(); if (!s) return Promise.resolve(null);
+    return sbToken().then(function (t) { if (!t) return null; var uid = sbSession().user.id;
+      return sbFetch('/rest/v1/staff?select=name,role&user_id=eq.' + encodeURIComponent(uid), { token: t }).then(function (r) { return r[0] ? { id: uid, email: sbSession().user.email, name: r[0].name, role: r[0].role } : null; }); });
+  }
+  function signOut() { sbSave(null); return Promise.resolve(); }
+  function setAvailability(id, available) { // admin, transporte supabase: agotar / reactivar un producto
+    return sbToken().then(function (t) { return sbFetch('/rest/v1/products?id=eq.' + encodeURIComponent(id), { method: 'PATCH', token: t, headers: { Prefer: 'return=minimal' }, body: { available: !!available, updated_at: new Date().toISOString() } }); }).then(function () { return { ok: true }; });
+  }
+  function listSurveys() { // admin: encuestas con la forma que usa el panel
+    if (cfg.transport !== 'supabase') { try { return Promise.resolve(JSON.parse(localStorage.getItem('bbq_surveys_v1') || '[]')); } catch (e) { return Promise.resolve([]); } }
+    return sbToken().then(function (t) { return sbFetch('/rest/v1/surveys?select=id,order_id,rating,comment,data,created_at&order=created_at.desc&limit=1000', { token: t }); }).then(function (r) {
+      return r.map(function (s) { var d = s.data || {}; return { id: 'sv-' + s.id, orderId: s.order_id, at: Date.parse(s.created_at), rating: s.rating, nps: d.nps, comment: s.comment || '', items: d.items || [] }; });
+    });
+  }
+  function submitSurvey(orderId, rating, comment, data) {
+    if (cfg.transport !== 'supabase') return Promise.reject(new Error('solo supabase'));
+    return sbRpc('submit_survey', { p_order_id: orderId || null, p_rating: rating, p_comment: comment || null, p_data: data || {} });
+  }
+
   /* ---------- API pública ---------- */
   function submitOrder(draft, opts) {
     opts = opts || {};
+    if (cfg.transport === 'supabase') return sbRpc('create_order', { draft: draft }, !!sbSession());
     if (cfg.transport === 'http') return http('POST', '/orders', draft);
     // demo: valida contra el menú (con overrides del admin) y guarda en localStorage
     return loadMenu().then(function (menu) {
@@ -164,17 +219,20 @@
     });
   }
   function listOrders() { // admin
+    if (cfg.transport === 'supabase') return sbToken().then(function (t) { return sbFetch('/rest/v1/orders?select=data&order=created_at.desc&limit=1000', { token: t }); }).then(function (r) { return r.map(function (x) { return x.data; }); });
     if (cfg.transport === 'http') return http('GET', '/orders').then(function (j) { return j.orders || []; });
     return Promise.resolve(readLocal());
   }
   function updateStatus(id, status, note) { // admin
     if (STATUSES.indexOf(status) < 0) return Promise.reject(new Error('estado inválido'));
+    if (cfg.transport === 'supabase') return sbRpc('patch_order', { p_id: id, p_status: status, p_note: note || null }, true);
     if (cfg.transport === 'http') return http('PATCH', '/orders/' + encodeURIComponent(id), { status: status, note: note });
     var all = readLocal(), o = all.filter(function (x) { return x.id === id; })[0]; if (!o) return Promise.resolve({ ok: false });
     var at = new Date().toISOString(); o.status = status; o.updatedAt = at; o.history.push({ at: at, status: status, note: note || '' });
     writeLocal(all); return Promise.resolve({ ok: true, order: o });
   }
   function patchOrder(id, patch) { // admin: payment.status, etc.
+    if (cfg.transport === 'supabase') return sbRpc('patch_order', { p_id: id, p_payment_status: patch.payment && patch.payment.status }, true);
     if (cfg.transport === 'http') return http('PATCH', '/orders/' + encodeURIComponent(id), patch);
     var all = readLocal(), o = all.filter(function (x) { return x.id === id; })[0]; if (!o) return Promise.resolve({ ok: false });
     if (patch.payment && patch.payment.status) { o.payment.status = patch.payment.status; o.history.push({ at: new Date().toISOString(), status: o.status, note: 'Pago: ' + patch.payment.status }); }
@@ -185,14 +243,14 @@
     arr.forEach(function (o) { if (o && o.id && o.schemaVersion === 1 && !seen[o.id]) { all.push(o); n++; } });
     writeLocal(all); return n;
   }
-  function subscribe(cb) { // avisa cuando cambian los pedidos (demo: instantáneo; http: sondeo 5 s)
-    if (cfg.transport === 'http') { var t = setInterval(cb, 5000); return function () { clearInterval(t); }; }
+  function subscribe(cb, ms) { // avisa cuando cambian los pedidos (demo: instantáneo; http: sondeo 5 s)
+    if (cfg.transport === 'http' || cfg.transport === 'supabase') { var t = setInterval(cb, ms || 8000); return function () { clearInterval(t); }; }
     var on = function () { cb(); }, ch = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHAN) : null;
     if (ch) ch.onmessage = on; var st = function (e) { if (e.key === KEY_ORDERS) on(); }; window.addEventListener('storage', st);
     return function () { ch && ch.close(); window.removeEventListener('storage', st); };
   }
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
+    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg };
 });

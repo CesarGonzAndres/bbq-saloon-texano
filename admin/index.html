@@ -116,7 +116,7 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
 </div>
 <div id="ov" class="hide"></div><div id="toast"></div>
 
-<script src="../bbq-orders.js"></script>
+<script src="../config.js"></script><script src="../bbq-orders.js"></script>
 <script>
 'use strict';
 /* ===== utilidades ===== */
@@ -171,13 +171,16 @@ function defState(){return{v:1,showDemo:true,sound:true,
  expenses:null,notes:{},tags:{},resp:{},cfg:{transport:'demo',endpoint:'',token:''}}}
 let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(defState(),s)}catch(e){}return defState()})();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-BBQOrders.configure({menuUrl:'../menu.json',transport:S.cfg.transport,endpoint:S.cfg.endpoint,adminToken:S.cfg.token});
+const SB=!!(window.BBQ_CONFIG&&window.BBQ_CONFIG.transport=='supabase')&&!/[?&]demo=1/.test(location.search);
+BBQOrders.configure(SB?Object.assign({menuUrl:'../menu.json'},window.BBQ_CONFIG):{menuUrl:'../menu.json',transport:S.cfg.transport,endpoint:S.cfg.endpoint,adminToken:S.cfg.token});
+if(SB){document.getElementById('demo').remove();document.body.style.paddingTop='0';if(!sessionStorage.bbqSbInit){S.showDemo=false;save();sessionStorage.bbqSbInit=1}}
+const SBROLE={admin:'owner',cocina:'cocina',caja:'caja',contador:'contador'};
 
 /* ===== datos de ejemplo (histórico sintético, marcado demo) ===== */
 const NAMES='Camila Torres,Juan Pablo Ruiz,Daniela Vargas,Sebastián Mora,Valentina Cruz,Andrés Felipe León,Natalia Ortiz,Carlos Mejía,Laura Sánchez,Mateo Ríos,Paula Castaño,Felipe Duarte,Sara Beltrán,Julián Salazar,Mariana Gil,David Herrera,Isabela Peña,Santiago Cano,Lucía Franco,Nicolás Parra,Juliana Rey,Esteban Mesa,Carolina Bernal,Miguel Ángel Soto,Andrea Pineda,Tomás Quintero,Gabriela Ávila,Hernán Cárdenas,Mónica Lozano,Jorge Silva,Alejandra Roa,Ricardo Patiño,Diana Montoya,Camilo Barrero,Fernanda Acosta,Iván Ospina,Karen Pardo,Óscar Neira,Melissa Prieto,Bryan Cortés,Yenny Rincón,Edwin Támara,Tatiana Guerrero,Fabián Ibarra,Viviana Cely,Rodrigo Arias,Sofía Escobar,Luis Carlos Mendoza,Pilar Acevedo'.split(',');
 const BARRIOS=['Centro','Altavista','Macadamia','La Esperanza','Los Pinos','San Isidro','Villa Paola','El Prado'];
 const CMT={pos:['Las costillas se caen del hueso, brutales','El pulled pork delicioso, llegó caliente','Excelente sabor ahumado, repetiremos','La mejor hamburguesa de La Mesa','Rápido y muy bien empacado','El chorizo es espectacular','Todo llegó perfecto, gracias'],neu:['Muy rico pero tardó más de lo dicho','Buen sabor, porción algo pequeña','Todo bien, las papas llegaron tibias'],neg:['Llegó frío y tardó más de una hora','Faltó un producto del pedido','La carne estaba algo seca']};
-let BASE=null,MENU=null,LIVE=[],DEMO=[],DEMOSURV=[],ALL=[],SURV=[],CUST=[],CMAP={};
+let SBSURV=[],BASE=null,MENU=null,LIVE=[],DEMO=[],DEMOSURV=[],ALL=[],SURV=[],CUST=[],CMAP={};
 function genDemo(menu){
  const rnd=mulberry32(20261220),now=Date.now(),today=sod(now);
  const P=menu.products.filter(p=>p.available!==false);const main=P.filter(p=>['ahumados','combos'].includes(p.category)),side=P.filter(p=>['acompanantes','bebidas'].includes(p.category));
@@ -219,11 +222,12 @@ function seedExpenses(){const o=[],rnd=mulberry32(77),today=sod(Date.now());
 async function load(){
  try{MENU=await BBQOrders.loadMenu('../menu.json')}catch(e){MENU=MENU||{products:[],categories:[],business:{},rules:{},payments:[],err:1}}
  try{BASE=await (await fetch(BBQOrders.config.menuUrl,{cache:'no-cache'})).json()}catch(e){}
- try{LIVE=(await BBQOrders.listOrders())||[]}catch(e){LIVE=[]}
+ try{LIVE=(await BBQOrders.listOrders())||[]}catch(e){LIVE=[];if(SB&&(e.status==401||e.status==403)){await BBQOrders.signOut();location.reload();return}}
+ if(SB){try{SBSURV=await BBQOrders.listSurveys()}catch(e){SBSURV=[]}}
  if(!DEMO.length&&MENU.products.length){const g=genDemo(MENU);DEMO=g.orders;DEMOSURV=g.surv}
  if(!S.expenses){S.expenses=seedExpenses();save()}
  rebuild()}
-function liveSurveys(){try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}}
+function liveSurveys(){if(SB)return SBSURV;try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}}
 function rebuild(){
  ALL=(S.showDemo?DEMO:[]).concat(LIVE).map(o=>(o.ts=Date.parse(o.createdAt),o)).sort((a,b)=>a.ts-b.ts);
  SURV=(S.showDemo?DEMOSURV:[]).concat(liveSurveys());
@@ -273,7 +277,15 @@ function beep(){if(!S.sound)return;try{const a=new (window.AudioContext||window.
 const waLink=(ph,t)=>`https://wa.me/57${String(ph).replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(t)}`;
 
 /* ===== login ===== */
+function renderLoginSB(err){
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
+ <form id="sbf" class="pinbox"><label for="sbe">Correo</label><input id="sbe" type="email" autocomplete="username" required autofocus><label for="sbp">Contraseña</label><input id="sbp" type="password" autocomplete="current-password" required>
+ <div class="err" id="perr" role="alert">${esc(err||'')}</div><button class="btn big" type="submit">Entrar</button><p class="note" style="margin-top:12px">Acceso solo para el personal. Cada cuenta tiene su rol y la base de datos hace cumplir los permisos.</p></form>`;
+ $('#sbf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+  try{const w=await BBQOrders.signIn($('#sbe').value.trim(),$('#sbp').value);startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true})}
+  catch(x){renderLoginSB(/invalid|credentials/i.test(x.message)?'Correo o contraseña incorrectos':x.message)}})}
 function renderLogin(sel,err){
+ if(SB)return renderLoginSB(err);
  const act=S.users.filter(u=>u.active);
  $('#lbox').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
  (sel?`<div class="pinbox"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${avatar(sel.name,44)}<div><b>${esc(sel.name)}</b><div class="mut sm">${ROLES[sel.role].label}</div></div></div>
@@ -500,7 +512,7 @@ function prodForm(p,cat){const isNew=!p,base=p&&BASE&&BASE.products.find(x=>x.id
 /* --- configuración --- */
 V.config=function(){const c=S.cfg;return `<div class="grid g2"><div class="card"><h3>Datos de ejemplo</h3><div class="sub">Historial inventado para ver el panel con vida</div><label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin:0"><input type="checkbox" style="width:auto" ${S.showDemo?'checked':''} data-chg="showDemo"> Mostrar pedidos, clientes, encuestas y gastos de ejemplo</label><p class="mut sm">Al apagarlo solo verás datos reales (pedidos del sitio y de WhatsApp).</p>
   <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto" ${S.sound?'checked':''} data-chg="sound"> Sonido al llegar un pedido nuevo</label></div>
- <div class="card"><h3>Conexión de pedidos</h3><div class="sub">De dónde llegan los pedidos</div><label>Transporte</label><select id="cf-t"><option value="demo" ${c.transport=='demo'?'selected':''}>Demo (mismo navegador)</option><option value="http" ${c.transport=='http'?'selected':''}>Servidor (HTTP)</option></select><label>URL del servidor</label><input id="cf-e" value="${esc(c.endpoint)}" placeholder="https://pedidos.tu-dominio.com"><label>Token de administrador</label><input id="cf-k" type="password" value="${esc(c.token)}"><p><button class="btn" data-act="saveCfg">Guardar y recargar</button></p></div></div>
+ <div class="card"><h3>Conexión de pedidos</h3>${SB?'<p class="note">Conectado a Supabase (config.js). Los pedidos, la carta y las encuestas viven en la base de datos.</p>':''}<div class="sub">De dónde llegan los pedidos</div><label>Transporte</label><select id="cf-t"><option value="demo" ${c.transport=='demo'?'selected':''}>Demo (mismo navegador)</option><option value="http" ${c.transport=='http'?'selected':''}>Servidor (HTTP)</option></select><label>URL del servidor</label><input id="cf-e" value="${esc(c.endpoint)}" placeholder="https://pedidos.tu-dominio.com"><label>Token de administrador</label><input id="cf-k" type="password" value="${esc(c.token)}"><p><button class="btn" data-act="saveCfg">Guardar y recargar</button></p></div></div>
  <div class="card" style="margin-top:14px"><h3>Respaldo</h3><div class="sub">Exporta todo lo que vive en este navegador</div><button class="btn sec" data-act="backup">Descargar respaldo (JSON)</button> <button class="btn dng" data-act="reset">Restablecer panel</button></div>
  <p class="note" style="margin-top:14px">Este panel no debe publicarse como herramienta de producción: los PIN viven en el navegador. Ver <code>shared/BACKEND.md</code> para el camino a un backend con login real y permisos por rol en el servidor.</p>`};
 
@@ -535,7 +547,7 @@ function closeOv(){ui.ov=null;renderOverlay()}
 const ACT={
  pick:d=>renderLogin(S.users.find(u=>u.id==d.id)),relogin:(d,t,e)=>{e.preventDefault();renderLogin()},
  login:d=>{const u=S.users.find(x=>x.id==d.id);if(u.pin===hpin($('#pin').value)){startApp(u)}else{$('#perr').textContent='PIN incorrecto';$('#pin').select()}},
- logout:()=>{sessionStorage.removeItem('bbqUser');location.hash='';location.reload()},
+ logout:()=>{BBQOrders.signOut();sessionStorage.removeItem('bbqUser');location.hash='';location.reload()},
  tab:d=>{ui.tab=d.t;ui.ov=null;location.hash=d.t;render();$('#view').scrollTop=0},
  set:d=>{ui[d.k]=d.v;render()},
  order:(d,t,e)=>{e.preventDefault();ui.ov={t:'order',id:d.id};if(!can('pedidos')&&!can('cocina'))return;renderOverlay()},
@@ -571,7 +583,7 @@ const ACT={
  prodRestore:d=>{BBQOrders.replaceMenuOverride(d.id,null);load().then(render)},
  resetMenu:()=>{if(confirm('¿Descartar todos los cambios de la carta y volver a menu.json?')){BBQOrders.resetMenuOverrides();load().then(()=>{render();toast('Carta restablecida')})}},
  formdel:()=>{ui.ov&&ui.ov.del&&ui.ov.del()},
- stk:d=>{BBQOrders.setMenuOverride(d.id,{available:d.v=='1'});load().then(render)},
+ stk:d=>{if(SB)BBQOrders.setAvailability(d.id,d.v=='1').then(()=>load().then(render)).catch(e=>toast('No se pudo cambiar: '+e.message));else{BBQOrders.setMenuOverride(d.id,{available:d.v=='1'});load().then(render)}},
  saveCfg:()=>{S.cfg={transport:$('#cf-t').value,endpoint:$('#cf-e').value.trim(),token:$('#cf-k').value};save();location.reload()},
  backup:()=>download('respaldo-bbq-crm.json',JSON.stringify({crm:S,orders:LIVE,surveys:liveSurveys()},null,2),'application/json'),
  reset:()=>{if(confirm('¿Restablecer usuarios, empleados, gastos y notas de este navegador? Los pedidos reales no se tocan.')){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}},
@@ -599,5 +611,6 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)re
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(user&&can(h)&&h!=ui.tab){ui.tab=h;render()}});
 window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender()}});
 /* ===== arranque ===== */
-(function(){const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()})();
+(function(){if(SB){BBQOrders.whoAmI().then(w=>w?startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true}):renderLogin()).catch(()=>renderLogin());return}
+ const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()})();
 </script></body></html>
