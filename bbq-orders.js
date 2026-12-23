@@ -485,6 +485,7 @@
   function custSignIn(email, password) {
     return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } }).then(function (j) { cSave(sbPack(j)); return cSession().user; });
   }
+  function custReset(email) { return sbFetch('/auth/v1/recover', { method: 'POST', body: { email: email } }).then(function () { return true; }); }
   function custSignOut() { cSave(null); return Promise.resolve(); }
   function custUser() { var x = cSession(); return x && x.user && x.user.email ? { id: x.user.id, email: x.user.email.toLowerCase() } : null; }
   function myLoyalty() { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/my_loyalty', { method: 'POST', body: {}, token: t }); }); }
@@ -517,7 +518,7 @@
   function applyReward(orderId, rewardId) { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/apply_reward', { method: 'POST', body: { p_order_id: orderId, p_reward_id: rewardId }, token: t }); }); }
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
+    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custReset: custReset, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
     invLoad: invLoad, invSaveItems: invSaveItems, invDeleteItem: invDeleteItem, invSaveRecipe: invSaveRecipe, invMove: invMove, invSetEnabled: invSetEnabled,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, effective: effective, offNow: offNow, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, CHANNELS: CHANNELS, channelOf: channelOf, setDispatch: setDispatch, config: cfg,
