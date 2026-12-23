@@ -108,8 +108,12 @@
     var c = draft.customer || {}, name = String(c.name || '').trim().slice(0, 80), phone = normPhone(c.phone);
     if (name.length < 2) E('bad_name', 'Falta el nombre', 'customer.name');
     if (!phone) E('bad_phone', 'Celular colombiano de 10 dígitos que empiece por 3', 'customer.phone');
-    var f = draft.fulfillment || {}, type = f.type === 'pickup' ? 'pickup' : f.type === 'delivery' ? 'delivery' : null, addr = null, delivery = 0;
-    if (!type) E('bad_fulfillment', 'Elige domicilio o recoger', 'fulfillment.type');
+    var f = draft.fulfillment || {}, type = ['pickup', 'delivery', 'dinein'].indexOf(f.type) >= 0 ? f.type : null, addr = null, delivery = 0, table = null;
+    if (!type) E('bad_fulfillment', 'Elige domicilio, recoger o en mesa', 'fulfillment.type');
+    if (type === 'dinein') { // pedido en el local (QR): la mesa la escribe el cliente (nombre o número)
+      table = String(f.table || '').replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ #.\-]/g, '').trim().slice(0, 30);
+      if (!table) E('bad_table', 'Escribe el nombre o número de tu mesa', 'fulfillment.table');
+    }
     if (type === 'delivery') {
       var a = f.address || {}; addr = { line: String(a.line || '').trim().slice(0, 120), neighborhood: String(a.neighborhood || '').trim().slice(0, 60), reference: String(a.reference || '').trim().slice(0, 120), city: String(a.city || menu.rules.delivery.zone) };
       if (addr.line.length < 5) E('bad_address', 'Falta la dirección', 'fulfillment.address.line');
@@ -134,7 +138,7 @@
       schemaVersion: 1, id: opts.id || newId(now), source: ['web', 'whatsapp', 'manual'].indexOf(draft.source) >= 0 ? draft.source : 'web',
       status: 'new', createdAt: iso, updatedAt: iso, history: [{ at: iso, status: 'new', note: 'Pedido recibido (' + (draft.source || 'web') + ')' }],
       customer: { name: name, phone: phone, email: String(c.email || '').trim().slice(0, 120) || null },
-      fulfillment: { type: type, address: addr, scheduledFor: sched },
+      fulfillment: type === 'dinein' ? { type: type, table: table, address: null, scheduledFor: sched } : { type: type, address: addr, scheduledFor: sched },
       items: items,
       totals: { currency: menu.rules.currency, subtotal: subtotal, delivery: delivery, discount: 0, total: total, impoconsumoRate: menu.rules.impoconsumoRate, impoconsumoIncluded: total * menu.rules.impoconsumoRate / (1 + menu.rules.impoconsumoRate) },
       payment: { method: pm, status: 'pending', reference: null },
@@ -250,7 +254,63 @@
     return function () { ch && ch.close(); window.removeEventListener('storage', st); };
   }
 
+
+  /* ---------- modelo de menú y fondo (los elige el administrador; se guardan en settings.menu_style) ---------- */
+  var KEY_STYLE = 'bbq_menu_style_v1';
+  var MENU_TEMPLATES = [
+    { id: 'saloon', label: 'Saloon (crema y sombra dura)', paper: '#efe3c8', card: '#f8efdb', ink: '#1a0f08' },
+    { id: 'rancho', label: 'Rancho (rústico, sello rojo)', paper: '#e9d9b8', card: '#fbf3df', ink: '#3a1d0e' },
+    { id: 'kraft', label: 'Kraft (papel de carnicería)', paper: '#c9a57b', card: '#ecdcbd', ink: '#2a1608' },
+    { id: 'moderno', label: 'Moderno (limpio y redondeado)', paper: '#f7f4ee', card: '#ffffff', ink: '#1c1612' },
+    { id: 'carbon', label: 'Carbón (oscuro con naranja)', paper: '#17100d', card: '#251813', ink: '#f2e6cc' },
+    { id: 'brasa', label: 'Brasa (rojo ahumado y dorado)', paper: '#2b0e07', card: '#40170c', ink: '#ffe6c7' }
+  ];
+  var MENU_COVER_PHOTOS = [{ id: 'burger', label: 'Hamburguesa', src: 'burger.jpg' }, { id: 'chorizo', label: 'Chorizos', src: 'chorizo.jpg' }, { id: 'pulled', label: 'Pulled pork', src: 'pulled.jpg' }, { id: 'ribs', label: 'Costillas', src: 'ribs.jpg' }];
+  var MENU_COVER_PATTERNS = [{ id: 'cuadros', label: 'Cuadros de mantel' }, { id: 'rayas', label: 'Rayas de madera' }, { id: 'puntos', label: 'Puntos / brasas' }, { id: 'diagonal', label: 'Diagonales' }];
+  var MENU_COVER_COLORS = [{ id: '#efe3c8', label: 'Crema' }, { id: '#c9a57b', label: 'Kraft' }, { id: '#17100d', label: 'Carbón' }, { id: '#2b0e07', label: 'Brasa' }, { id: '#7a1d12', label: 'Rojo vino' }, { id: '#1f3a2b', label: 'Verde pino' }];
+  var MENU_LAYOUTS = [{ id: 'cuadricula', label: 'Cuadrícula (tarjetas)' }, { id: 'amplia', label: 'Tarjetas grandes' }, { id: 'compacta', label: 'Compacta (sin descripción)' }, { id: 'lista', label: 'Lista (foto a la izquierda)' }];
+  function cleanStyle(s) { // valida: solo valores conocidos o un color #rrggbb
+    s = s || {}; var tpl = MENU_TEMPLATES.filter(function (t) { return t.id === s.template; })[0], c = s.cover || {}, cover = { type: 'none' };
+    if (c.type === 'photo' && MENU_COVER_PHOTOS.some(function (p) { return p.id === c.value; })) cover = { type: 'photo', value: c.value };
+    else if (c.type === 'pattern' && MENU_COVER_PATTERNS.some(function (p) { return p.id === c.value; })) cover = { type: 'pattern', value: c.value };
+    else if (c.type === 'color' && /^#[0-9a-f]{6}$/i.test(c.value || '')) cover = { type: 'color', value: c.value.toLowerCase() };
+    return { template: tpl ? tpl.id : 'saloon', cover: cover, layout: MENU_LAYOUTS.some(function (l) { return l.id === s.layout; }) ? s.layout : 'cuadricula' };
+  }
+  function getMenuStyle(menu) { // supabase/http/menu.json: menu.menu_style; en demo, lo guardado por el panel en este navegador
+    var s = menu && menu.menu_style;
+    if (cfg.transport === 'demo' && hasLS()) { try { s = JSON.parse(localStorage.getItem(KEY_STYLE) || 'null') || s; } catch (e) {} }
+    return cleanStyle(s);
+  }
+  function saveMenuStyle(style) { // admin
+    style = cleanStyle(style);
+    if (cfg.transport === 'supabase') return sbToken().then(function (t) { return sbFetch('/rest/v1/settings?on_conflict=key', { method: 'POST', token: t, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'menu_style', value: style, updated_at: new Date().toISOString() } }); }).then(function () { return { ok: true, style: style }; });
+    if (cfg.transport === 'http') return http('PUT', '/menu-style', style).then(function () { return { ok: true, style: style }; });
+    if (hasLS()) { localStorage.setItem(KEY_STYLE, JSON.stringify(style)); bc({ t: 'orders' }); }
+    return Promise.resolve({ ok: true, style: style });
+  }
+  function applyMenuStyle(el, style) { // pone el modelo y el fondo en un elemento (la sección del menú o una vista previa)
+    style = cleanStyle(style); var c = style.cover, st = el.style;
+    el.setAttribute('data-mt', style.template); el.setAttribute('data-ml', style.layout); el.removeAttribute('data-mc');
+    ['--mc-img', '--mc-bg', '--mc-size'].forEach(function (k) { st.removeProperty(k); });
+    if (c.type === 'none') return style;
+    var tpl = MENU_TEMPLATES.filter(function (t) { return t.id === style.template; })[0], veil = 'linear-gradient(color-mix(in srgb,' + tpl.paper + ' 86%,transparent),color-mix(in srgb,' + tpl.paper + ' 86%,transparent))';
+    el.setAttribute('data-mc', c.type);
+    if (c.type === 'photo') { st.setProperty('--mc-img', veil + ',url(' + MENU_COVER_PHOTOS.filter(function (p) { return p.id === c.value; })[0].src + ')'); }
+    else if (c.type === 'color') { st.setProperty('--mc-img', 'none'); st.setProperty('--mc-bg', c.value); }
+    else {
+      var ink = 'color-mix(in srgb,' + tpl.ink + ' 14%,transparent)', img = {
+        cuadros: 'linear-gradient(90deg,' + ink + ' 50%,transparent 50%),linear-gradient(' + ink + ' 50%,transparent 50%)',
+        rayas: 'repeating-linear-gradient(90deg,' + ink + ' 0 2px,transparent 2px 46px)',
+        puntos: 'radial-gradient(' + ink + ' 2px,transparent 3px)',
+        diagonal: 'repeating-linear-gradient(45deg,' + ink + ' 0 3px,transparent 3px 26px)'
+      }[c.value];
+      st.setProperty('--mc-img', img); st.setProperty('--mc-size', c.value === 'cuadros' ? '48px 48px' : c.value === 'puntos' ? '26px 26px' : 'auto');
+    }
+    return style;
+  }
+
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
-    STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg };
+    STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg,
+    MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
 });

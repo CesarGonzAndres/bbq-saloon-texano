@@ -107,7 +107,9 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
  #top{padding:10px 14px}.srch{min-width:0}.srch span,.srch kbd{display:none}#view{padding:14px 14px 30px}
 }
 @media print{body{background:#fff;color:#000}}
-</style><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0d0a09"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet"></head><body>
+.mtprev .pg4{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.mtprev .pc{background:var(--card);border:2px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--ink)}.mtprev .pc img{max-height:150px;width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}.mtprev .pc .bd{padding:8px 10px;display:flex;flex-direction:column;gap:3px}.mtprev .pc h3{font:700 .95rem system-ui;text-transform:uppercase;margin:0}.mtprev .pc p{margin:0;font-size:.8rem;opacity:.8}.mtprev .pc b{font:700 .95rem system-ui}.mtprev .eyebrow{font:700 .72rem system-ui;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.opt button{background:var(--p2,#2a201a);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}.opt button.on{outline:2px solid var(--ac);background:#3a2a1f}.opt .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #fff4}
+</style><link rel="stylesheet" href="../menu-themes.css"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0d0a09"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet"></head><body>
 
 <div id="demo">DEMO · datos de ejemplo · el PIN no es seguridad real · los pedidos y la carta editada solo se ven en este mismo navegador</div><div id="login"><div class="lbox" id="lbox"></div></div>
 <div id="app" class="hide">
@@ -116,7 +118,7 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
 </div>
 <div id="ov" class="hide"></div><div id="toast"></div>
 
-<script src="../config.js"></script><script src="../bbq-orders.js"></script>
+<script src="qrcode.js"></script><script src="../config.js"></script><script src="../bbq-orders.js"></script>
 <script>
 'use strict';
 /* ===== utilidades ===== */
@@ -153,13 +155,13 @@ const ico=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
 /* ===== estado persistente ===== */
 const KEY='bbq_crm_v1',SKEY='bbq_surveys_v1';
 const ROLES={
- owner:{label:'Dueño / Administración',desc:'Todo el negocio: ventas, clientes, finanzas, nómina y equipo',tabs:['resumen','pedidos','cocina','despacho','clientes','satisfaccion','finanzas','nomina','equipo','stock','config'],home:'resumen'},
+ owner:{label:'Dueño / Administración',desc:'Todo el negocio: ventas, clientes, finanzas, nómina y equipo',tabs:['resumen','pedidos','cocina','despacho','clientes','satisfaccion','finanzas','nomina','equipo','stock','qr','config'],home:'resumen'},
  cocina:{label:'Cocina',desc:'Qué cocinar, cuánto y con qué indicaciones del cliente',tabs:['cocina','stock'],home:'cocina'},
  caja:{label:'Caja y domicilios',desc:'Tomar pedidos, cobrar, despachar y atender clientes',tabs:['pedidos','despacho','clientes'],home:'pedidos'},
  contador:{label:'Contabilidad',desc:'Finanzas, impuestos y liquidación de nómina',tabs:['finanzas','nomina','satisfaccion'],home:'finanzas'}};
 const TABS={resumen:['Panorama','chart','Negocio'],pedidos:['Pedidos','receipt','Operación'],cocina:['Cocina','flame','Operación'],despacho:['Despacho','bike','Operación'],
  clientes:['Clientes','users','Relación'],satisfaccion:['Satisfacción','star','Relación'],finanzas:['Finanzas','wallet','Negocio'],nomina:['Nómina','brief','Negocio'],
- equipo:['Equipo y roles','shield','Administración'],stock:['Carta y precios','box','Administración'],config:['Configuración','cog','Administración']};
+ equipo:['Equipo y roles','shield','Administración'],stock:['Carta y precios','box','Administración'],qr:['Menú y QR','receipt','Administración'],config:['Configuración','cog','Administración']};
 const hpin=s=>{let x=5381;for(const c of 'bbq'+s)x=((x<<5)+x+c.charCodeAt(0))>>>0;return String(x)};
 function defState(){return{v:1,showDemo:true,sound:true,
  users:[{id:'u1',name:'Administrador',role:'owner',pin:hpin('1234'),active:true,phone:''},{id:'u2',name:'Jefe de cocina',role:'cocina',pin:hpin('2222'),active:true,phone:''},
@@ -320,6 +322,30 @@ const search=(key,ph,val)=>`<input data-q="${key}" value="${esc(val)}" placehold
 
 /* ===== vistas ===== */
 const V={};
+/* ===== Menú y QR: un solo QR general + modelo, disposición y fondo del menú ===== */
+let QS=null;
+const qrSite=()=>{let b=(ui.qrBase??'').trim()||new URL('../',location.href).href;if(!/^https?:\/\//i.test(b))b='https://'+b;return b.replace(/[?#].*$/,'').replace(/\/?$/,'/')};
+const qrLink=()=>qrSite()+'?qr=1#productos';
+const qrSvg=cell=>{const q=qrcode(0,'M');q.addData(qrLink());q.make();return q.createSvgTag({cellSize:cell||6,margin:2,scalable:true})};
+function paintPrev(){const el=document.getElementById('mtprev');if(!el||!QS)return;BBQOrders.applyMenuStyle(el,QS);const v=el.style.getPropertyValue('--mc-img');if(v)el.style.setProperty('--mc-img',v.replace(/url\((\w+\.jpg)\)/,'url(../$1)'))}
+V.qr=function(){if(!QS)QS=BBQOrders.getMenuStyle(MENU);setTimeout(paintPrev,0);
+ const B=BBQOrders,cv=QS.cover,btn=(on,act,attrs,label)=>`<button class="${on?'on':''}" data-act="${act}" ${attrs}>${label}</button>`;
+ const covOpts=cv.type=='photo'?B.MENU_COVER_PHOTOS.map(p=>btn(cv.value==p.id,'qrCov',`data-t="photo" data-v="${p.id}"`,esc(p.label))).join('')
+  :cv.type=='pattern'?B.MENU_COVER_PATTERNS.map(p=>btn(cv.value==p.id,'qrCov',`data-t="pattern" data-v="${p.id}"`,esc(p.label))).join('')
+  :cv.type=='color'?B.MENU_COVER_COLORS.map(p=>btn(cv.value==p.id,'qrCov',`data-t="color" data-v="${p.id}"`,`<span class="sw" style="background:${p.id}"></span>${esc(p.label)}`)).join('')+`<label style="display:flex;gap:6px;align-items:center;margin:0">Otro color <input type="color" value="${cv.value}" data-chg="qrColor" style="width:44px;height:36px;padding:0"></label>`:'';
+ return `<div class="grid g2"><div class="card"><h3>Código QR del menú</h3><div class="sub">Un solo QR para todas las mesas. El cliente escanea, mira la carta o arma su pedido y, al pagar, escribe el nombre o número de su mesa.</div>
+  <div style="background:#fff;border-radius:12px;padding:8px;width:240px;max-width:100%;margin:10px 0">${qrSvg()}</div>
+  <label>Dirección del sitio (la del QR)</label><input data-q="qrBase" value="${esc(ui.qrBase??qrSite())}" placeholder="https://tu-sitio.com/">
+  <p class="mut sm" style="word-break:break-all">El QR abre: ${esc(qrLink())}</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="qrPng">Descargar PNG</button><button class="btn sec" data-act="qrPrint">Imprimir cartel</button><button class="btn sec" data-act="qrCopy">Copiar enlace</button><a class="btn sec" href="${esc(qrLink())}" target="_blank" rel="noopener" style="text-decoration:none">Probar</a></p>
+  <p class="note">Si cambias el dominio del sitio, edita la dirección y vuelve a descargar el QR. Si usas un dominio propio, el QR impreso sigue sirviendo mientras ese dominio exista.</p></div>
+ <div class="card"><h3>Cómo se ve el menú</h3><div class="sub">Elige el modelo, la disposición y el fondo. Se aplica al menú del sitio al guardar.</div>
+  <label>Modelo</label><div class="opt">${B.MENU_TEMPLATES.map(t=>btn(QS.template==t.id,'qrTpl',`data-v="${t.id}"`,`<span class="sw" style="background:${t.paper}"></span><span class="sw" style="background:${t.card}"></span>${esc(t.label)}`)).join('')}</div>
+  <label>Disposición de los productos</label><div class="opt">${B.MENU_LAYOUTS.map(l=>btn(QS.layout==l.id,'qrLay',`data-v="${l.id}"`,esc(l.label))).join('')}</div>
+  <label>Fondo / portada del menú</label><div class="opt">${btn(cv.type=='none','qrCov','data-t="none"','Ninguno')}${btn(cv.type=='photo','qrCov',`data-t="photo" data-v="${B.MENU_COVER_PHOTOS[0].id}"`,'Foto')}${btn(cv.type=='pattern','qrCov',`data-t="pattern" data-v="${B.MENU_COVER_PATTERNS[0].id}"`,'Patrón')}${btn(cv.type=='color','qrCov',`data-t="color" data-v="${B.MENU_COVER_COLORS[0].id}"`,'Color')}</div>
+  ${covOpts?`<div class="opt">${covOpts}</div>`:''}
+  <label>Vista previa</label><div class="mtprev" id="mtprev"><p class="eyebrow">★ La carta del rancho ★</p><div class="pg4"><article class="pc"><div class="im"><img src="../burger.jpg" alt=""></div><div class="bd"><h3>Burger Rancho</h3><p>Pan brioche, carne ahumada y queso.</p><b>$24.000</b></div></article><article class="pc"><div class="im"><img src="../ribs.jpg" alt=""></div><div class="bd"><h3>Costillas BBQ</h3><p>Ahumadas 8 horas con salsa de la casa.</p><b>$38.000</b></div></article></div></div>
+  <p><button class="btn" data-act="qrSave">Guardar menú</button></p></div></div>`};
 const pdata=(p)=>{const r=periodRange(p),cur=rng(ALL,r.from,r.to).filter(valid),prev=rng(ALL,r.pf,r.pt).filter(valid);return{r,cur,prev}};
 V.resumen=function(){const{r,cur,prev}=pdata(ui.period);
  const rev=sum(cur,o=>o.totals.total),prv=sum(prev,o=>o.totals.total),nC=cur.length,nP=prev.length;
@@ -356,8 +382,9 @@ function alerts(){const a=[],now=Date.now();
 /* --- pedidos --- */
 const NEXT={new:['preparing','Empezar a preparar'],preparing:['ready','Marcar listo'],ready:['delivered','Marcar entregado']};
 function ageCls(o){const m=(Date.now()-o.ts)/6e4;return o.status=='ready'?'g':m>25?'l':m>12?'w':''}
+const ftTag=o=>o.fulfillment.type=='delivery'?'🛵 Domicilio':o.fulfillment.type=='dinein'?'🍽️ Mesa '+esc(o.fulfillment.table||'?'):'🏪 Recoger';
 function orderCard(o){const m=Math.round((Date.now()-o.ts)/6e4),nx=NEXT[o.status],del=o.fulfillment.type=='delivery';
- return `<article class="oc ${ageCls(o)}" data-act="order" data-id="${o.id}" tabindex="0"><div class="h"><b>#${shortId(o.id)}</b><span class="chip ${del?'info':'vio'}">${del?'🛵 Domicilio':'🏪 Recoger'}</span><span class="mut sm" style="margin-left:auto">${m<60?m+' min':Math.floor(m/60)+' h'}</span></div>
+ return `<article class="oc ${ageCls(o)}" data-act="order" data-id="${o.id}" tabindex="0"><div class="h"><b>#${shortId(o.id)}</b><span class="chip ${del?'info':'vio'}">${ftTag(o)}</span><span class="mut sm" style="margin-left:auto">${m<60?m+' min':Math.floor(m/60)+' h'}</span></div>
  <div style="margin-top:6px"><b>${esc(o.customer.name)}</b></div><ul>${o.items.slice(0,3).map(i=>`<li>${i.qty}× ${esc(i.name)}${i.note?` <i class="mut">· ${esc(i.note)}</i>`:''}</li>`).join('')}${o.items.length>3?`<li class="mut">+${o.items.length-3} más…</li>`:''}</ul>
  <div class="f"><b>${COP(o.totals.total)}</b><span class="chip ${o.payment.status=='paid'?'ok':'warn'}">${o.payment.status=='paid'?'Pagado':'Por cobrar'}</span>${nx?`<button class="btn sm" style="margin-left:auto" data-act="adv" data-id="${o.id}">${nx[1]}</button>`:''}</div></article>`}
 V.pedidos=function(){
@@ -377,7 +404,7 @@ V.cocina=function(){const act=LIVE.filter(o=>o.status=='new'||o.status=='prepari
  <div class="prod" style="margin-bottom:20px">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<span class="pp"><b>${q}</b>${esc(n)}</span>`).join('')||'<span class="mut">Nada por cocinar. Cuando llegue un pedido, sonará un aviso.</span>'}</div>
  <div class="kds">${act.map(o=>{const m=Math.round((Date.now()-o.ts)/6e4),nx=NEXT[o.status],c=ageCls(o),del=o.fulfillment.type=='delivery';
   return `<article class="tk ${c}"><div class="top"><b style="font-size:20px">#${shortId(o.id)}</b><span class="chip ${o.status=='new'?'warn':'info'}">${o.status=='new'?'NUEVO':'EN EL AHUMADOR'}</span><span class="tm" style="color:${c=='l'?'var(--bad)':c=='w'?'var(--warn)':'var(--tx)'}">${m}′</span></div>
-  <div class="mut">${esc(o.customer.name)} · ${del?'🛵 Domicilio':'🏪 Recoge en local'}${o.fulfillment.scheduledFor?` · <b style="color:var(--ac)">⏰ para las ${ftime(Date.parse(o.fulfillment.scheduledFor))}</b>`:''}</div>
+  <div class="mut">${esc(o.customer.name)} · ${ftTag(o)}${o.fulfillment.scheduledFor?` · <b style="color:var(--ac)">⏰ para las ${ftime(Date.parse(o.fulfillment.scheduledFor))}</b>`:''}</div>
   <div>${expandItems(o).map(i=>`<div class="it"><b>${i.qty}×</b><div>${esc(i.name)}${i.inc.length?`<div class="sm mut" style="font-weight:400">${esc(i.inc.join(' · '))}</div>`:''}${i.note?`<div class="nt" style="margin-top:4px;font-size:14px">⚠ ${esc(i.note)}</div>`:''}</div></div>`).join('')}</div>
   ${o.notes?`<div class="nt">📝 ${esc(o.notes)}</div>`:''}
   <button class="btn big" data-act="adv" data-id="${o.id}">${nx[1]}</button></article>`}).join('')}</div>
@@ -387,7 +414,7 @@ V.cocina=function(){const act=LIVE.filter(o=>o.status=='new'||o.status=='prepari
 V.despacho=function(){const L=LIVE.filter(o=>o.status=='ready'||o.status=='preparing').sort((a,b)=>a.ts-b.ts);
  return `<div class="bar"><h2 style="font-size:17px">Para entregar</h2><span class="mut sm">Pedidos listos o a punto de salir</span></div>
  <div class="grid g2">${L.map(o=>{const del=o.fulfillment.type=='delivery',a=o.fulfillment.address||{},ad=a.line?a.line+(a.neighborhood?', '+a.neighborhood:'')+', La Mesa':'';
-  return `<div class="card"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:16px">#${shortId(o.id)}</b><span class="chip ${o.status=='ready'?'ok':'info'}">${BBQOrders.STATUS_ES[o.status]}</span><span class="chip ${del?'info':'vio'}">${del?'🛵 Domicilio':'🏪 Recoger'}</span><b style="margin-left:auto">${COP(o.totals.total)}</b></div>
+  return `<div class="card"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:16px">#${shortId(o.id)}</b><span class="chip ${o.status=='ready'?'ok':'info'}">${BBQOrders.STATUS_ES[o.status]}</span><span class="chip ${del?'info':'vio'}">${ftTag(o)}</span><b style="margin-left:auto">${COP(o.totals.total)}</b></div>
   <p style="margin:10px 0 2px"><b>${esc(o.customer.name)}</b> · ${esc(o.customer.phone)}</p>${del?`<p style="margin:2px 0" class="mut">📍 ${esc(ad)} ${a.reference?'· '+esc(a.reference):''}</p>`:''}
   <p style="margin:2px 0">${o.payment.status=='paid'?'<span class="chip ok">Pagado</span>':`<span class="chip warn">Cobrar ${COP(o.totals.total)} en ${esc(PAGOS[o.payment.method]||'')}</span>`}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn sec sm" style="text-decoration:none" href="tel:${esc(o.customer.phone)}">📞 Llamar</a><a class="btn sec sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(o.customer.phone,'Hola '+o.customer.name+', tu pedido de BBQ Smoke House ya va en camino 🛵')}">💬 WhatsApp</a>${del&&ad?`<a class="btn sec sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(ad)}">🗺 Mapa</a>`:''}
@@ -534,7 +561,7 @@ function orderDetail(o){if(!o)return '<p>Pedido no encontrado</p>';const live=!o
  <div class="mut sm">${esc(o.id)} · ${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})} · ${{web:'Sitio web',whatsapp:'WhatsApp',manual:'Manual'}[o.source]||o.source}</div>
  ${o.status!='cancelled'?`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=idx?'d':''}"></i>`).join('')}</div>`:''}
  <div class="card" style="margin-top:12px;padding:12px"><div style="display:flex;align-items:center;gap:10px">${avatar(o.customer.name)}<div style="flex:1"><b>${esc(o.customer.name)}</b><div class="mut sm">${esc(o.customer.phone)}</div></div>${can('clientes')?`<button class="btn sec sm" data-act="client" data-p="${o.customer.phone}">Ver ficha</button>`:''}</div>
-  <div style="margin-top:8px">${del?`📍 ${esc(a.line||'')} ${esc(a.neighborhood||'')} ${a.reference?'· '+esc(a.reference):''}`:'🏪 Recoge en el local'}</div>${o.fulfillment.scheduledFor?`<div style="color:var(--ac);margin-top:4px"><b>⏰ Programado para ${fdate(Date.parse(o.fulfillment.scheduledFor),{hour:'2-digit',minute:'2-digit'})}</b></div>`:''}</div>
+  <div style="margin-top:8px">${del?`📍 ${esc(a.line||'')} ${esc(a.neighborhood||'')} ${a.reference?'· '+esc(a.reference):''}`:o.fulfillment.type=='dinein'?'🍽️ En el local · <b>Mesa: '+esc(o.fulfillment.table||'?')+'</b>':'🏪 Recoge en el local'}</div>${o.fulfillment.scheduledFor?`<div style="color:var(--ac);margin-top:4px"><b>⏰ Programado para ${fdate(Date.parse(o.fulfillment.scheduledFor),{hour:'2-digit',minute:'2-digit'})}</b></div>`:''}</div>
  <div class="card" style="margin-top:12px;padding:6px"><table class="t"><tbody>${expandItems(o).map(i=>`<tr><td>${i.qty}× ${esc(i.name)}${i.inc.length?`<div class="mut sm">${esc(i.inc.join(' · '))}</div>`:''}${i.note?`<div class="sm" style="color:var(--warn)">⚠ ${esc(i.note)}</div>`:''}</td><td class="r">${COP(i.lineTotal)}</td></tr>`).join('')}${o.totals.delivery?`<tr><td>Domicilio</td><td class="r">${COP(o.totals.delivery)}</td></tr>`:''}<tr><td><b>Total</b><div class="mut sm">incluye impoconsumo ${COP(o.totals.impoconsumoIncluded)}</div></td><td class="r"><b style="font-size:17px">${COP(o.totals.total)}</b></td></tr></tbody></table></div>
  ${o.notes?`<div class="note" style="margin-top:10px">📝 ${esc(o.notes)}</div>`:''}
  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span class="chip ${o.payment.status=='paid'?'ok':'warn'}">${o.payment.status=='paid'?'Pagado':'Por cobrar'}</span><span class="mut">${esc(PAGOS[o.payment.method]||o.payment.method)}</span>${live?`<button class="btn sec sm" style="margin-left:auto" data-act="pay" data-id="${o.id}">${o.payment.status=='paid'?'Quitar pagado':'💰 Marcar pagado'}</button>`:''}</div>
@@ -545,6 +572,13 @@ function closeOv(){ui.ov=null;renderOverlay()}
 
 /* ===== acciones ===== */
 const ACT={
+ qrTpl:d=>{QS.template=d.v;render(true)},qrLay:d=>{QS.layout=d.v;render(true)},
+ qrCov:d=>{QS.cover=d.t=='none'?{type:'none'}:{type:d.t,value:d.v};render(true)},
+ qrSave:async()=>{try{const r=await BBQOrders.saveMenuStyle(QS);QS=r.style;toast('Menú guardado. Ya se ve así en el sitio')}catch(e){toast('No se pudo guardar: '+(e.message||'sin permiso'))}},
+ qrCopy:()=>{navigator.clipboard&&navigator.clipboard.writeText(qrLink()).then(()=>toast('Enlace copiado'),()=>toast(qrLink()))},
+ qrPng:()=>{const svg=qrSvg(12).replace('<svg','<svg width="800" height="800"'),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(img,0,0,800,800);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-menu-bbq-smoke-house.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)},
+ qrPrint:()=>{const w=open('','_blank','width=800,height=1000');if(!w)return toast('El navegador bloqueó la ventana. Permite ventanas emergentes');const logo=new URL('../logo.png',location.href).href;
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>Cartel QR</title><style>@page{size:A5;margin:10mm}body{font-family:system-ui,sans-serif;text-align:center;color:#1a0f08;margin:0;padding:18px}img.l{width:150px}h1{font:900 34px/1.05 system-ui;text-transform:uppercase;margin:8px 0}p{font-size:17px;margin:6px 0}.q{width:330px;margin:14px auto;border:6px solid #1a0f08;border-radius:16px;padding:8px}.q svg{width:100%;height:auto;display:block}small{display:block;margin-top:12px;color:#555}</style><img class="l" src="${esc(logo)}" alt="BBQ Smoke House"><h1>Escanea y pide<br>desde tu mesa</h1><p>Mira el menú, arma tu pedido y paga desde tu celular.</p><div class="q">${qrSvg(8)}</div><p><b>Al pagar escribe el nombre o número de tu mesa.</b></p><small>BBQ SMOKE HOUSE · Calle 4 # 1-86, La Mesa</small><script>onload=()=>setTimeout(print,400)<\/script>`);w.document.close()},
  pick:d=>renderLogin(S.users.find(u=>u.id==d.id)),relogin:(d,t,e)=>{e.preventDefault();renderLogin()},
  login:d=>{const u=S.users.find(x=>x.id==d.id);if(u.pin===hpin($('#pin').value)){startApp(u)}else{$('#perr').textContent='PIN incorrecto';$('#pin').select()}},
  logout:()=>{BBQOrders.signOut();sessionStorage.removeItem('bbqUser');location.hash='';location.reload()},
@@ -555,10 +589,10 @@ const ACT={
  adv:(d,t,e)=>{e.stopPropagation();const o=LIVE.find(x=>x.id==d.id),nx=o&&NEXT[o.status];if(!nx)return;BBQOrders.updateStatus(o.id,nx[0],'').then(()=>load().then(()=>{render();toast('Pedido #'+shortId(o.id)+' → '+BBQOrders.STATUS_ES[nx[0]])}))},
  pay:d=>{const o=LIVE.find(x=>x.id==d.id);BBQOrders.patchOrder(o.id,{payment:{status:o.payment.status=='paid'?'pending':'paid'}}).then(()=>load().then(render))},
  cancel:d=>form('Cancelar pedido #'+shortId(d.id),[{k:'r',l:'Motivo (queda en el historial)',type:'textarea'}],v=>{BBQOrders.updateStatus(d.id,'cancelled','Motivo: '+(v.r||'sin motivo')).then(()=>load().then(()=>{closeOv();render()}));return 1},'Cancelar pedido'),
- print:d=>{const o=orderById(d.id),w=open('','_blank','width=380,height=600');if(!w)return;w.document.write(`<pre style="font:14px monospace">BBQ SMOKE HOUSE\nPedido ${esc(o.id)}  ${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})}\n${esc(o.customer.name)} ${esc(o.customer.phone)}\n${o.fulfillment.type=='delivery'?'DOMICILIO: '+esc((o.fulfillment.address||{}).line):'RECOGER'}\n----------------\n${o.items.map(i=>i.qty+'x '+esc(i.name)+(i.note?'  ('+esc(i.note)+')':'')).join('\n')}\n----------------\nTOTAL ${COP(o.totals.total)} (${o.payment.status=='paid'?'PAGADO':'por cobrar'})\n${esc(o.notes||'')}</pre><script>print()<\/script>`);w.document.close()},
+ print:d=>{const o=orderById(d.id),w=open('','_blank','width=380,height=600');if(!w)return;w.document.write(`<pre style="font:14px monospace">BBQ SMOKE HOUSE\nPedido ${esc(o.id)}  ${fdate(o.ts,{hour:'2-digit',minute:'2-digit'})}\n${esc(o.customer.name)} ${esc(o.customer.phone)}\n${o.fulfillment.type=='delivery'?'DOMICILIO: '+esc((o.fulfillment.address||{}).line):o.fulfillment.type=='dinein'?'EN MESA: '+esc(o.fulfillment.table||'?'):'RECOGER'}\n----------------\n${o.items.map(i=>i.qty+'x '+esc(i.name)+(i.note?'  ('+esc(i.note)+')':'')).join('\n')}\n----------------\nTOTAL ${COP(o.totals.total)} (${o.payment.status=='paid'?'PAGADO':'por cobrar'})\n${esc(o.notes||'')}</pre><script>print()<\/script>`);w.document.close()},
  newOrder:d=>{const ps=MENU.products.filter(p=>p.available),c=d.p&&CMAP[d.p];
-  form('Pedido manual',[{k:'n',l:'Nombre del cliente',v:c?c.name:''},{k:'p',l:'Celular (10 dígitos)',v:c?c.phone:'',type:'tel'},{k:'it',l:'Producto',type:'select',o:ps.map(p=>[p.id,p.name+' · '+COP(p.price)])},{k:'q',l:'Cantidad',type:'number',v:1},{k:'ft',l:'Entrega',type:'select',o:[['pickup','Recoger en el local'],['delivery','Domicilio en La Mesa']]},{k:'a',l:'Dirección (si es domicilio)'},{k:'nt',l:'Indicaciones de preparación',type:'textarea'}],async v=>{
-   const r=await BBQOrders.submitOrder({source:'manual',customer:{name:v.n,phone:v.p},items:[{productId:v.it,qty:+v.q||1,note:v.nt}],fulfillment:v.ft=='delivery'?{type:'delivery',address:{line:v.a}}:{type:'pickup'},payment:{method:'cash'}});
+  form('Pedido manual',[{k:'n',l:'Nombre del cliente',v:c?c.name:''},{k:'p',l:'Celular (10 dígitos)',v:c?c.phone:'',type:'tel'},{k:'it',l:'Producto',type:'select',o:ps.map(p=>[p.id,p.name+' · '+COP(p.price)])},{k:'q',l:'Cantidad',type:'number',v:1},{k:'ft',l:'Entrega',type:'select',o:[['pickup','Recoger en el local'],['delivery','Domicilio en La Mesa'],['dinein','En el local (mesa)']]},{k:'a',l:'Dirección (domicilio) o mesa (en el local)'},{k:'nt',l:'Indicaciones de preparación',type:'textarea'}],async v=>{
+   const r=await BBQOrders.submitOrder({source:'manual',customer:{name:v.n,phone:v.p},items:[{productId:v.it,qty:+v.q||1,note:v.nt}],fulfillment:v.ft=='delivery'?{type:'delivery',address:{line:v.a}}:v.ft=='dinein'?{type:'dinein',table:v.a}:{type:'pickup'},payment:{method:'cash'}});
    if(!r.ok){$('#ferr').textContent=r.errors.map(e=>e.message).join(' · ');return false}await load();closeOv();render();toast('Pedido creado');return 1},'Crear pedido')},
  client:(d,t,e)=>{e&&e.preventDefault();ui.csel=d.p;ui.ov=null;if(ui.tab!='clientes'){ui.tab='clientes';location.hash='clientes'}render()},
  tag:d=>{const a=S.tags[d.p]=S.tags[d.p]||[],i=a.indexOf(d.t);i<0?a.push(d.t):a.splice(i,1);save();render()},
@@ -607,6 +641,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='palq'){ui.ov.q=t.value;ui.ov.sel=0;renderOverlay()}else if(t.dataset.q){ui[t.dataset.q]=t.value;ui.restore=t.dataset.q;render(true)}});
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)return;
  if(c=='payin'){const o=S.payin[t.dataset.id]=S.payin[t.dataset.id]||{};if(t.dataset.k=='extras'){o.extras=+t.value||0;o.bonos=0}else o[t.dataset.k]=t.value;save();render(true)}
+ else if(c=='qrColor'){QS.cover={type:'color',value:t.value};render(true)}
  else if(c=='showDemo'){S.showDemo=t.checked;save();rebuild();render()}else if(c=='sound'){S.sound=t.checked;save()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(user&&can(h)&&h!=ui.tab){ui.tab=h;render()}});
 window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender()}});
