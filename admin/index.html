@@ -118,7 +118,7 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
 </div>
 <div id="ov" class="hide"></div><div id="toast"></div>
 
-<script src="qrcode.js"></script><script src="../config.js"></script><script src="../promos.js"></script><script src="../bbq-orders.js"></script>
+<script src="qrcode.js"></script><script src="../config.js"></script><script src="../promos.js"></script><script src="../bbq-orders.js"></script><script src="../reservas.js"></script>
 <script>
 'use strict';
 /* ===== utilidades ===== */
@@ -155,11 +155,11 @@ const ico=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
 /* ===== estado persistente ===== */
 const KEY='bbq_crm_v1',SKEY='bbq_surveys_v1';
 const ROLES={
- owner:{label:'Dueño / Administración',desc:'Todo el negocio: ventas, clientes, finanzas, nómina y equipo',tabs:['resumen','pedidos','cocina','despacho','clientes','satisfaccion','finanzas','nomina','equipo','stock','qr','config'],home:'resumen'},
+ owner:{label:'Dueño / Administración',desc:'Todo el negocio: ventas, clientes, finanzas, nómina y equipo',tabs:['resumen','pedidos','cocina','despacho','reservas','clientes','satisfaccion','finanzas','nomina','equipo','stock','qr','config'],home:'resumen'},
  cocina:{label:'Cocina',desc:'Qué cocinar, cuánto y con qué indicaciones del cliente',tabs:['cocina','stock'],home:'cocina'},
- caja:{label:'Caja y domicilios',desc:'Tomar pedidos, cobrar, despachar y atender clientes',tabs:['pedidos','despacho','clientes'],home:'pedidos'},
+ caja:{label:'Caja y domicilios',desc:'Tomar pedidos, cobrar, despachar y atender clientes',tabs:['pedidos','despacho','reservas','clientes'],home:'pedidos'},
  contador:{label:'Contabilidad',desc:'Finanzas, impuestos y liquidación de nómina',tabs:['finanzas','nomina','satisfaccion'],home:'finanzas'}};
-const TABS={resumen:['Panorama','chart','Negocio'],pedidos:['Pedidos','receipt','Operación'],cocina:['Cocina','flame','Operación'],despacho:['Despacho','bike','Operación'],
+const TABS={resumen:['Panorama','chart','Negocio'],pedidos:['Pedidos','receipt','Operación'],cocina:['Cocina','flame','Operación'],despacho:['Despacho','bike','Operación'],reservas:['Reservas','receipt','Operación'],
  clientes:['Clientes','users','Relación'],satisfaccion:['Satisfacción','star','Relación'],finanzas:['Finanzas','wallet','Negocio'],nomina:['Nómina','brief','Negocio'],
  equipo:['Equipo y roles','shield','Administración'],stock:['Carta y precios','box','Administración'],qr:['Menú y QR','receipt','Administración'],config:['Configuración','cog','Administración']};
 const hpin=s=>{let x=5381;for(const c of 'bbq'+s)x=((x<<5)+x+c.charCodeAt(0))>>>0;return String(x)};
@@ -314,14 +314,14 @@ function renderChrome(){
  $('#top').innerHTML=`<h1>${TABS[ui.tab][0]}</h1><span class="sp"></span><button class="srch" data-act="pal" aria-label="Buscar">${ico('search').replace('<svg','<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Buscar clientes, pedidos, secciones…</span><kbd>Ctrl K</kbd></button><span class="pill"><i class="dot ${open?'':'off'}"></i>${open?'Local abierto':'Local cerrado'}</span>`}
 function render(soft){if(!user)return;if(!can(ui.tab))ui.tab=ROLES[user.role].home;
  const n=newCount();if(known!==null&&n>known&&['owner','cocina','caja'].includes(user.role)){beep();toast('🔔 Nuevo pedido recibido')}known=n;
- renderChrome();const v=$('#view'),st=v.scrollTop;v.innerHTML=(V[ui.tab]||V.resumen)();if(soft)v.scrollTop=st;
+ renderChrome();const v=$('#view'),st=v.scrollTop;v.innerHTML=(V[ui.tab]||V.resumen)();if(ui.tab=='reservas'&&window.BBQReservas)BBQReservas.mountAdmin(v);if(soft)v.scrollTop=st;
  if(ui.restore){const e=document.querySelector(`[data-q="${ui.restore}"]`);if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}ui.restore=null}
  renderOverlay()}
 const chips=(opts,cur,key)=>`<div class="seg" role="tablist">${opts.map(([k,l])=>`<button class="${cur==k?'on':''}" data-act="set" data-k="${key}" data-v="${k}">${l}</button>`).join('')}</div>`;
 const search=(key,ph,val)=>`<input data-q="${key}" value="${esc(val)}" placeholder="${ph}" style="max-width:340px" aria-label="${ph}">`;
 
 /* ===== vistas ===== */
-const V={};
+const V={};V.reservas=()=>'<div id="rsv"></div>';
 /* ===== Menú y QR: un solo QR general + modelo, disposición y fondo del menú ===== */
 let QS=null;
 const qrSite=()=>{let b=(ui.qrBase??'').trim()||new URL('../',location.href).href;if(!/^https?:\/\//i.test(b))b='https://'+b;return b.replace(/[?#].*$/,'').replace(/\/?$/,'/')};
