@@ -53,8 +53,23 @@
   const fmtQ = (q, u) => { q = Math.round((q || 0) * 10) / 10; return u === 'g' && Math.abs(q) >= 1000 ? (q / 1000).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + ' kg' : u === 'ml' && Math.abs(q) >= 1000 ? (q / 1000).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + ' l' : NUM(q) + ' ' + u; };
   const inv = () => S.inv;
 
+  /* ---------- Supabase ----------
+   * Con transporte supabase el inventario vive en la base (existencias reales descontadas por el servidor al crear cada pedido).
+   * S.inv es solo un espejo en memoria: BBQInvLoad() lo rellena y cada cambio se envía con BBQOrders.inv*(). Modo demo: sin cambios (localStorage). */
+  const SBI = () => typeof SB !== 'undefined' && SB;
+  function sbPush(fn) { // envía el cambio al servidor y recarga el espejo; si falla, avisa y vuelve a lo que hay en la base
+    if (!SBI()) return;
+    Promise.resolve().then(fn).then(() => window.BBQInvLoad()).then(render).catch(e => { toast('No se pudo guardar en la base: ' + e.message); window.BBQInvLoad().then(render).catch(() => { }) });
+  }
+  window.BBQInvLoad = async function () {
+    if (!SBI()) return;
+    const d = await BBQOrders.invLoad(), old = S.inv || {};
+    S.inv = { v: 1, sb: true, items: d.items, moves: d.moves, recipes: d.recipes, enabled: d.enabled, target: old.target || 0.35, cover: old.cover || 7, demo: false };
+  };
+
   /* ---------- estado ---------- */
   function ensure() {
+    if (SBI()) { if (!S.inv || !S.inv.sb) S.inv = { v: 1, sb: true, items: [], moves: [], recipes: {}, enabled: false, target: 0.35, cover: 7, demo: false }; return; }
     if (S.inv && S.inv.v === 1) return;
     S.inv = { v: 1, items: SEED.map(r => ({ id: r[0], name: r[1], unit: r[2], cost: r[3], lead: r[4], pack: r[5], supplier: r[6], min: 0, base: 0, baseAt: Date.now() })), moves: [], recipes: {}, target: 0.35, cover: 7, demo: false };
     seedRecipes(); save();
@@ -110,6 +125,7 @@
   }
   function stockNow() {
     const I = inv(), o = {}, now = Date.now();
+    if (SBI()) { I.items.forEach(it => o[it.id] = it.stock); return o; } // la base ya descontó cada pedido
     I.items.forEach(it => { const c = consumption(it.baseAt, now + DAYMS)[it.id] || 0; o[it.id] = it.base + I.moves.filter(m => m.item == it.id && m.at >= it.baseAt).reduce((s, m) => s + (m.type == 'compra' ? m.qty : m.type == 'merma' ? -m.qty : m.qty), 0) - c });
     return o;
   }
@@ -160,7 +176,7 @@
     <div class="card" style="margin-top:14px"><div class="bar" style="margin-bottom:6px"><div><h3>Existencias</h3><div class="sub">El mínimo se ajusta solo según lo que vendes: te avisa cuando lo que queda alcanza para menos días de lo que tarda en llegar la compra.</div></div><span class="sp"></span>${search('iq', 'Buscar insumo', ui.iq || '')}</div>
     <div style="overflow:auto"><table class="t"><thead><tr><th>Insumo</th><th>Hay</th><th>Alcanza para</th><th>Consumo diario</th><th>Estado</th><th></th></tr></thead><tbody>${rows.filter(r => !q || r.it.name.toLowerCase().includes(q)).sort((a, b) => ['out', 'crit', 'low', 'ok'].indexOf(a.lvl) - ['out', 'crit', 'low', 'ok'].indexOf(b.lvl) || a.days - b.days).map(r => `<tr><td><b>${esc(r.it.name)}</b><div class="mut sm">${esc(r.it.supplier || '')} · llega en ${r.it.lead} d</div></td><td>${fmtQ(r.s, r.it.unit)}</td><td>${when(r.days)}</td><td class="mut">${r.f ? fmtQ(r.f, r.it.unit) : '—'}</td><td><span class="chip ${LV[r.lvl][1]}">${LV[r.lvl][0]}</span></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-act="invMove" data-t="compra" data-id="${r.it.id}">Compra</button> <button class="btn sm sec" data-act="invMove" data-t="merma" data-id="${r.it.id}">Merma</button> <button class="btn sm sec" data-act="invCount" data-id="${r.it.id}">Contar</button>${own ? ` <button class="btn sm sec" data-act="invItem" data-id="${r.it.id}">Editar</button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>
     <p class="note" style="margin-top:14px">Las existencias bajan solas con cada pedido (según la receta de cada plato) y suben con las compras. «Contar» fija lo que hay realmente: la diferencia contra lo esperado se registra como merma por diferencia de conteo.</p>
-    ${own ? `<p style="margin-top:14px"><button class="btn dng sm" data-act="invClear">Empezar inventario real (borra existencias y movimientos de ejemplo)</button>${inv().demo ? '' : ` <button class="btn sec sm" data-act="invDemoBtn">Cargar datos de ejemplo</button>`}</p>` : ''}`;
+    ${own && !SBI() ? `<p style="margin-top:14px"><button class="btn dng sm" data-act="invClear">Empezar inventario real (borra existencias y movimientos de ejemplo)</button>${inv().demo ? '' : ` <button class="btn sec sm" data-act="invDemoBtn">Cargar datos de ejemplo</button>`}</p>` : ''}`;
   }
 
   function vCompras(rows) {
@@ -222,7 +238,7 @@
       const q = num(v.q), item = itm(v.i); if (!(q > 0)) { $('#ferr').textContent = 'Escribe una cantidad'; return false }
       if (t == 'compra') { const c = num(v.c); if (!(c > 0)) { $('#ferr').textContent = 'Escribe cuánto pagaste'; return false } item.cost = c / q; inv().moves.push({ id: 'm' + Date.now(), at: Date.now(), item: item.id, type: 'compra', qty: q, total: c, note: v.n, by: user.name }); if (Array.isArray(S.expenses)) S.expenses.push({ id: 'e' + Date.now(), date: dkey(Date.now()), cat: 'Insumos', desc: 'Compra: ' + item.name + ' (' + fmtQ(q, item.unit) + ')', amount: c }) }
       else inv().moves.push({ id: 'm' + Date.now(), at: Date.now(), item: item.id, type: 'merma', qty: q, reason: v.r, note: v.n, by: user.name });
-      save(); closeOv(); render(); toast(t == 'compra' ? 'Compra registrada · costo actualizado' : 'Merma registrada'); return 1
+      save(); sbPush(() => BBQOrders.invMove(inv().moves[inv().moves.length - 1])); closeOv(); render(); toast(t == 'compra' ? 'Compra registrada · costo actualizado' : 'Merma registrada'); return 1
     }, t == 'compra' ? 'Guardar compra' : 'Guardar merma', t == 'compra' ? 'El costo por unidad del insumo se actualiza con esta compra.' : '');
   };
   ACT.invCount = d => {
@@ -230,7 +246,9 @@
     form('Contar ' + it.name, [{ k: 'q', l: 'Cuánto hay realmente (' + it.unit + ')', type: 'number' }], v => {
       const q = num(v.q); if (!(q >= 0) || v.q === '') { $('#ferr').textContent = 'Escribe la cantidad contada'; return false }
       const diff = cur - q; if (diff > 0) inv().moves.push({ id: 'm' + Date.now(), at: Date.now(), item: it.id, type: 'merma', qty: diff, reason: 'Diferencia de conteo', note: 'Esperado ' + fmtQ(cur, it.unit) + ', contado ' + fmtQ(q, it.unit), by: user.name });
-      it.base = q; it.baseAt = Date.now() + 1; save(); closeOv(); render(); toast('Conteo guardado'); return 1
+      it.base = q; it.baseAt = Date.now() + 1; save();
+      sbPush(() => (diff > 0 ? BBQOrders.invMove({ id: 'm' + Date.now(), type: 'merma', item: it.id, qty: diff, reason: 'Diferencia de conteo', note: 'Esperado ' + fmtQ(cur, it.unit) + ', contado ' + fmtQ(q, it.unit) }) : Promise.resolve()).then(() => BBQOrders.invMove({ id: 'c' + Date.now(), type: 'conteo', item: it.id, qty: q, note: 'Conteo manual' })));
+      closeOv(); render(); toast('Conteo guardado'); return 1
     }, 'Guardar conteo', 'Esperado según ventas y compras: <b>' + fmtQ(cur, it.unit) + '</b>. Si hay menos, la diferencia queda como merma.');
   };
   ACT.invItem = d => {
@@ -238,9 +256,9 @@
     form(it ? 'Editar insumo' : 'Nuevo insumo', [{ k: 'n', l: 'Nombre', v: it ? it.name : '' }, { k: 'u', l: 'Unidad', type: 'select', o: [['g', 'Gramos (g)'], ['ml', 'Mililitros (ml)'], ['und', 'Unidades']], v: it ? it.unit : 'g' }, { k: 'c', l: 'Costo por unidad (COP)', type: 'number', v: it ? it.cost : '' }, { k: 's', l: 'Proveedor', v: it ? it.supplier : '' }, { k: 'l', l: 'Días que tarda en llegar', type: 'number', v: it ? it.lead : 2 }, { k: 'p', l: 'Se compra por paquetes de', type: 'number', v: it ? it.pack : 1000 }, { k: 'm', l: 'Mínimo fijo (opcional; el automático lo calcula solo)', type: 'number', v: it ? it.min : 0 }], v => {
       if (!v.n.trim() || !(num(v.c) >= 0)) { $('#ferr').textContent = 'Nombre y costo son obligatorios'; return false }
       const o = it || { id: slug(v.n) + '-' + Date.now().toString(36), base: 0, baseAt: Date.now() }; Object.assign(o, { name: v.n.trim(), unit: v.u, cost: num(v.c), supplier: v.s.trim(), lead: Math.max(0, +v.l || 0), pack: Math.max(1, +v.p || 1), min: +v.m || 0 });
-      if (!it) inv().items.push(o); save(); closeOv(); render(); return 1
+      if (!it) inv().items.push(o); save(); sbPush(() => BBQOrders.invSaveItems([{ id: o.id, name: o.name, unit: o.unit, cost: o.cost, lead: o.lead, pack: o.pack, supplier: o.supplier, min: o.min }])); closeOv(); render(); return 1
     }, 'Guardar');
-    if (it) ui.ov.del = () => { if (confirm('¿Eliminar este insumo? Las recetas que lo usan quedarán incompletas.')) { inv().items = inv().items.filter(x => x.id != it.id); save(); closeOv(); render() } };
+    if (it) ui.ov.del = () => { if (confirm('¿Eliminar este insumo? Las recetas que lo usan quedarán incompletas.')) { inv().items = inv().items.filter(x => x.id != it.id); save(); sbPush(() => BBQOrders.invDeleteItem(it.id)); closeOv(); render() } };
   };
   ACT.invCover = () => form('Días de cobertura', [{ k: 'd', l: 'Cuántos días de venta quieres cubrir con cada compra', type: 'number', v: inv().cover }], v => { if (!(+v.d >= 1)) return false; inv().cover = Math.min(30, +v.d); save(); closeOv(); render(); return 1 }, 'Guardar');
   ACT.invTarget = () => form('Meta de costo', [{ k: 'p', l: 'Costo de insumos como % del precio (ej. 35)', type: 'number', v: Math.round(inv().target * 100) }], v => { if (!(+v.p >= 10 && +v.p <= 80)) { $('#ferr').textContent = 'Entre 10 y 80'; return false } inv().target = +v.p / 100; save(); closeOv(); render(); return 1 }, 'Guardar', 'En restaurantes de ahumados suele estar entre 30 % y 40 %. Los platos por encima de la meta salen en amarillo o rojo.');
@@ -255,7 +273,7 @@
     if (!lines.length && p.ingredients) { // sugerencia desde los ingredientes del producto
       (p.ingredients || []).forEach(g => { const nm = norm(typeof g == 'string' ? g : g.name); const it = I.items.find(x => { const a = norm(x.name); return nm && (a.includes(nm) || nm.includes(a) || a.split(' ').some(w => w.length > 3 && nm.includes(w))) }); if (it && !lines.some(l => l.item == it.id)) lines.push({ item: it.id, qty: 0 }) });
     }
-    ui.rec = { id: d.id, lines, other: r.other || 0, sizes: Object.assign({}, r.sizes) }; recOv();
+    ui.rec = { id: d.id, lines, other: r.other || 0, sizes: Object.assign({}, r.sizes), extras: JSON.parse(JSON.stringify(r.extras || {})) }; recOv();
   };
   function recOv() {
     const R = ui.rec, p = prod(R.id), sizes = (p.sizes || []).slice(1);
@@ -266,12 +284,33 @@
     <p><button class="btn sec sm" data-act="recAdd">+ Ingrediente</button></p>
     <label for="rc-o">Otros costos por porción (empaque, gas, leña)</label><input id="rc-o" data-ro type="number" value="${R.other}">
     ${sizes.map(s => `<label>Tamaño «${esc(s.label)}»: veces la receta base</label><input data-rs="${s.id}" type="number" step="any" value="${R.sizes[s.id] || ''}" placeholder="Ej. 2 = el doble">`).join('')}
+    ${(p.extras || []).length ? `<h4 style="margin:14px 0 4px">Adicionales de este plato</h4><p class="mut sm">Qué insumo gasta cada adicional (por unidad). Sin insumo, el adicional no se controla. Si el insumo se agota, el adicional deja de ofrecerse en el sitio.</p>${p.extras.map(x => { const l = (R.extras[x.id] || [])[0] || { item: '', qty: '' }; return `<div style="display:flex;gap:8px;margin:6px 0;align-items:center"><span style="flex:1">${esc(x.name)}</span><select data-rx="${esc(x.id)}" data-k="item" style="flex:1"><option value="">Sin control</option>${inv().items.map(i => `<option value="${i.id}" ${i.id == l.item ? 'selected' : ''}>${esc(i.name)} (${i.unit})</option>`).join('')}</select><input data-rx="${esc(x.id)}" data-k="qty" type="number" step="any" value="${l.qty}" style="width:90px" aria-label="Cantidad de ${esc(x.name)}"></div>` }).join('')}` : ''}
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" data-act="close">Cancelar</button><button class="btn" data-act="recSave">Guardar receta</button></div>` };
     renderOverlay();
   }
-  function recRead() { const R = ui.rec; if (!R) return; document.querySelectorAll('[data-rl]').forEach(e => R.lines[+e.dataset.rl][e.dataset.k] = e.dataset.k == 'qty' ? (e.value === '' ? 0 : num(e.value)) : e.value); const o = document.querySelector('[data-ro]'); if (o) R.other = +o.value || 0; document.querySelectorAll('[data-rs]').forEach(e => { if (+e.value > 0) R.sizes[e.dataset.rs] = +e.value; else delete R.sizes[e.dataset.rs] }) }
+  function recRead() { const R = ui.rec; if (!R) return; document.querySelectorAll('[data-rl]').forEach(e => R.lines[+e.dataset.rl][e.dataset.k] = e.dataset.k == 'qty' ? (e.value === '' ? 0 : num(e.value)) : e.value); const o = document.querySelector('[data-ro]'); if (o) R.other = +o.value || 0; document.querySelectorAll('[data-rs]').forEach(e => { if (+e.value > 0) R.sizes[e.dataset.rs] = +e.value; else delete R.sizes[e.dataset.rs] });
+    const xs = {}; document.querySelectorAll('[data-rx]').forEach(e => { const o = xs[e.dataset.rx] = xs[e.dataset.rx] || {}; o[e.dataset.k] = e.value }); R.extras = {};
+    Object.keys(xs).forEach(id => { const q = num(xs[id].qty); if (xs[id].item && q > 0) R.extras[id] = [{ item: xs[id].item, qty: q }] }) }
   ACT.recAdd = () => { recRead(); ui.rec.lines.push({ item: inv().items[0].id, qty: 0 }); recOv() };
   ACT.recDel = d => { recRead(); ui.rec.lines.splice(+d.i, 1); recOv() };
-  ACT.recSave = () => { recRead(); const R = ui.rec; const lines = R.lines.filter(l => l.qty > 0); if (!lines.length) { toast('Agrega al menos un ingrediente con cantidad'); return } inv().recipes[R.id] = { lines, other: R.other, sizes: R.sizes }; save(); ui.rec = null; closeOv(); render(); toast('Receta guardada') };
+  ACT.recSave = () => { recRead(); const R = ui.rec; const lines = R.lines.filter(l => l.qty > 0); if (!lines.length) { toast('Agrega al menos un ingrediente con cantidad'); return } inv().recipes[R.id] = { lines, other: R.other, sizes: R.sizes, extras: R.extras || {} }; save(); sbPush(() => BBQOrders.invSaveRecipe(R.id, inv().recipes[R.id])); ui.rec = null; closeOv(); render(); toast('Receta guardada') };
+  /* ---------- control de stock en la carta (solo Supabase) ---------- */
+  const V0 = V.inventario;
+  V.inventario = function () {
+    ensure(); if (!SBI()) return V0();
+    const I = inv(), own = user.role == 'owner', noRec = MENU.products.filter(p => !(I.recipes[p.id] && I.recipes[p.id].lines.length) && !(p.includes && p.includes.length) && !p.ignoreStock).length;
+    const box = `<div class="card" style="margin-bottom:14px"><div class="bar" style="margin-bottom:6px"><div><h3>Stock ligado a la carta · ${I.enabled ? '<span class="chip ok">Activado</span>' : '<span class="chip warn">Apagado</span>'}</h3>
+      <div class="sub">${I.enabled ? 'El sitio oculta lo que no se puede preparar con las existencias que hay (platos, tamaños, adicionales y combos) y no deja pedirlo.' : 'Mientras esté apagado, el sitio no cambia y nada se rechaza, pero las existencias ya se van descontando con cada pedido. Haz tu primer conteo de insumos y luego actívalo.'}</div></div><span class="sp"></span>
+      ${own ? `<button class="btn ${I.enabled ? 'sec' : ''} sm" data-act="invStockToggle">${I.enabled ? 'Apagar' : 'Activar control de stock'}</button>` : ''}</div>
+      <p class="note" style="margin:6px 0 0">Reglas: un plato sin receta no se controla; en el editor del plato puedes elegir «Ignorar stock» para que siempre se venda. Un combo gasta lo de cada una de sus piezas. ${noRec ? `Hoy hay <b>${noRec}</b> plato(s) sin receta (no se controlan).` : ''}</p>
+      ${!I.items.length && own ? `<p style="margin:10px 0 0"><button class="btn sec sm" data-act="invSeedSB">Cargar insumos y recetas base (todo en 0)</button> <span class="mut sm">Crea la lista de insumos de ejemplo y las recetas; luego cuenta cada insumo con «Contar».</span></p>` : ''}</div>`;
+    return box + V0();
+  };
+  ACT.invStockToggle = () => { const on = !inv().enabled; if (on && !confirm('Se activará el control de stock: lo que no alcance con las existencias contadas dejará de aparecer en el sitio. ¿Ya contaste tus insumos?')) return; sbPush(() => BBQOrders.invSetEnabled(on)); toast(on ? 'Activando…' : 'Apagando…') };
+  ACT.invSeedSB = () => {
+    const I = inv(), items = SEED.map(r => ({ id: r[0], name: r[1], unit: r[2], cost: r[3], lead: r[4], pack: r[5], supplier: r[6], min: 0 }));
+    sbPush(async () => { await BBQOrders.invSaveItems(items); for (const [pid, r] of Object.entries(REC)) { if (MENU.products.some(p => p.id == pid)) await BBQOrders.invSaveRecipe(pid, { lines: r[0].map(l => ({ item: l[0], qty: l[1] })), other: r[1], sizes: r[2] || {}, extras: {} }) } });
+    toast('Cargando insumos y recetas…');
+  };
   window.BBQInv = { status, marginRows, consumption, forecast, recipeCost };
 })();

@@ -287,11 +287,25 @@
   }
   function sbPack(j) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: j.user && j.user.id, email: j.user && j.user.email } }; }
   function sbRpc(name, args, authed) { return (authed ? sbToken() : Promise.resolve(null)).then(function (t) { return sbFetch('/rest/v1/rpc/' + name, { method: 'POST', body: args, token: t }); }); }
+  /* Stock: el servidor dice qué platos / tamaños / adicionales no se pueden preparar (sin cantidades ni costos).
+     Solo el sitio público lo aplica (configure({stock:true})); el panel necesita ver la carta completa para editarla. */
+  function sbStock() { return sbRpc('stock_availability', {}, false); }
+  function applyStock(menu, av) {
+    if (!av || !av.enabled) return menu;
+    var P = av.p || {}, S = av.s || {}, X = av.x || {};
+    menu.products.forEach(function (p) {
+      if (P[p.id] === false) { p.available = false; p.soldOut = 'stock'; }
+      (p.sizes || []).forEach(function (z) { if (S[p.id + ':' + z.id] === false) z.soldOut = true; });
+      if (Array.isArray(p.extras)) p.extras = p.extras.filter(function (e) { return X[p.id + ':' + e.id] !== false; });
+    });
+    return menu;
+  }
   function sbMenu(url) { // carta desde la base; si falla, usa menu.json (respaldo)
-    return Promise.all([sbFetch('/rest/v1/settings?select=key,value'), sbFetch('/rest/v1/products?select=data,position,available&order=position')]).then(function (a) {
+    return Promise.all([sbFetch('/rest/v1/settings?select=key,value'), sbFetch('/rest/v1/products?select=data,position,available&order=position'),
+      cfg.stock ? sbStock().catch(function () { return null; }) : Promise.resolve(null)]).then(function (a) {
       var m = {}; a[0].forEach(function (r) { m[r.key] = r.value; });
       m.products = a[1].map(function (r) { var p = r.data; p.available = r.available; return p; });
-      if (!m.rules || !m.products.length) throw new Error('carta vacía'); return m;
+      if (!m.rules || !m.products.length) throw new Error('carta vacía'); return applyStock(m, a[2]);
     }).catch(function () { return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }); });
   }
   /* Inicio de sesión del personal: devuelve { user, role: 'admin'|'cocina'|'caja'|'contador', name } */
@@ -338,7 +352,9 @@
   /* ---------- API pública ---------- */
   function submitOrder(draft, opts) {
     opts = opts || {};
-    if (cfg.transport === 'supabase') return sbRpc('create_order', { draft: draft }, !!sbSession());
+    if (cfg.transport === 'supabase') return sbRpc('create_order', { draft: draft }, !!sbSession()).catch(function (e) { // el trigger de stock rechaza con «stock: …»
+      if (/^stock:/.test(e.message)) return { ok: false, errors: [{ code: 'out_of_stock', message: e.message.replace(/^stock:\s*/, '') }] };
+      throw e; });
     if (cfg.transport === 'http') return http('POST', '/orders', draft);
     // demo: valida contra el menú (con overrides del admin) y guarda en localStorage
     return loadMenu().then(function (menu) {
@@ -478,6 +494,22 @@
       return Promise.all([sbFetch('/rest/v1/loyalty_settings?select=*&id=eq.1', o), sbFetch('/rest/v1/loyalty_rewards?select=*&order=cost', o),
         sbFetch('/rest/v1/loyalty_ledger?select=email,kind,points,created_at&order=id.desc&limit=5000', o)]).then(function (a) { return { config: a[0][0] || {}, rewards: a[1] || [], ledger: a[2] || [] }; }); });
   }
+  /* Inventario en Supabase (panel): insumos, recetas y movimientos. Lectura: admin/cocina/contador; escritura por funciones inv_* (RLS). */
+  function invLoad() {
+    return sbToken().then(function (t) { return Promise.all([sbFetch('/rest/v1/inventory_items?select=*&order=name', { token: t }), sbFetch('/rest/v1/recipes?select=*', { token: t }),
+      sbFetch('/rest/v1/inventory_moves?select=*&type=neq.venta&order=at.desc&limit=500', { token: t }), sbFetch('/rest/v1/settings?select=value&key=eq.stock')]); }).then(function (a) {
+      var rec = {}; a[1].forEach(function (r) { rec[r.product_id] = { lines: r.lines || [], other: +r.other || 0, sizes: r.sizes || {}, extras: r.extras || {} }; });
+      return { enabled: !!(a[3][0] && a[3][0].value && a[3][0].value.enabled), recipes: rec,
+        items: a[0].map(function (i) { return { id: i.id, name: i.name, unit: i.unit, cost: +i.cost, lead: i.lead, pack: +i.pack, supplier: i.supplier, min: +i.min_stock, stock: +i.stock }; }),
+        moves: a[2].map(function (m) { return { id: m.id, at: Date.parse(m.at), item: m.item_id, type: m.type, qty: +m.qty, total: m.total == null ? null : +m.total, reason: m.reason, note: m.note, by: m.by_name, order: m.order_id, sync: 1 }; }) };
+    });
+  }
+  function invCall(fn, args) { return sbRpc(fn, args, true).then(function (r) { if (r && r.ok === false) throw new Error(r.error === 'forbidden' ? 'Tu rol no puede hacer esto' : (r.error || 'error')); return r; }); }
+  function invSaveItems(items) { return invCall('inv_save_items', { p: items }); }
+  function invDeleteItem(id) { return invCall('inv_delete_item', { p_id: id }); }
+  function invSaveRecipe(pid, r) { return invCall('inv_save_recipe', { p_product: pid, p_lines: r.lines || [], p_other: r.other || 0, p_sizes: r.sizes || {}, p_extras: r.extras || {} }); }
+  function invMove(m) { return invCall('inv_move', { p: { id: m.id, type: m.type, item: m.item, qty: m.qty, total: m.total, reason: m.reason, note: m.note } }); }
+  function invSetEnabled(on) { return invCall('inv_set_enabled', { p_enabled: !!on }); }
   function loySaveSettings(c) { return sbToken().then(function (t) { return sbFetch('/rest/v1/loyalty_settings?id=eq.1', { method: 'PATCH', token: t, body: { enabled: !!c.enabled, pesos_per_point: c.pesosPerPoint, max_discount_pct: c.maxDiscountPct, max_discount_cop: c.maxDiscountCOP } }); }); }
   function loySaveReward(r) { return sbToken().then(function (t) { return sbFetch('/rest/v1/loyalty_rewards', { method: 'POST', token: t, headers: { Prefer: 'resolution=merge-duplicates' },
     body: { id: r.id, name: r.name, type: r.type, value: r.value, cap_cop: r.type === 'pct' ? r.capCOP : 0, cost: r.cost, min_subtotal: r.minSubtotal, active: !!r.active } }); }); }
@@ -486,6 +518,7 @@
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
+    invLoad: invLoad, invSaveItems: invSaveItems, invDeleteItem: invDeleteItem, invSaveRecipe: invSaveRecipe, invMove: invMove, invSetEnabled: invSetEnabled,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, effective: effective, offNow: offNow, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, CHANNELS: CHANNELS, channelOf: channelOf, setDispatch: setDispatch, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
