@@ -34,6 +34,13 @@ s = s.replace(old_banner, '<div id="demo"><b>DEMO</b> · datos de ejemplo, no so
 s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">', 1)
 s = s.replace('</style>', '#demo a{color:#ffd9a0;text-decoration:underline;margin:0 2px}</style>', 1)
 s = s.replace('</body>', '''<script>
+/* login laxo de la demo: acepta cualquier correo/contraseña (incluso vacíos); no valida ni guarda nada */
+renderLogin=function(){
+ var opts=S.users.filter(function(u){return u.active&&ROLES[u.role]}).map(function(u){return '<option value="'+u.id+'">'+esc(ROLES[u.role].label)+' · '+esc(u.name)+'</option>'}).join('');
+ $('#lbox').innerHTML='<div class="brand"><div class="logo big"><img src="../logo.png" alt="" width="96" height="96"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>'+
+ '<style>#dmf input{letter-spacing:normal!important;text-align:left!important;font-size:15px!important;width:100%;box-sizing:border-box}#dmf input::placeholder{letter-spacing:normal}</style><form id="dmf" class="pinbox"><label for="dme">Correo</label><input id="dme" type="text" autocomplete="off" placeholder="cualquiera, ej. demo@correo.com" autofocus><label for="dmp">Contraseña</label><input id="dmp" type="password" autocomplete="off" placeholder="cualquiera"><label for="dmr">Entrar como</label><select id="dmr">'+opts+'</select>'+
+ '<button class="btn big" type="submit" style="margin-top:14px">Entrar</button><p class="note" style="margin-top:12px">Demo abierta: puedes escribir lo que quieras (o nada) y entrar. No se valida ni se guarda ninguna contraseña, y los datos son de ejemplo, no los reales.</p></form>';
+ $('#dmf').addEventListener('submit',function(e){e.preventDefault();startApp(S.users.find(function(u){return u.id==$('#dmr').value}))})};
 document.getElementById('demo-role').onclick=function(e){e.preventDefault();sessionStorage.removeItem('bbqUser');location.hash='';location.reload()};
 document.getElementById('demo-reset').onclick=function(e){e.preventDefault();if(!confirm('Se borran los datos de prueba de este navegador y vuelve el ejemplo original. ¿Seguro?'))return;
  Object.keys(localStorage).filter(function(k){return /^bbq/i.test(k)}).forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear();location.hash='';location.reload()};
