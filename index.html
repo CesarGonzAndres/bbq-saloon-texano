@@ -233,10 +233,30 @@ body:has(#dr.open) .demo{display:none!important}
 .cmk>span:first-of-type{flex:1}label.cmk{flex-direction:row-reverse;justify-content:flex-end;gap:12px}label.cmk span{flex:1}
 .cmq{display:inline-flex;align-items:center}.cmq button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:1.1rem}.cmq button:disabled{opacity:.3}.cmq b{min-width:24px;text-align:center}
 .cmf{flex:none;display:flex;gap:12px;align-items:center;padding:12px 20px;border-top:2px solid var(--ink);background:var(--paper)}.cmf .cta{flex:1;min-height:48px}
-#promoPill{position:fixed;left:14px;bottom:14px;z-index:60;max-width:min(340px,calc(100vw - 100px));background:var(--ac,#ff6a1a);color:#1a0f07;border-radius:14px;padding:10px 14px;font-weight:700;font-size:.9rem;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.4)}#promoPill small{display:block;font-weight:500;opacity:.85}#promoPill button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#1a0f07;color:#fff;cursor:pointer}#promoPill[hidden]{display:none}#cmod .cms small.need{color:#ff9b96}#cmod .cta[disabled]{opacity:.55;cursor:not-allowed}</style><link rel="stylesheet" href="menu-themes.css"></head><body>
+#promoPill{position:fixed;left:14px;bottom:14px;z-index:60;max-width:min(340px,calc(100vw - 100px));background:var(--ac,#ff6a1a);color:#1a0f07;border-radius:14px;padding:10px 14px;font-weight:700;font-size:.9rem;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.4)}#promoPill small{display:block;font-weight:500;opacity:.85}#promoPill button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#1a0f07;color:#fff;cursor:pointer}#promoPill[hidden]{display:none}#cmod .cms small.need{color:#ff9b96}#cmod .cta[disabled]{opacity:.55;cursor:not-allowed}
+/* usabilidad: menu movil, errores por campo, confirmar pedido, tarjetas sin foto */
+.hbg{display:none;width:44px;height:44px;border:1px solid #f2e6cc66;border-radius:50%;background:none;align-items:center;justify-content:center;flex:none;padding:0}
+.hbg span,.hbg span:before,.hbg span:after{display:block;width:18px;height:2px;background:var(--cream);position:relative;transition:transform .25s,background .25s}.hbg span:before,.hbg span:after{content:'';position:absolute;left:0}.hbg span:before{top:-6px}.hbg span:after{top:6px}
+.hbg[aria-expanded=true] span{background:transparent}.hbg[aria-expanded=true] span:before{top:0;transform:rotate(45deg)}.hbg[aria-expanded=true] span:after{top:0;transform:rotate(-45deg)}
+.mnav{position:fixed;z-index:59;left:0;right:0;top:0;padding:72px 5vw 22px;background:#120d0bf7;backdrop-filter:blur(12px);border-bottom:3px solid var(--ac);display:none;flex-direction:column;box-shadow:0 20px 50px #000a}.mnav.open{display:flex}
+.mnav a{font:1.5rem var(--df);text-transform:uppercase;text-decoration:none;padding:14px 4px;border-bottom:1px solid #f2e6cc22;min-height:52px;display:flex;align-items:center}.mnav a:last-child{border-bottom:0}
+@media(max-width:820px){.hbg{display:inline-flex}}
+@media(min-width:821px){.mnav{display:none!important}}
+@media(min-width:1100px){#mbar{display:none!important}}
+.fl.bad input,.fl.bad select,.fl.bad textarea{border-color:#ff6a4d;box-shadow:0 0 0 2px #ff6a4d55}
+.chk.bad{outline:2px solid #ff6a4d;outline-offset:4px;border-radius:6px}
+.fe{color:#ffb199;font-size:.88rem;line-height:1.35;margin:6px 0 0;font-weight:600;text-transform:none;letter-spacing:0}.fe:before{content:'⚠ '}
+.pay.sel{border-color:var(--ac);background:#2a1b12;box-shadow:0 0 0 2px var(--ac) inset}.pay.sel i:after{content:'✓';position:absolute}
+.pay{position:relative}.pay .rd{width:22px;height:22px;border-radius:50%;border:2px solid #7a6a5c;flex:none}.pay.sel .rd{border-color:var(--ac);background:radial-gradient(var(--ac) 45%,transparent 50%)}
+.pays.bad .pay{border-color:#ff6a4d88}
+.df .go[data-act=confirm]{margin-top:0}
+.pc.nophoto{align-self:start}.pc.nophoto .im{display:none}.pc.nophoto .bd{padding-top:18px}.pc.nophoto h3:before{content:attr(data-e) ' ';}
+.pc.nophoto .tg2{display:inline-block;background:var(--ac);color:var(--ac2);font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:30px;align-self:flex-start}
+</style><link rel="stylesheet" href="menu-themes.css"></head><body>
 <a class="skip" href="#productos">Ir a los productos</a>
 <header class="top" id="top"><a class="logo" href="#inicio" aria-label="BBQ Smoke House, inicio"><img src="brand/rotulo.png" alt="BBQ Smoke House" width="110" height="46"></a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
-<div class="hb2"><button class="btn-o" id="acc" data-act="account" aria-label="Entrar a mi cuenta">Entrar</button><button id="fab" data-act="cart" title="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button></div></header>
+<div class="hb2"><button class="btn-o" id="acc" data-act="account" aria-label="Entrar a mi cuenta">Entrar</button><button id="fab" data-act="cart" title="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button><button class="hbg" id="hbg" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span></button></div></header>
+<nav class="mnav" id="mnav" aria-label="Menú principal"><a href="#inicio">Inicio</a><a href="#productos">Carta y pedido</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
 <main id="inicio"><div class="track" id="track"><div class="stage" id="stage">
 <section class="scene" id="hero" aria-label="Portada"><canvas id="emb1" aria-hidden="true"></canvas>
  <div class="hb" id="hb"><div class="hin"><p class="eyebrow">★ Texas BBQ · La Mesa, Cundinamarca</p>
@@ -450,7 +470,7 @@ function card(p){const meat=p.kind==='meat',cu=custom(p),sid=ps[p.id]||(ps[p.id]
  const meta=[p.portion,p.spicy?'🌶'.repeat(p.spicy):'',(p.tags||[]).includes('solo-adultos')?'Solo mayores de 18':''].filter(Boolean).join(' · ');
  const tiers=meat?'<p class="meta tiers"><b>Detal</b> '+cop(p.price)+' / '+unitUnit(p)+(p.wholesalePrice>0?'<br><b>Mayorista</b> '+cop(p.wholesalePrice)+' / '+unitUnit(p)+' desde '+fmtQ(p.wholesaleMin)+' '+unitUnit(p):'')+'</p>':'';
  const stp=stepOf(p),qLbl=meat?fmtQ(q)+' '+unitUnit(p):q;
- return '<article class="pc'+(meat?' meat':'')+'" data-id="'+p.id+'"><div class="im">'+(tag?'<span class="tg">'+tag+'</span>':'')+img+'</div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p>'+
+ return '<article class="pc'+(meat?' meat':'')+(p.photo?'':' nophoto')+'" data-id="'+p.id+'"><div class="im">'+(tag?'<span class="tg">'+tag+'</span>':'')+img+'</div><div class="bd">'+(!p.photo&&tag?'<span class="tg2">'+tag+'</span>':'')+'<h3 data-e="'+esc(p.emoji||'')+'">'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p>'+
   (p.category==='combos'?'<p class="inc"><b>Incluye:</b> '+esc(p.ingredients.join(' + '))+'</p>':'')+tiers+
   '<p class="meta">'+esc(meta)+(algTxt(p)?'<br>Contiene: '+esc(algTxt(p)):'')+'</p>'+
   (p.sizes&&!cu?'<fieldset class="szs"><legend class="sr">Tamaño de '+esc(p.name)+'</legend>'+p.sizes.map(s=>'<label><input type="radio" name="sz-'+p.id+'" value="'+s.id+'"'+(s.id===sid?' checked':'')+(s.soldOut?' disabled':'')+'><span>'+esc(s.label)+' · '+(s.soldOut?'Agotado':cop(s.price))+'</span></label>').join('')+'</fieldset>':'')+
@@ -515,7 +535,7 @@ function zoneBlock(eta){const d=dI();
  const z=zSel();return '<label class="fl">Zona de entrega<select id="fzn">'+d.active.map(x=>'<option value="'+esc(x.id)+'"'+(z&&z.id===x.id?' selected':'')+'>'+esc(x.name)+' · '+(x.fee?cop(x.fee):'gratis')+(x.minOrder!=null?' · mín. '+cop(x.minOrder):'')+'</option>').join('')+'</select></label><p class="info">🛵 Llegada aprox. '+eta[0]+'–'+eta[1]+' min.'+wa+'</p>'}
 function promoTxt(){try{const d=dI();if(!d.enabled)return 'Pedidos para recoger en el local';const a=d.active;if(!a.length)return 'Domicilio en La Mesa';const f=Math.min(...a.map(x=>x.fee));return f===0&&a.every(x=>x.fee===0)?'Domicilio gratis en '+(zonesExplicit()?'La Mesa y alrededores':'La Mesa'):f===0?'Domicilio gratis en algunas zonas':'Domicilio desde '+cop(f)}catch(e){return 'Domicilio en La Mesa'}}
 let drawerOpen=false,view='cart',lastFocus=null;const QRM=/[?&]qr=1\b/.test(location.search)||sessionStorage.getItem('bbq_qr')==='1';if(QRM)try{sessionStorage.setItem('bbq_qr','1')}catch(e){}
-const F={mode:QRM?'m':'d',table:'',zoneId:'',name:'',phone:'',addrId:'new',addr:'',barrio:'',ref:'',label:'',notes:'',save:true,err:'',zone:false,consent:false,busy:false,doneTxt:'',reward:''};let A={tab:'in',err:'',consent:false},ordN='';
+const F={mode:QRM?'m':'d',table:'',zoneId:'',name:'',phone:'',addrId:'new',addr:'',barrio:'',ref:'',label:'',notes:'',save:true,err:'',zone:false,consent:false,busy:false,doneTxt:'',reward:'',pm:'',fe:{}};let A={tab:'in',err:'',consent:false},ordN='';
 const PICON={cash:'💵',transfer:'$',nequi:'N',wompi:'W',mercadopago:'MP'};
 const PDESC={cash:'Pagas al recibir o al recoger',transfer:'Nequi, Bancolombia y otros bancos',nequi:'QR o número de celular',wompi:'PSE, tarjetas débito y crédito',mercadopago:'Tarjetas y saldo'};
 const inertEls=()=>['main','header.top','#pet','#mbar','.foot','#chat'].map(s=>document.querySelector(s)).filter(Boolean);
@@ -557,25 +577,27 @@ function drawer(){const el=$('#dr'),L=lines(),u=me();let h='',foot='';
   :'<p class="info">Recoges en Calle 4 # 1-86, frente al Condominio Altavista. <a href="https://www.google.com/maps/dir/?api=1&destination=Calle+4+%23+1-86%2C+La+Mesa%2C+Cundinamarca" target="_blank" rel="noopener" style="color:var(--gold)">Cómo llegar</a>. Atendemos de '+f12(BIZ().hours.open)+' a '+f12(BIZ().hours.close)+'.</p>')+
   '<label class="fl">Notas (opcional)<textarea id="fnt" placeholder="Ej: sin cebolla, timbre dañado">'+esc(F.notes)+'</textarea></label>'+
   '<label class="chk"><input type="checkbox" id="fc" '+(F.consent?'checked':'')+'><span>Autorizo el tratamiento de mis datos según la <a href="#privacidad" data-act="close">política de datos</a> y acepto los <a href="#terminos" data-act="close">términos</a>.</span></label><p class="er" id="er" role="alert">'+esc(F.err)+'</p>'+
-  loyCheckout()+'<div class="sec">Paga como prefieras</div><p class="small" style="margin:-4px 0 10px">No tienes que elegir antes: toca el medio que quieras y listo.</p><div class="pays">'+MENU.payments.filter(p=>p.enabled).map(p=>'<button class="pay" data-pay="'+p.id+'"'+(F.busy?' disabled':'')+'><i>'+(PICON[p.id]||'$')+'</i><span><b>'+esc(p.label)+'</b><small>'+(PDESC[p.id]||'')+(p.demo?' · demo, no se cobra':'')+'</small></span><em>'+cop(money().tot)+'</em></button>').join('')+'</div><p class="small">Maqueta de demostración: no se cobra nada y el pedido llega a un panel de prueba. Las pasarelas reales (Wompi, Mercado Pago) se conectan después.</p></div>'}
+  loyCheckout()+'<div class="sec">Paga como prefieras</div><p class="small" style="margin:-4px 0 10px">Elige cómo vas a pagar y confirma el pedido con el botón de abajo.</p><div class="pays'+(F.fe&&F.fe.pm?' bad':'')+'" id="fe-pm-box" role="radiogroup" aria-label="Medio de pago">'+MENU.payments.filter(p=>p.enabled).map(p=>'<button type="button" class="pay'+(F.pm===p.id?' sel':'')+'" role="radio" aria-checked="'+(F.pm===p.id)+'" data-pay="'+p.id+'"'+(F.busy?' disabled':'')+'><span class="rd" aria-hidden="true"></span><i>'+(PICON[p.id]||'$')+'</i><span><b>'+esc(p.label)+'</b><small>'+(PDESC[p.id]||'')+(p.demo?' · demo, no se cobra':'')+'</small></span></button>').join('')+'</div><p class="fe" id="fe-pm" role="alert"'+(F.fe&&F.fe.pm?'':' hidden')+'>'+esc(F.fe&&F.fe.pm||'')+'</p><p class="small">Aún no se cobra en línea: Wompi y Mercado Pago se conectan después. Tu pedido sí llega al local.</p></div>';
+  foot='<div class="df"><button class="go" data-act="confirm"'+(F.busy?' disabled':'')+'>'+(F.busy?'Enviando…':'Confirmar pedido · '+cop(money().tot))+'</button></div>'}
  else if(view==='done'){h=head('Pedido recibido')+'<div class="db"><div class="ok"><div style="font-size:3rem" aria-hidden="true">🤠</div><div class="big">¡Gracias!</div><p>Tu pedido <b>'+esc(ordN)+'</b> quedó registrado.</p><p>'+esc(F.doneTxt||'')+'</p><p class="small">Demostración: no se cobró nada. El pedido ya aparece en el panel de administración de prueba.</p><a class="wa" target="_blank" rel="noopener" href="'+waLink('Hola, hice el pedido '+ordN)+'">Escribir por WhatsApp</a></div></div><div class="df"><button class="go" data-act="close">Seguir mirando</button></div>'}
  else if(view==='account'){
   if(u){h=head('Mi cuenta')+'<div class="db"><div class="sec" style="margin-top:0">Perfil</div><p><b>'+esc(u.name)+'</b><br><span style="opacity:.75">'+esc(ses)+(u.phone?' · '+esc(u.phone):'')+'</span></p>'+loyAccount()+'<div class="sec">Mis direcciones</div>'+
    (u.addrs.length?u.addrs.map(a=>'<div class="ad" style="cursor:default"><span style="flex:1"><b>'+esc(a.label||'Dirección')+(a.id===u.def?'<span class="bdg">Predeterminada</span>':'')+'</b><small>'+esc(a.text)+'</small></span><span style="display:grid">'+(a.id!==u.def?'<button class="rm" style="background:none;border:0;color:var(--gold);min-height:44px;text-decoration:underline" data-defa="'+a.id+'">Hacer predeterminada</button>':'')+'<button style="background:none;border:0;opacity:.7;min-height:44px;text-decoration:underline" data-dela="'+a.id+'">Eliminar</button></span></div>').join(''):'<p class="small">Aún no tienes direcciones. La primera que guardes será la predeterminada.</p>')+
-   '<div class="sec">Agregar dirección</div><label class="fl">Nombre (Casa, Trabajo…)<input id="nl" placeholder="Casa"></label><label class="fl">Dirección<input id="nt" placeholder="Calle o carrera y número"></label><label class="fl">Barrio<input id="nb" placeholder="Barrio o conjunto"></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go2" data-act="addaddr">Guardar dirección</button><button class="go2" data-act="logout" style="margin-top:22px">Cerrar sesión</button><p class="small">Maqueta: tu cuenta se guarda solo en este navegador. Una cuenta real necesita un servidor y una base de datos.</p></div>'}
+   '<div class="sec">Agregar dirección</div><label class="fl">Nombre (Casa, Trabajo…)<input id="nl" placeholder="Casa"></label><label class="fl">Dirección<input id="nt" placeholder="Calle o carrera y número"></label><label class="fl">Barrio<input id="nb" placeholder="Barrio o conjunto"></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go2" data-act="addaddr">Guardar dirección</button><button class="go2" data-act="logout" style="margin-top:22px">Cerrar sesión</button><p class="small">'+(loySb()?'Tu cuenta y tus direcciones quedan guardadas de forma segura.':'Demo: tu cuenta se guarda solo en este navegador.')+'</p></div>'}
   else{h=head('Tu cuenta')+'<div class="db"><div class="tabs" role="tablist"><button role="tab" aria-selected="'+(A.tab==='in')+'" class="'+(A.tab==='in'?'on':'')+'" data-tab="in">Entrar</button><button role="tab" aria-selected="'+(A.tab==='up')+'" class="'+(A.tab==='up'?'on':'')+'" data-tab="up">Crear cuenta</button></div>'+
    (A.tab==='in'?'<label class="fl">Correo<input id="ae" type="email" autocomplete="email" placeholder="tu@correo.com"></label><label class="fl">Contraseña<input id="ap" type="password" autocomplete="current-password"></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go" data-act="login">Entrar</button>':
    '<label class="fl">Nombre<input id="an" autocomplete="name"></label><label class="fl">Celular<input id="aph" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></label><label class="fl">Correo<input id="ae" type="email" autocomplete="email"></label><label class="fl">Contraseña (mín. 6)<input id="ap" type="password" autocomplete="new-password"></label><label class="fl">Primera dirección en La Mesa (será la predeterminada)<input id="aa" autocomplete="street-address" placeholder="Calle o carrera, número, barrio"></label><label class="chk"><input type="checkbox" id="ac"><span>Autorizo el tratamiento de mis datos según la <a href="#privacidad" data-act="close">política de datos</a>.</span></label><p class="er" id="er" role="alert">'+esc(A.err)+'</p><button class="go" data-act="signup">Crear mi cuenta</button>')+
-   '<p class="small">Con cuenta guardas tus datos y direcciones y pagas más rápido; también puedes pedir sin cuenta. Maqueta: se guarda solo en este navegador; una cuenta real necesita servidor y base de datos.</p></div>'}}
+   '<p class="small">Con cuenta guardas tus datos y direcciones y pagas más rápido; también puedes pedir sin cuenta.'+(loySb()?'':' (Demo: se guarda solo en este navegador.)')+'</p></div>'}}
  el.innerHTML=h+foot}
 const dr=$('#dr');
-dr.addEventListener('input',e=>{const t=e.target;if(F.err){F.err='';const er=document.getElementById('er');if(er&&view==='checkout')er.textContent=''}if(t.id==='fn')F.name=t.value;else if(t.id==='fp')F.phone=t.value;else if(t.id==='fa')F.addr=t.value;else if(t.id==='fb')F.barrio=t.value;else if(t.id==='fr')F.ref=t.value;else if(t.id==='fnt')F.notes=t.value;else if(t.id==='ftb')F.table=t.value;else if(t.id==='fs')F.save=t.checked;else if(t.id==='fz')F.zone=t.checked;else if(t.id==='fc')F.consent=t.checked});
-dr.addEventListener('change',e=>{const t=e.target;if(t.name==='mode'){F.mode=t.value;drawer()}else if(t.name==='ad'){F.addrId=t.value;drawer()}else if(t.name==='reward'){F.reward=t.value;drawer()}else if(t.id==='fzn'){F.zoneId=t.value;drawer()}});
+dr.addEventListener('input',e=>{const t=e.target;if(t.id)clearFE(t.id);if(F.err){F.err='';const er=document.getElementById('er');if(er&&view==='checkout')er.textContent=''}if(t.id==='fn')F.name=t.value;else if(t.id==='fp')F.phone=t.value;else if(t.id==='fa')F.addr=t.value;else if(t.id==='fb')F.barrio=t.value;else if(t.id==='fr')F.ref=t.value;else if(t.id==='fnt')F.notes=t.value;else if(t.id==='ftb')F.table=t.value;else if(t.id==='fs')F.save=t.checked;else if(t.id==='fz')F.zone=t.checked;else if(t.id==='fc')F.consent=t.checked});
+dr.addEventListener('change',e=>{const t=e.target;if(t.id)clearFE(t.id);if(t.name==='mode'){F.mode=t.value;drawer()}else if(t.name==='ad'){F.addrId=t.value;drawer()}else if(t.name==='reward'){F.reward=t.value;drawer()}else if(t.id==='fzn'){F.zoneId=t.value;drawer()}});
 dr.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const a=b.dataset.act;
  if(b.dataset.q!==undefined){const k=b.dataset.q,d=+b.dataset.d;d===-99?setQ(k,0):addQ(k,d);return}
  if(b.dataset.up){if(reqG(PR[b.dataset.up])){closeDr();openCustom(b.dataset.up);return}addQ(b.dataset.up,1);return}
  if(b.dataset.tab){A.tab=b.dataset.tab;A.err='';drawer();return}
- if(b.dataset.pay){pay(b.dataset.pay);return}
+ if(b.dataset.pay){F.pm=b.dataset.pay;if(F.fe)delete F.fe.pm;drawer();return}
+ if(a==='confirm'){pay(F.pm||'');return}
  if(b.dataset.defa){const U=users(),u=U[ses];u.def=b.dataset.defa;F.addrId=u.def;saveUsers(U);drawer();return}
  if(b.dataset.dela){const U=users(),u=U[ses];u.addrs=u.addrs.filter(x=>x.id!==b.dataset.dela);if(u.def===b.dataset.dela)u.def=u.addrs[0]?u.addrs[0].id:null;saveUsers(U);drawer();return}
  if(a==='close')closeDr();else if(a==='more'){closeDr();location.hash='#productos'}else if(a==='checkout'){view='checkout';F.err='';prefill();drawer();$('#dr .db').scrollTop=0}else if(a==='cart'){view='cart';drawer()}
@@ -588,14 +610,20 @@ dr.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b
   view=lines().length?'checkout':'account';F.name=nm;F.phone=ph;F.consent=true;F.addrId=ad.length>=5?id:'new';drawer()}
  else if(a==='addaddr'){const l=$('#nl').value.trim(),t=$('#nt').value.trim(),br=$('#nb').value.trim();if(t.length<5){A.err='Escribe la dirección completa.';drawer();return}const U=users(),u=U[ses],id='a'+Date.now();u.addrs.push({id,label:l||'Dirección',text:t+(br?', '+br:''),line:t,barrio:br,ref:''});if(!u.def)u.def=id;saveUsers(U);A.err='';drawer()}});
 const normPh=p=>window.BBQOrders?BBQOrders.normPhone(p):(/^3\d{9}$/.test(String(p).replace(/\D/g,''))?String(p).replace(/\D/g,''):null);
-async function pay(k){if(F.busy)return;const L=lines(),u=me(),os=openState();const nm=F.name.trim(),ph=normPh(F.phone),del=F.mode==='d',dine=F.mode==='m',tb=F.table.trim();let ad=null,er='';
- if(!L.length)er='Agrega al menos un producto.';else if(nm.length<2)er='Escribe tu nombre.';else if(!ph)er='Escribe un celular colombiano de 10 dígitos que empiece por 3 (ej. 300 123 4567).';else if(dine&&!tb)er='Escribe el nombre o número de tu mesa.';
- if(!er&&del&&!dI().enabled)er='Por ahora no tenemos domicilios. Elige Recoger o escríbenos por WhatsApp.';if(!er&&del&&zonesExplicit()&&!zSel())er='Elige una zona de entrega.';if(!er){const mn=minNow(),sb=money().sub;if(sb<mn)er='El pedido mínimo'+(del?' para domicilio':'')+' es '+cop(mn)+'. Te faltan '+cop(mn-sb)+'.'}
- if(!er&&del){if(u&&F.addrId!=='new'){const x=u.addrs.find(a=>a.id===F.addrId);ad=x?{line:x.line||x.text,neighborhood:x.barrio||'',reference:x.ref||'',text:x.text}:null}
-  else{const line=F.addr.trim(),bar=F.barrio.trim();if(line.length<5)er='Escribe la dirección de entrega.';else if(bar.length<3)er='Escribe el barrio.';else if(!zonesExplicit()&&!F.zone)er='Confirma que la dirección está en La Mesa. Si no, escríbenos por WhatsApp.';else ad={line,neighborhood:bar,reference:F.ref.trim(),text:line+', '+bar+(F.ref.trim()?' ('+F.ref.trim()+')':'')}}
-  if(!er&&!ad)er='Elige o escribe la dirección de entrega.'}
- if(!er&&!F.consent)er='Debes autorizar el tratamiento de tus datos para hacer el pedido.';
- if(er){F.err=er;drawer();const e=$('#er');e&&e.scrollIntoView({block:'center'});return}
+async function pay(k){if(F.busy)return;const L=lines(),u=me(),os=openState();const nm=F.name.trim(),ph=normPh(F.phone),del=F.mode==='d',dine=F.mode==='m',tb=F.table.trim();let ad=null,er='';const fe={};
+ if(!L.length)er='Agrega al menos un producto.';
+ if(nm.length<2)fe.fn='Escribe tu nombre.';
+ if(!ph)fe.fp='Escribe un celular colombiano de 10 dígitos que empiece por 3 (ej. 300 123 4567).';
+ if(dine&&!tb)fe.ftb='Escribe el nombre o número de tu mesa.';
+ if(!er&&del&&!dI().enabled)er='Por ahora no tenemos domicilios. Elige Recoger o escríbenos por WhatsApp.';
+ if(!er&&del&&zonesExplicit()&&!zSel())fe.fzn='Elige una zona de entrega.';
+ if(!er){const mn=minNow(),sb=money().sub;if(sb<mn)er='El pedido mínimo'+(del?' para domicilio':'')+' es '+cop(mn)+'. Te faltan '+cop(mn-sb)+'.'}
+ if(del&&!er){if(u&&F.addrId!=='new'){const x=u.addrs.find(a=>a.id===F.addrId);ad=x?{line:x.line||x.text,neighborhood:x.barrio||'',reference:x.ref||'',text:x.text}:null;if(!ad)er='Elige o escribe la dirección de entrega.'}
+  else{const line=F.addr.trim(),bar=F.barrio.trim();if(line.length<5)fe.fa='Escribe la dirección de entrega.';if(bar.length<3)fe.fb='Escribe el barrio.';if(!zonesExplicit()&&!F.zone)fe.fz='Confirma que la dirección está en La Mesa. Si no, escríbenos por WhatsApp.';if(!fe.fa&&!fe.fb)ad={line,neighborhood:bar,reference:F.ref.trim(),text:line+', '+bar+(F.ref.trim()?' ('+F.ref.trim()+')':'')}}}
+ if(!F.consent)fe.fc='Debes autorizar el tratamiento de tus datos para hacer el pedido.';
+ if(!k)fe.pm='Elige un medio de pago.';
+ F.fe=fe;
+ if(er||Object.keys(fe).length){F.err=er;drawer();showFE();return}
  if(window.BBQOrders&&BBQOrders.config.transport==='supabase'){ // la disponibilidad pudo cambiar mientras armaba el pedido: se vuelve a consultar antes de enviar
   F.busy=true;drawer();try{MENU=await BBQOrders.loadMenu('menu.json');menuChanged()}catch(x){}F.busy=false;
   const L2=lines(),tt=a=>a.reduce((n,l)=>n+lt(l),0);
@@ -604,13 +632,31 @@ async function pay(k){if(F.busy)return;const L=lines(),u=me(),os=openState();con
  F.busy=true;F.err='';drawer();let r;
  try{r=window.BBQOrders?await BBQOrders.submitOrder(draft):{ok:false,errors:[{message:'No se pudo cargar el sistema de pedidos.'}]}}catch(x){r={ok:false,errors:[{message:'No pudimos enviar el pedido. Intenta otra vez o escríbenos por WhatsApp.'}]}}
  F.busy=false;
- if(!r.ok){F.err=(r.errors||[]).map(x=>x.message).join(' · ')||'No pudimos enviar el pedido.';drawer();const e=$('#er');e&&e.scrollIntoView({block:'center'});return}
+ if(!r.ok){F.err=(r.errors||[]).map(x=>x.message).join(' · ')||'No pudimos enviar el pedido.';drawer();showFE();return}
  F.lm='';if(F.reward&&u&&loySb()&&r.order){try{await BBQOrders.applyReward(r.order.id,F.reward)}catch(x){F.lm='No pudimos aplicar tu premio ('+x.message+'); no se descontaron puntos. '}loySync()}
  if(u&&del&&F.addrId==='new'&&F.save){const U=users(),x=U[ses],id='a'+Date.now();x.addrs.push({id,label:'Dirección',text:ad.text,line:ad.line,barrio:ad.neighborhood,ref:ad.reference});if(!x.def)x.def=id;saveUsers(U)}
  const pm=(MENU.payments.find(p=>p.id===k)||{}).label||k;ordN=r.order.id;
  F.doneTxt=(dine?'Lo llevamos a tu mesa: '+tb+'. ':del?'Lo llevamos a '+ad.text+'. ':'Lo recoges en Calle 4 # 1-86. ')+(os.open?'':'Como estamos cerrados, lo preparamos cuando abramos. ')+(F.lm||'')+'Te escribimos al '+ph+' para confirmar. Medio de pago: '+pm+'.';
- Object.keys(cart).forEach(i=>cart[i]=0);F.reward='';F.err='';F.notes='';view='done';refresh()}
+ Object.keys(cart).forEach(i=>cart[i]=0);F.reward='';F.err='';F.notes='';F.pm='';F.fe={};view='done';refresh()}
 
+
+const FE_ORDER=['fn','fp','ftb','fzn','fa','fb','fz','fc','pm'];
+function showFE(){const f=F.fe||{};let first=null;
+ FE_ORDER.forEach(id=>{const m=f[id];if(!m)return;
+  if(id==='pm'){const box=document.getElementById('fe-pm-box');if(!first)first=box;return}
+  const inp=document.getElementById(id);if(!inp)return;const w=inp.closest('.fl,.chk')||inp.parentNode;w.classList.add('bad');inp.setAttribute('aria-invalid','true');
+  const p=document.createElement('p');p.className='fe';p.id='fe-'+id;p.setAttribute('role','alert');p.textContent=m;w.insertAdjacentElement('afterend',p);inp.setAttribute('aria-describedby',p.id);if(!first)first=inp});
+ const e=document.getElementById('er');if(!first&&e&&F.err)first=e;
+ if(first){first.scrollIntoView({block:'center',behavior:'smooth'});if(first.focus&&first.tagName!=='DIV')setTimeout(()=>first.focus({preventScroll:true}),350)}}
+function clearFE(id){if(!F.fe||!F.fe[id])return;delete F.fe[id];const p=document.getElementById('fe-'+id);p&&p.remove();const i=document.getElementById(id);if(i){i.removeAttribute('aria-invalid');const w=i.closest('.fl,.chk');w&&w.classList.remove('bad')}}
+
+/* menu movil */
+(function(){const b=document.getElementById('hbg'),n=document.getElementById('mnav');if(!b||!n)return;
+ const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+ b.addEventListener('click',()=>set(!n.classList.contains('open')));
+ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ addEventListener('resize',()=>{if(innerWidth>820)set(false)})})();
 $('#sh').onclick=closeDr;addEventListener('keydown',e=>{if(e.key==='Escape'){if(drawerOpen)closeDr();else if(!$('#chat').hidden)closeChat()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.closest('#dr')){const a=b.dataset.act;if(a==='cart')openDr('cart');else if(a==='account')openDr('account')}
  const ad=e.target.closest('[data-add]');if(ad&&reqG(PR[ad.dataset.add])){openCustom(ad.dataset.add,ad);return}if(ad){addQ(keyOf(ad.dataset.add,defSize(PR[ad.dataset.add])),1);bump();const o=ad.textContent;ad.textContent='Agregado ✓';setTimeout(()=>ad.textContent=o,1200)}});
