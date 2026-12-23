@@ -252,10 +252,28 @@ body:has(#dr.open) .demo{display:none!important}
 .df .go[data-act=confirm]{margin-top:0}
 .pc.nophoto{align-self:start}.pc.nophoto .im{display:none}.pc.nophoto .bd{padding-top:18px}.pc.nophoto h3:before{content:attr(data-e) ' ';}
 .pc.nophoto .tg2{display:inline-block;background:var(--ac);color:var(--ac2);font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:30px;align-self:flex-start}
+
+/* usabilidad 2: resumen modal, atajos de cantidad, 1 columna movil, bienvenida QR */
+.cmsm{padding:8px 20px 0;font-size:.85rem;line-height:1.4;color:var(--gold);background:#0d0805}.cmsm:empty{display:none}
+.kgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.kgs button{min-height:36px;border:2px solid var(--ink);border-radius:30px;background:none;padding:0 12px;font-weight:700;font-size:.82rem;color:var(--ink)}.kgs button:hover{background:var(--ink);color:var(--cream)}
+.kgs .wh{flex-basis:100%;font-size:.82rem;font-weight:600;color:#8a2b0a}.kgs .wh.ok{color:#1f6b2a}
+@media(max-width:560px){
+ .pg4{grid-template-columns:1fr;gap:18px}
+ .pc img,.pc .ph{aspect-ratio:16/10}.pc .ph{font-size:3.4rem}
+ .pc h3{font-size:1.25rem}.pc p{font-size:.9rem;-webkit-line-clamp:4}
+ .pc .pp{flex-direction:row;align-items:baseline;justify-content:space-between}.pc .pp span{display:block}
+ .pc .ar{flex-direction:row;align-items:center}.pc .cta{width:auto;flex:1;font-size:.95rem}
+}
+#qrw{position:fixed;inset:0;z-index:120;background:#120d0bf2;backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px}#qrw[hidden]{display:none}
+#qrw .bx{max-width:420px;width:100%;text-align:center}#qrw img{height:96px;width:auto;margin:0 auto 14px;display:block}
+#qrw h2{font:clamp(1.8rem,7vw,2.6rem)/1 var(--df);text-transform:uppercase;margin-bottom:10px}#qrw p{opacity:.85;line-height:1.5;margin-bottom:22px}
+#qrw .cta,#qrw .pill{width:100%;margin-top:10px}
+.mesapill{display:none;background:var(--gold);color:var(--ink);border-radius:30px;padding:6px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}.qrm .mesapill{display:inline-block}
+.mesapill{flex:none}@media(max-width:560px){.mesapill{font-size:0;padding:0;width:34px;height:34px;display:none;place-items:center}.qrm .mesapill{display:grid}.mesapill:before{content:'🍽️';font-size:1rem}.hb2{gap:6px}.btn-o{padding:0 10px}}.qrb button{background:none;border:0;color:inherit;text-decoration:underline;padding:10px 4px;font-weight:600}
 </style><link rel="stylesheet" href="menu-themes.css"></head><body>
 <a class="skip" href="#productos">Ir a los productos</a>
 <header class="top" id="top"><a class="logo" href="#inicio" aria-label="BBQ Smoke House, inicio"><img src="brand/rotulo.png" alt="BBQ Smoke House" width="110" height="46"></a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
-<div class="hb2"><button class="btn-o" id="acc" data-act="account" aria-label="Entrar a mi cuenta">Entrar</button><button id="fab" data-act="cart" title="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button><button class="hbg" id="hbg" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span></button></div></header>
+<div class="hb2"><span class="mesapill" title="Pedido en el local">🍽️ En el local</span><button class="btn-o" id="acc" data-act="account" aria-label="Entrar a mi cuenta">Entrar</button><button id="fab" data-act="cart" title="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button><button class="hbg" id="hbg" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span></button></div></header>
 <nav class="mnav" id="mnav" aria-label="Menú principal"><a href="#inicio">Inicio</a><a href="#productos">Carta y pedido</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
 <main id="inicio"><div class="track" id="track"><div class="stage" id="stage">
 <section class="scene" id="hero" aria-label="Portada"><canvas id="emb1" aria-hidden="true"></canvas>
@@ -272,7 +290,7 @@ body:has(#dr.open) .demo{display:none!important}
 <div id="fxb"></div><div id="blade"></div><div id="ring"></div>
 <div class="prog" id="prg" aria-hidden="true"><i id="pg"></i></div><div class="dots" id="dots" role="group" aria-label="Elegir producto"></div>
 </div></div>
-<section id="productos" aria-labelledby="ph2"><p class="qrb" id="qrb" role="status" hidden>🍽️ <b>Estás en el local.</b> Mira la carta o arma tu pedido: al pagar solo escribes el nombre o número de tu mesa.</p><p class="eyebrow" style="margin-bottom:14px">★ La carta del rancho ★</p><h2 id="ph2">Arma tu pedido</h2><p class="sub" id="psub">Combos, ahumados, acompañantes y bebidas. Domicilio gratis en La Mesa. Precios de referencia.</p>
+<section id="productos" aria-labelledby="ph2"><p class="qrb" id="qrb" role="status" hidden>🍽️ <b>Estás en el local.</b> Mira la carta o arma tu pedido: al pagar solo escribes el nombre o número de tu mesa. <button type="button" id="qrx">No estoy en el local</button></p><p class="eyebrow" style="margin-bottom:14px">★ La carta del rancho ★</p><h2 id="ph2">Arma tu pedido</h2><p class="sub" id="psub">Combos, ahumados, acompañantes y bebidas. Domicilio gratis en La Mesa. Precios de referencia.</p>
 <nav class="cats" id="cats" aria-label="Categorías del menú"></nav>
 <div class="pl"><div id="pg4"></div><aside class="mini" id="mini" aria-label="Resumen de tu pedido"></aside></div>
 <p class="note">Los precios y porciones son de referencia para esta maqueta y cambiarán al publicar el sitio.</p></section>
@@ -464,6 +482,8 @@ const saving=p=>p.includes?p.includes.reduce((a,c)=>{const x=PR[c.productId];ret
 const custom=p=>p.kind!=='meat'&&((p.removable||[]).length||(p.extras||[]).length||(p.groups||[]).length);
 const unitUnit=p=>p.unit||'kg';
 function meatPrices(p,q){const t=meatTier(p,q);return {tier:t,price:t==='mayor'?p.wholesalePrice:p.price}}
+const qShort=p=>{const m=p.wholesaleMin,u=p.unit==='und',a=u?[6,12,m]:[1,5,m];return a.filter((v,i)=>v<=m&&a.indexOf(v)===i)};
+const whTxt=(p,q)=>q>=p.wholesaleMin?'✓ Precio mayorista aplicado (ahorras '+cop(Math.round((p.price-p.wholesalePrice)*q))+')':'Te faltan '+fmtQ(p.wholesaleMin-q)+' '+unitUnit(p)+' para el precio mayorista (ahorras '+cop(p.price-p.wholesalePrice)+' por '+unitUnit(p)+')';
 function card(p){const meat=p.kind==='meat',cu=custom(p),sid=ps[p.id]||(ps[p.id]=defSize(p)),q=pq[p.id]||(pq[p.id]=meat?(p.unit==='und'?(p.step||1):1):1),price=meat?meatPrices(p,q).price:priceOf(p,sid),inc=qtyOf(keyOf(p.id,sid)),sv=saving(p);
  const img=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" width="800" height="600">':'<div class="ph" aria-hidden="true">'+p.emoji+'</div>';
  const tag=meat?(p.smoked?'🔥 Ahumada':'❄ Sin ahumar')+' · al vacío':p.category==='combos'?'★ Combo'+(sv>0?' · ahorras '+cop(sv):''):(p.tags||[]).includes('mas-vendido')?'★ Más vendido':'';
@@ -474,17 +494,18 @@ function card(p){const meat=p.kind==='meat',cu=custom(p),sid=ps[p.id]||(ps[p.id]
   (p.category==='combos'?'<p class="inc"><b>Incluye:</b> '+esc(p.ingredients.join(' + '))+'</p>':'')+tiers+
   '<p class="meta">'+esc(meta)+(algTxt(p)?'<br>Contiene: '+esc(algTxt(p)):'')+'</p>'+
   (p.sizes&&!cu?'<fieldset class="szs"><legend class="sr">Tamaño de '+esc(p.name)+'</legend>'+p.sizes.map(s=>'<label><input type="radio" name="sz-'+p.id+'" value="'+s.id+'"'+(s.id===sid?' checked':'')+(s.soldOut?' disabled':'')+'><span>'+esc(s.label)+' · '+(s.soldOut?'Agotado':cop(s.price))+'</span></label>').join('')+'</fieldset>':'')+
-  (cu?'<div class="pp"><b>'+(p.sizes?'Desde ':'')+cop(p.sizes?p.sizes[0].price:p.price)+'</b><span>Quita ingredientes, elige opciones o agrega extras</span></div><div class="ar"><button class="cta" data-custom="'+p.id+'">Personalizar y agregar</button></div>'
+  (meat&&p.wholesalePrice>0?'<div class="kgs">'+qShort(p).map(v=>'<button type="button" data-setq="'+p.id+'" data-v="'+v+'">'+fmtQ(v)+' '+unitUnit(p)+'</button>').join('')+'<span class="wh'+(q>=p.wholesaleMin?' ok':'')+'" data-wh aria-live="polite">'+whTxt(p,q)+'</span></div>':'')+(cu?'<div class="pp"><b>'+(p.sizes?'Desde ':'')+cop(p.sizes?p.sizes[0].price:p.price)+'</b><span>Quita ingredientes, elige opciones o agrega extras</span></div><div class="ar"><button class="cta" data-custom="'+p.id+'">Personalizar y agregar</button></div>'
    :'<div class="pp"><b>'+cop(price)+(meat?' / '+unitUnit(p):'')+'</b><span>'+(meat?'Precio '+(meatPrices(p,q).tier==='mayor'?'mayorista':'detal'):inc?'En tu pedido: '+inc:'Precio de referencia')+'</span></div><div class="ar"><span class="stp"><button aria-label="Quitar uno de '+esc(p.name)+'" data-pq="'+p.id+'" data-d="-'+stp+'">−</button><b aria-live="polite" data-qv>'+qLbl+'</b><button aria-label="Sumar uno de '+esc(p.name)+'" data-pq="'+p.id+'" data-d="'+stp+'">+</button></span><button class="cta" data-addq="'+p.id+'">Agregar · '+cop(Math.round(price*q))+'</button></div>')+'</div></article>'}
 function grid(){const cats=MENU.categories.slice().sort((a,b)=>a.order-b.order);let nav='',h='';
  cats.forEach(c=>{const L=MENU.products.filter(p=>p.category===c.id&&isAv(p));if(!L.length)return;nav+='<a href="#cat-'+c.id+'">'+esc(c.name)+'</a>';
   h+='<div class="cat'+(c.id==='carnes'?' meats':'')+'" id="cat-'+c.id+'"><h3 class="ct">'+esc(c.name)+(c.id==='combos'?'<small>Más comida por menos plata</small>':'')+'</h3>'+(c.id==='carnes'?'<p class="meats-note">Para llevar a casa o a tu negocio: carnes empacadas al vacío, ahumadas o sin ahumar, por kilo o por unidad. Precio mayorista automático desde la cantidad indicada en cada producto.</p>':'')+'<div class="pg4">'+L.map(card).join('')+'</div></div>'});
  $('#cats').innerHTML=nav;$('#pg4').innerHTML=h}
 function updCard(card){const id=card.dataset.id,p=PR[id];if(!p||card.querySelector('[data-custom]'))return;const q=pq[id],meat=p.kind==='meat',mp=meat?meatPrices(p,q):null,price=meat?mp.price:priceOf(p,ps[id]);
- card.querySelector('[data-qv]').textContent=meat?fmtQ(q)+' '+unitUnit(p):q;card.querySelector('[data-addq]').textContent='Agregar · '+cop(Math.round(price*q));
+ {const w=card.querySelector('[data-wh]');if(w){w.textContent=whTxt(p,q);w.classList.toggle('ok',q>=p.wholesaleMin)}}card.querySelector('[data-qv]').textContent=meat?fmtQ(q)+' '+unitUnit(p):q;card.querySelector('[data-addq]').textContent='Agregar · '+cop(Math.round(price*q));
  card.querySelector('.pp b').textContent=cop(price)+(meat?' / '+unitUnit(p):'');const i=qtyOf(keyOf(id,ps[id]));card.querySelector('.pp span').textContent=meat?'Precio '+(mp.tier==='mayor'?'mayorista':'detal'):i?'En tu pedido: '+i:'Precio de referencia'}
 $('#pg4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.custom){openCustom(b.dataset.custom,b);return}
+ if(b.dataset.setq){const id=b.dataset.setq,p=PR[id];pq[id]=cl(+b.dataset.v,stepOf(p),MAXQ(p));updCard(b.closest('.pc'));return}
  if(b.dataset.pq!==undefined){const id=b.dataset.pq,p=PR[id],st=stepOf(p);pq[id]=cl(Math.round((pq[id]+ +b.dataset.d)*1000)/1000,st,MAXQ(p));updCard(b.closest('.pc'))}
  else if(b.dataset.addq!==undefined){const id=b.dataset.addq;addQ(keyOf(id,ps[id]),pq[id]);pq[id]=PR[id].kind==='meat'?(PR[id].unit==='und'?(PR[id].step||1):1):1;grid();const nb=document.querySelector('[data-addq="'+id+'"]');nb&&nb.focus();bump()}});
 $('#pg4').addEventListener('change',e=>{const t=e.target;if(t.name&&t.name.startsWith('sz-')){const c=t.closest('.pc');ps[c.dataset.id]=t.value;updCard(c)}});
@@ -497,12 +518,17 @@ const gCount=g=>g.options.reduce((n,o)=>n+((CM.x[o.eid]|0)>0?1:0),0),cmMiss=p=>(
 function grpHTML(p){return (p.groups||[]).map(g=>{const n=gCount(g),one=g.max==1,rule=(g.min>0?'Obligatorio':'Opcional')+' · '+(one?'elige 1':g.min==g.max?'elige '+g.max:g.min>0?'elige de '+g.min+' a '+g.max:'hasta '+g.max);
  return '<div class="cms" id="cmg-'+esc(g.id)+'">'+esc(g.name)+' <small class="'+(g.min>0&&n<g.min?'need':'')+'">'+rule+'</small></div><div class="cml">'+(one&&!g.min?'<label class="cmk"><input type="radio" name="cmg-'+esc(g.id)+'" data-cmg="'+esc(g.id)+'" value=""'+(n?'':' checked')+'><span>Ninguna</span></label>':'')+
   g.options.map(o=>{const on=(CM.x[o.eid]|0)>0,dis=!one&&!on&&n>=g.max;return '<label class="cmk"><input type="'+(one?'radio':'checkbox')+'" name="cmg-'+esc(g.id)+'" data-cmg="'+esc(g.id)+'" value="'+esc(o.eid)+'"'+(on?' checked':'')+(dis?' disabled':'')+'><span>'+esc(o.name)+(o.price>0?'<small>+ '+cop(o.price)+'</small>':'')+'</span></label>'}).join('')+'</div>'}).join('')}
+function cmSum(p){const a=[];if(p.sizes){const z=p.sizes.find(x=>x.id===CM.sid);z&&a.push(z.label.replace(/\s*\(.*\)/,''))}
+ (CM.r||[]).forEach(n=>a.push('sin '+n.toLowerCase()));
+ (p.groups||[]).forEach(g=>g.options.forEach(o=>{if((CM.x[o.eid]|0)>0)a.push(o.name)}));
+ plainEx(p).forEach(e=>{const n=CM.x[e.id]|0;if(n>0)a.push((n>1?n+' × ':'+ ')+e.name.toLowerCase())});
+ return a.length?'Tu pedido: '+esc(a.join(' · ')):''}
 function cmHTML(){const p=PR[CM.id],img=p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<div class="ph" aria-hidden="true">'+p.emoji+'</div>',L=cmLine(),rem=p.removable||[],fixed=(p.ingredients||[]).filter(n=>!rem.includes(n));
  return '<div class="cmb" role="dialog" aria-modal="true" aria-labelledby="cmt"><button class="cmx" data-cm="close" aria-label="Cerrar">✕</button><div class="cmi">'+img+'</div><div class="cmc"><h3 id="cmt">'+esc(p.name)+'</h3><p class="cmd">'+esc(p.description)+'</p>'+
   (p.sizes?'<div class="cms">Tamaño</div><fieldset class="szs"><legend class="sr">Tamaño</legend>'+p.sizes.map(s=>'<label><input type="radio" name="cmsz" value="'+s.id+'"'+(s.id===CM.sid?' checked':'')+(s.soldOut?' disabled':'')+'><span>'+esc(s.label)+' · '+(s.soldOut?'Agotado':cop(s.price))+'</span></label>').join('')+'</fieldset>':'')+
   (rem.length||fixed.length?'<div class="cms">Ingredientes'+(rem.length?' <small>desmarca lo que no quieras</small>':'')+'</div><div class="cml">'+rem.map(n=>'<label class="cmk"><input type="checkbox" data-cmr="'+esc(n)+'"'+(CM.r.includes(n)?'':' checked')+'><span>'+esc(n)+'</span></label>').join('')+fixed.map(n=>'<div class="cmk fx"><span>'+esc(n)+'</span><small>incluido</small></div>').join('')+'</div>':'')+
   grpHTML(p)+(plainEx(p).length?'<div class="cms">Adicionales <small>con costo</small></div><div class="cml">'+plainEx(p).map(e=>{const n=CM.x[e.id]||0;return '<div class="cmk ex"><span>'+esc(e.name)+'<small>+ '+cop(e.price)+'</small></span><span class="cmq"><button data-cmx="'+esc(e.id)+'" data-d="-1" aria-label="Quitar '+esc(e.name)+'"'+(n?'':' disabled')+'>−</button><b>'+n+'</b><button data-cmx="'+esc(e.id)+'" data-d="1" aria-label="Agregar '+esc(e.name)+'"'+(n>=(e.max||5)?' disabled':'')+'>+</button></span></div>'}).join('')+'</div>':'')+
-  '</div><div class="cmf"><span class="stp"><button data-cm="dec" aria-label="Menos">−</button><b aria-live="polite">'+CM.q+'</b><button data-cm="inc" aria-label="Más">+</button></span>'+(cmMiss(p).length?'<button class="cta" data-cm="add" disabled>Elige: '+esc(cmMiss(p)[0].name)+'</button>':'<button class="cta" data-cm="add">Agregar · '+cop(L.total)+'</button>')+'</div></div>'}
+  '</div><div class="cmsm" aria-live="polite">'+cmSum(p)+'</div><div class="cmf"><span class="stp"><button data-cm="dec" aria-label="Menos">−</button><b aria-live="polite">'+CM.q+'</b><button data-cm="inc" aria-label="Más">+</button></span>'+(cmMiss(p).length?'<button class="cta" data-cm="add" disabled>Elige: '+esc(cmMiss(p)[0].name)+'</button>':'<button class="cta" data-cm="add">Agregar · '+cop(L.total)+'</button>')+'</div></div>'}
 function cmPaint(){const m=$('#cmod');m.innerHTML=cmHTML();const f=m.querySelector('[data-cm="add"]');if(CM.focus){const e=m.querySelector(CM.focus);e&&e.focus();CM.focus=null}else if(f&&!CM.ready){CM.ready=1;m.querySelector('.cmx').focus()}}
 function openCustom(id,from){const p=PR[id];if(!p)return;cmFocus=from||document.activeElement;CM={id,sid:ps[id]||defSize(p),q:1,r:[],x:{}};let m=$('#cmod');if(!m){m=document.createElement('div');m.id='cmod';m.className='cmo';document.body.appendChild(m);
  m.addEventListener('click',e=>{if(e.target===m){closeCustom();return}const b=e.target.closest('[data-cm],[data-cmx]');if(!b)return;
@@ -734,7 +760,13 @@ function promoPill(){let el=document.getElementById('promoPill');const L=window.
 function applyStyle(){if(window.BBQOrders&&BBQOrders.applyMenuStyle){const el=document.getElementById('productos');if(el)BBQOrders.applyMenuStyle(el,BBQOrders.getMenuStyle(MENU))}}
 function menuChanged(){applyStyle();promoPill();indexMenu();document.querySelectorAll('[data-pp]').forEach(e=>{const p=PR[e.dataset.pp];if(p)e.textContent=(p.sizes?'Desde ':'')+cop(p.price)});
  document.querySelectorAll('#scenes [data-add]').forEach(b=>{const p=PR[b.dataset.add];b.disabled=!isAv(p);if(!isAv(p))b.textContent='Agotado'});grid();refresh();paintState()}
-if(QRM){const b=document.getElementById('qrb');if(b)b.hidden=false}
+if(QRM){const b=document.getElementById('qrb');if(b)b.hidden=false;document.documentElement.classList.add('qrm');
+ const x=document.getElementById('qrx');x&&x.addEventListener('click',()=>{try{sessionStorage.removeItem('bbq_qr');sessionStorage.removeItem('bbq_qrw')}catch(e){}location.href=location.pathname});
+ if(!sessionStorage.getItem('bbq_qrw')){const w=document.createElement('div');w.id='qrw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','qrwt');
+  w.innerHTML='<div class="bx"><img src="brand/rotulo.png" alt="BBQ Smoke House"><h2 id="qrwt">¡Bienvenido al rancho!</h2><p>Estás en el local. ¿Qué quieres hacer?</p><a class="pill" href="#productos" data-w="menu">👀 Solo ver la carta</a><button class="cta" data-w="order">🍽️ Pedir desde mi mesa</button></div>';
+  document.body.appendChild(w);const done=()=>{try{sessionStorage.setItem('bbq_qrw','1')}catch(e){}w.remove()};
+  w.addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;done();if(t.dataset.w==='order'){location.hash='#productos'}});
+  const f=w.querySelector('.cta');f&&f.focus()}}
 if(window.BBQOrders){const C=window.BBQ_CONFIG||{};BBQOrders.configure(Object.assign({transport:'demo',menuUrl:'menu.json',stock:true},C));const rl=()=>BBQOrders.loadMenu('menu.json').then(m=>{MENU=BBQOrders.effective?BBQOrders.effective(m):m;menuChanged()}).catch(()=>{});rl();try{BBQOrders.subscribe(rl,60000)}catch(e){}}
 window.__bbq={goU,holdStart,startOf,TOTAL,get U(){return U}};
 
