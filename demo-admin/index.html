@@ -843,7 +843,7 @@ window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender
 /* ===== arranque ===== */
 document.addEventListener('DOMContentLoaded',function(){if(SB){BBQOrders.whoAmI().then(w=>w?startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true}):renderLogin()).catch(()=>renderLogin());return}
  const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()});
-</script><script src="../admin/inventario.js"></script><script src="../admin/qrcode.js"></script><script src="../admin/satisfaccion-plus.js"></script><script src="../admin/caja-turnos.js"></script><script src="../admin/reportes.js"></script><script>
+</script><script src="../admin/inventario.js"></script><script src="../admin/qrcode.js"></script><script src="../admin/satisfaccion-plus.js"></script><script src="../admin/caja-turnos.js"></script><script src="../admin/reportes.js"></script><script src="../admin/despacho.js"></script><script>
 /* login laxo de la demo: acepta cualquier correo/contraseña (incluso vacíos); no valida ni guarda nada */
 renderLogin=function(){
  var opts=S.users.filter(function(u){return u.active&&ROLES[u.role]}).map(function(u){return '<option value="'+u.id+'">'+esc(ROLES[u.role].label)+' · '+esc(u.name)+'</option>'}).join('');
@@ -854,4 +854,26 @@ renderLogin=function(){
 document.getElementById('demo-role').onclick=function(e){e.preventDefault();sessionStorage.removeItem('bbqUser');location.hash='';location.reload()};
 document.getElementById('demo-reset').onclick=function(e){e.preventDefault();if(!confirm('Se borran los datos de prueba de este navegador y vuelve el ejemplo original. ¿Seguro?'))return;
  Object.keys(localStorage).filter(function(k){return /^bbq/i.test(k)}).forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear();location.hash='';location.reload()};
+</script><script>
+/* semilla de la cola de despacho: pedidos en distintas etapas con tiempos de espera distintos */
+(async function(){
+ var KO='bbq_orders_v1';try{if(JSON.parse(localStorage.getItem(KO)||'[]').length)return}catch(e){}
+ var mk=function(n,ph,items,ft){return BBQOrders.submitOrder({source:'web',customer:{name:n,phone:ph},items:items.map(function(i){return{productId:i[0],qty:i[1]}}),fulfillment:ft,payment:{method:'cash'}})};
+ var dl=function(l,b){return{type:'delivery',address:{line:l,neighborhood:b,city:'La Mesa'}}},pk={type:'pickup'};
+ var rows=[['Marta Rojas','3105550101',[['combo-rancho',1]],dl('Cra 20 # 5-30','Centro'),'enroute',31],
+  ['Julián Pardo','3105550102',[['burger',2],['chorizo',1]],dl('Calle 8 # 12-45','San Rafael'),'waiting',24],
+  ['Camila Torres','3105550103',[['ribs',1]],pk,'waiting',13],
+  ['Andrés Gómez','3105550104',[['combo-burger',2]],dl('Cra 14 # 3-18','Altavista'),'waiting',4],
+  ['Laura Vega','3105550105',[['pulled',1],['chorizo',2]],dl('Calle 4 # 9-60','Centro'),'cook',9],
+  ['Diego Ramírez','3105550106',[['tabla',1]],pk,'new',1]];
+ var ids=[];
+ for(var i=0;i<rows.length;i++){var r=rows[i],res=await mk(r[0],r[1],r[2],r[3]);if(!res||!res.ok)continue;var id=res.order.id;ids.push([id,r]);
+  if(r[4]!='new'){await BBQOrders.updateStatus(id,'preparing','');if(r[4]!='cook')await BBQOrders.updateStatus(id,'ready','')}
+  if(r[4]=='enroute')await BBQOrders.setDispatch(id,'enroute')}
+ var all=JSON.parse(localStorage.getItem(KO)||'[]'),now=Date.now();
+ ids.forEach(function(x){var o=all.find(function(q){return q.id==x[0]}),m=x[1][5]*6e4;if(!o)return;o.createdAt=new Date(now-m-8*6e4).toISOString();
+  if(o.dispatch){o.dispatch.readyAt=new Date(now-m).toISOString();if(o.dispatch.stateAt)o.dispatch.stateAt=new Date(now-3*6e4).toISOString()}
+  (o.history||[]).forEach(function(h){if(h.status=='ready')h.at=new Date(now-m).toISOString()})});
+ localStorage.setItem(KO,JSON.stringify(all));
+})();
 </script></body></html>

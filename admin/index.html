@@ -843,4 +843,4 @@ window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender
 /* ===== arranque ===== */
 (function(){if(SB){BBQOrders.whoAmI().then(w=>w?startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true}):renderLogin()).catch(()=>renderLogin());return}
  const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()})();
-</script><script src="inventario.js"></script><script src="qrcode.js"></script><script src="satisfaccion-plus.js"></script><script src="caja-turnos.js"></script><script src="reportes.js"></script></body></html>
+</script><script src="inventario.js"></script><script src="qrcode.js"></script><script src="satisfaccion-plus.js"></script><script src="caja-turnos.js"></script><script src="reportes.js"></script><script src="despacho.js"></script></body></html>

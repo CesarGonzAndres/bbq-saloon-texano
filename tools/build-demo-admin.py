@@ -15,7 +15,7 @@ def must(old, new, count=1):
 # 1) sin config.js: transporte demo fijo, sin clave
 must('<script src="../config.js"></script>', '<script>window.BBQ_CONFIG={transport:"demo"};</script>')
 # 2) scripts hermanos de admin/ -> ../admin/
-s = re.sub(r'<script src="((?:qrcode|inventario|satisfaccion-plus|caja-turnos|reportes)\.js)"></script>', r'<script src="../admin/\1"></script>', s)
+s = re.sub(r'<script src="((?:qrcode|inventario|satisfaccion-plus|caja-turnos|reportes|despacho)\.js)"></script>', r'<script src="../admin/\1"></script>', s)
 # 3) nunca supabase
 must("const SB=!!(window.BBQ_CONFIG&&window.BBQ_CONFIG.transport=='supabase')&&!/[?&]demo=1/.test(location.search);", "const SB=false;")
 # 4) elegir rol entra directo, sin PIN
@@ -45,6 +45,30 @@ document.getElementById('demo-role').onclick=function(e){e.preventDefault();sess
 document.getElementById('demo-reset').onclick=function(e){e.preventDefault();if(!confirm('Se borran los datos de prueba de este navegador y vuelve el ejemplo original. ¿Seguro?'))return;
  Object.keys(localStorage).filter(function(k){return /^bbq/i.test(k)}).forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear();location.hash='';location.reload()};
 </script></body>''')
+# 7) pedidos de ejemplo en la cola de despacho (solo demo; se vuelven a crear al reiniciar datos)
+s = s.replace('</body>', '''<script>
+/* semilla de la cola de despacho: pedidos en distintas etapas con tiempos de espera distintos */
+(async function(){
+ var KO='bbq_orders_v1';try{if(JSON.parse(localStorage.getItem(KO)||'[]').length)return}catch(e){}
+ var mk=function(n,ph,items,ft){return BBQOrders.submitOrder({source:'web',customer:{name:n,phone:ph},items:items.map(function(i){return{productId:i[0],qty:i[1]}}),fulfillment:ft,payment:{method:'cash'}})};
+ var dl=function(l,b){return{type:'delivery',address:{line:l,neighborhood:b,city:'La Mesa'}}},pk={type:'pickup'};
+ var rows=[['Marta Rojas','3105550101',[['combo-rancho',1]],dl('Cra 20 # 5-30','Centro'),'enroute',31],
+  ['Julián Pardo','3105550102',[['burger',2],['chorizo',1]],dl('Calle 8 # 12-45','San Rafael'),'waiting',24],
+  ['Camila Torres','3105550103',[['ribs',1]],pk,'waiting',13],
+  ['Andrés Gómez','3105550104',[['combo-burger',2]],dl('Cra 14 # 3-18','Altavista'),'waiting',4],
+  ['Laura Vega','3105550105',[['pulled',1],['chorizo',2]],dl('Calle 4 # 9-60','Centro'),'cook',9],
+  ['Diego Ramírez','3105550106',[['tabla',1]],pk,'new',1]];
+ var ids=[];
+ for(var i=0;i<rows.length;i++){var r=rows[i],res=await mk(r[0],r[1],r[2],r[3]);if(!res||!res.ok)continue;var id=res.order.id;ids.push([id,r]);
+  if(r[4]!='new'){await BBQOrders.updateStatus(id,'preparing','');if(r[4]!='cook')await BBQOrders.updateStatus(id,'ready','')}
+  if(r[4]=='enroute')await BBQOrders.setDispatch(id,'enroute')}
+ var all=JSON.parse(localStorage.getItem(KO)||'[]'),now=Date.now();
+ ids.forEach(function(x){var o=all.find(function(q){return q.id==x[0]}),m=x[1][5]*6e4;if(!o)return;o.createdAt=new Date(now-m-8*6e4).toISOString();
+  if(o.dispatch){o.dispatch.readyAt=new Date(now-m).toISOString();if(o.dispatch.stateAt)o.dispatch.stateAt=new Date(now-3*6e4).toISOString()}
+  (o.history||[]).forEach(function(h){if(h.status=='ready')h.at=new Date(now-m).toISOString()})});
+ localStorage.setItem(KO,JSON.stringify(all));
+})();
+</script></body>''', 1)
 assert 'supabase.co' not in s and 'sb_publishable' not in s
 (root / 'demo-admin/index.html').write_text(s, encoding='utf-8')
 print('ok', len(s))

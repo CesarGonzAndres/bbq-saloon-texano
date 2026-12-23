@@ -21,9 +21,13 @@
   else root.BBQOrders = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', KEY_PROMOS = 'bbq_promos_v1', KEY_DLV = 'bbq_delivery_v1', CHAN = 'bbq-orders';
+  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', KEY_PROMOS = 'bbq_promos_v1', KEY_DLV = 'bbq_delivery_v1', CHAN = 'bbq-orders', KEY_DSP = 'bbq_dispatch_turn_v1';
   var Promos = (typeof BBQPromos !== 'undefined' && BBQPromos) || (function () { try { return typeof require === 'function' ? require('./promos.js') : null; } catch (e) { return null; } })(); // promociones programadas (promos.js)
   var STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
+  // Canales de origen del pedido. 'rappi', 'didi', 'ifood' y 'otro' son PUNTO DE EXTENSIÓN: aún no hay integración
+  // (ver docs/cola-despacho.md). Un pedido de plataforma llevaría channel + external:{platform, ref} y entraría a la misma cola.
+  var CHANNELS = { web: 'Web', whatsapp: 'WhatsApp', manual: 'Mostrador', rappi: 'Rappi', didi: 'DiDi Food', ifood: 'iFood', otro: 'Otra plataforma' };
+  function channelOf(o) { return (o && (o.channel || o.source)) || 'web'; }
   var STATUS_ES = { new: 'Nuevo', preparing: 'En el ahumador', ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado' };
   var cfg = { transport: 'demo', endpoint: '', adminToken: '', menuUrl: 'menu.json', supabaseUrl: '', supabaseKey: '' };
   var hasLS = function () { try { return typeof localStorage !== 'undefined' && localStorage; } catch (e) { return false; } };
@@ -332,7 +336,23 @@
     if (cfg.transport === 'supabase') return sbRpc('patch_order', { p_id: id, p_status: status, p_note: note || null }, true);
     if (cfg.transport === 'http') return http('PATCH', '/orders/' + encodeURIComponent(id), { status: status, note: note });
     var all = readLocal(), o = all.filter(function (x) { return x.id === id; })[0]; if (!o) return Promise.resolve({ ok: false });
-    var at = new Date().toISOString(); o.status = status; o.updatedAt = at; o.history.push({ at: at, status: status, note: note || '' });
+    var at = new Date().toISOString(), was = o.status; o.status = status; o.updatedAt = at; o.history.push({ at: at, status: status, note: note || '' });
+    if (status === 'ready' && was !== 'ready' && o.fulfillment && (o.fulfillment.type === 'delivery' || o.fulfillment.type === 'pickup')) { // misma regla que el trigger de Supabase
+      var day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), n;
+      if (o.dispatch && o.dispatch.date === day && o.dispatch.turn != null) n = o.dispatch.turn;
+      else { var c = null; try { c = JSON.parse(localStorage.getItem(KEY_DSP) || 'null'); } catch (e) {} if (!c || c.date !== day) c = { date: day, last: 0 }; c.last++; localStorage.setItem(KEY_DSP, JSON.stringify(c)); n = c.last; }
+      o.dispatch = { turn: n, date: day, readyAt: at, state: 'waiting' };
+      o.history.push({ at: at, status: 'ready', note: 'Turno ' + n + ' en la cola de despacho' });
+    }
+    writeLocal(all); return Promise.resolve({ ok: true, order: o });
+  }
+  function setDispatch(id, state) { // admin: waiting | enroute (domicilio) | notified (recoger)
+    if (['waiting', 'enroute', 'notified'].indexOf(state) < 0) return Promise.reject(new Error('estado de despacho inválido'));
+    if (cfg.transport === 'supabase') return sbRpc('dispatch_step', { p_id: id, p_state: state }, true);
+    if (cfg.transport === 'http') return http('PATCH', '/orders/' + encodeURIComponent(id), { dispatch: { state: state } });
+    var all = readLocal(), o = all.filter(function (x) { return x.id === id; })[0]; if (!o || o.status !== 'ready' || !o.dispatch) return Promise.resolve({ ok: false, error: 'not_in_queue' });
+    var at = new Date().toISOString(); o.dispatch.state = state; o.dispatch.stateAt = at; o.updatedAt = at;
+    o.history.push({ at: at, status: 'ready', note: state === 'enroute' ? 'Salió a reparto (en camino)' : state === 'notified' ? 'Cliente avisado para recoger' : 'Vuelve a la cola de despacho' });
     writeLocal(all); return Promise.resolve({ ok: true, order: o });
   }
   function patchOrder(id, patch) { // admin: payment.status, etc.
@@ -446,6 +466,6 @@
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
-    STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg,
+    STATUSES: STATUSES, STATUS_ES: STATUS_ES, CHANNELS: CHANNELS, channelOf: channelOf, setDispatch: setDispatch, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
 });
