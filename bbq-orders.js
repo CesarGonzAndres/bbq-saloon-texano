@@ -318,6 +318,7 @@
     // demo: valida contra el menú (con overrides del admin) y guarda en localStorage
     return loadMenu().then(function (menu) {
       var r = priceOrder(menu, draft, { enforceHours: !!opts.enforceHours }); if (!r.ok) return r;
+      if (draft.loyalty && draft.loyalty.rewardId) { if (typeof BBQLoyalty === 'undefined') return { ok: false, errors: [{ code: 'loyalty', message: 'Los premios no están disponibles' }] }; var lr = BBQLoyalty.applyToOrder(r.order, draft.loyalty.rewardId); if (!lr.ok) return { ok: false, errors: [{ code: 'loyalty', message: lr.error }] }; }
       var all = readLocal(); all.push(r.order); writeLocal(all); return r;
     });
   }
@@ -408,8 +409,33 @@
     return style;
   }
 
+  /* ---------- cuenta de cliente (Supabase Auth) + puntos ---------- */
+  var KEY_SBC = 'bbq_sb_customer_v1', memCust = null;
+  function cSession() { try { return JSON.parse((hasLS() ? localStorage.getItem(KEY_SBC) : null) || 'null') || memCust; } catch (e) { return memCust; } }
+  function cSave(x) { memCust = x; if (hasLS()) { if (x) localStorage.setItem(KEY_SBC, JSON.stringify(x)); else localStorage.removeItem(KEY_SBC); } }
+  function cToken() {
+    var x = cSession(); if (!x) return Promise.resolve(null);
+    if (x.expires_at * 1000 > Date.now() + 30e3) return Promise.resolve(x.access_token);
+    return sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: x.refresh_token } })
+      .then(function (j) { cSave(sbPack(j)); return j.access_token; }, function () { cSave(null); return null; });
+  }
+  function custSignUp(email, password, meta) { // devuelve {session:bool, needsConfirm:bool}
+    return sbFetch('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: meta || {} } }).then(function (j) {
+      if (j && j.access_token) { cSave(sbPack(j)); return { session: true, needsConfirm: false }; }
+      return { session: false, needsConfirm: true };
+    });
+  }
+  function custSignIn(email, password) {
+    return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } }).then(function (j) { cSave(sbPack(j)); return cSession().user; });
+  }
+  function custSignOut() { cSave(null); return Promise.resolve(); }
+  function custUser() { var x = cSession(); return x && x.user && x.user.email ? { id: x.user.id, email: x.user.email.toLowerCase() } : null; }
+  function myLoyalty() { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/my_loyalty', { method: 'POST', body: {}, token: t }); }); }
+  function applyReward(orderId, rewardId) { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/apply_reward', { method: 'POST', body: { p_order_id: orderId, p_reward_id: rewardId }, token: t }); }); }
+
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
+    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, applyReward: applyReward,
+    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
 });
