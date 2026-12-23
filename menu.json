@@ -102,6 +102,11 @@
    "id": "extras",
    "name": "Adicionales",
    "order": 5
+  },
+  {
+   "id": "carnes",
+   "name": "Carnes al vacío · mayor y detal",
+   "order": 6
   }
  ],
  "products": [
@@ -143,6 +148,37 @@
      "label": "Doble (360 g)",
      "price": 38000
     }
+   ],
+   "removable": [
+    "Queso cheddar",
+    "Salsa BBQ",
+    "Pepinillos"
+   ],
+   "extras": [
+    {
+     "id": "queso",
+     "name": "Queso cheddar extra",
+     "price": 3000,
+     "max": 5
+    },
+    {
+     "id": "tocineta",
+     "name": "Tocineta ahumada",
+     "price": 4000,
+     "max": 5
+    },
+    {
+     "id": "carne",
+     "name": "Carne extra (90 g)",
+     "price": 8000,
+     "max": 5
+    },
+    {
+     "id": "salsa",
+     "name": "Salsa BBQ extra",
+     "price": 2000,
+     "max": 5
+    }
    ]
   },
   {
@@ -166,7 +202,24 @@
    "emoji": "🌭",
    "available": true,
    "featured": false,
-   "tags": []
+   "tags": [],
+   "removable": [
+    "Chimichurri"
+   ],
+   "extras": [
+    {
+     "id": "arepa",
+     "name": "Arepa extra",
+     "price": 2500,
+     "max": 5
+    },
+    {
+     "id": "chimi",
+     "name": "Chimichurri extra",
+     "price": 2000,
+     "max": 5
+    }
+   ]
   },
   {
    "id": "pulled",
@@ -192,7 +245,31 @@
    "emoji": "🥩",
    "available": true,
    "featured": false,
-   "tags": []
+   "tags": [],
+   "removable": [
+    "Coleslaw",
+    "Salsa BBQ"
+   ],
+   "extras": [
+    {
+     "id": "coleslaw",
+     "name": "Coleslaw extra",
+     "price": 3000,
+     "max": 5
+    },
+    {
+     "id": "salsa",
+     "name": "Salsa BBQ extra",
+     "price": 2000,
+     "max": 5
+    },
+    {
+     "id": "queso",
+     "name": "Queso cheddar",
+     "price": 3000,
+     "max": 5
+    }
+   ]
   },
   {
    "id": "ribs",
@@ -223,6 +300,21 @@
      "id": "completa",
      "label": "Tira completa (~900 g)",
      "price": 82000
+    }
+   ],
+   "removable": [],
+   "extras": [
+    {
+     "id": "salsa",
+     "name": "Glaseado BBQ extra",
+     "price": 2000,
+     "max": 5
+    },
+    {
+     "id": "papas",
+     "name": "Papas criollas",
+     "price": 9000,
+     "max": 5
     }
    ]
   },
@@ -292,7 +384,25 @@
    "emoji": "🌭",
    "available": true,
    "featured": false,
-   "tags": []
+   "tags": [],
+   "removable": [
+    "Cebolla crispy",
+    "Salsas"
+   ],
+   "extras": [
+    {
+     "id": "tocineta",
+     "name": "Tocineta ahumada",
+     "price": 4000,
+     "max": 5
+    },
+    {
+     "id": "queso",
+     "name": "Queso cheddar",
+     "price": 3000,
+     "max": 5
+    }
+   ]
   },
   {
    "id": "tabla",
@@ -317,7 +427,22 @@
    "emoji": "🍽️",
    "available": true,
    "featured": true,
-   "tags": []
+   "tags": [],
+   "removable": [],
+   "extras": [
+    {
+     "id": "papas",
+     "name": "Papas criollas extra",
+     "price": 9000,
+     "max": 5
+    },
+    {
+     "id": "salsa",
+     "name": "Salsas extra",
+     "price": 2000,
+     "max": 5
+    }
+   ]
   },
   {
    "id": "combo-rancho",
@@ -715,6 +840,181 @@
    "available": true,
    "featured": false,
    "tags": []
+  },
+  {
+   "id": "costilla-ahumada-vacio",
+   "name": "Costilla de cerdo ahumada",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Costilla ahumada en leña 6 h y empacada al vacío. Lista para calentar.",
+   "price": 48000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 42000,
+   "wholesaleMin": 10,
+   "smoked": true,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": "ribs.jpg",
+   "emoji": "🍖",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "ahumada"
+   ]
+  },
+  {
+   "id": "brisket-ahumado-vacio",
+   "name": "Brisket ahumado",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Pecho de res ahumado 12 h, empacado al vacío en porciones.",
+   "price": 68000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 60000,
+   "wholesaleMin": 10,
+   "smoked": true,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "ahumada"
+   ]
+  },
+  {
+   "id": "pulled-ahumado-vacio",
+   "name": "Cerdo deshebrado ahumado (pulled)",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Cerdo ahumado y deshebrado, empacado al vacío. Rinde para sándwiches y tacos.",
+   "price": 52000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 46000,
+   "wholesaleMin": 10,
+   "smoked": true,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "ahumada"
+   ]
+  },
+  {
+   "id": "chorizo-ahumado-vacio",
+   "name": "Chorizo artesanal ahumado",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Chorizo de la casa ahumado en leña, empacado al vacío por unidad.",
+   "price": 6500,
+   "unit": "und",
+   "step": 1,
+   "wholesalePrice": 5500,
+   "wholesaleMin": 24,
+   "smoked": true,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por unidad · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🌭",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "ahumada"
+   ]
+  },
+  {
+   "id": "costilla-cruda-vacio",
+   "name": "Costilla de cerdo cruda",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Costilla fresca sin ahumar, empacada al vacío. Para tu parrilla.",
+   "price": 26000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 22500,
+   "wholesaleMin": 10,
+   "smoked": false,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍖",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "sin-ahumar"
+   ]
+  },
+  {
+   "id": "lomo-cerdo-vacio",
+   "name": "Lomo de cerdo crudo",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Lomo de cerdo fresco sin ahumar, empacado al vacío.",
+   "price": 24000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 21000,
+   "wholesaleMin": 10,
+   "smoked": false,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🥩",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "sin-ahumar"
+   ]
+  },
+  {
+   "id": "pechuga-vacio",
+   "name": "Pechuga de pollo cruda",
+   "category": "carnes",
+   "kind": "meat",
+   "description": "Pechuga fresca sin ahumar, empacada al vacío.",
+   "price": 18000,
+   "unit": "kg",
+   "step": 0.5,
+   "wholesalePrice": 15500,
+   "wholesaleMin": 10,
+   "smoked": false,
+   "vacuum": true,
+   "ingredients": [],
+   "allergens": [],
+   "portion": "Por kilo · empacado al vacío",
+   "spicy": 0,
+   "photo": null,
+   "emoji": "🍗",
+   "available": true,
+   "featured": false,
+   "tags": [
+    "sin-ahumar"
+   ]
   }
  ],
  "meta": {
