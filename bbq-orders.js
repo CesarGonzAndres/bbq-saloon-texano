@@ -35,7 +35,23 @@
   function configure(o) { for (var k in o) cfg[k] = o[k]; return cfg; }
 
   /* ---------- menú ---------- */
-  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes', 'removable', 'extras', 'kind', 'unit', 'step', 'wholesalePrice', 'wholesaleMin', 'smoked', 'vacuum', 'suggest'];
+  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes', 'removable', 'extras', 'kind', 'unit', 'step', 'wholesalePrice', 'wholesaleMin', 'smoked', 'vacuum', 'suggest', 'groups', 'soldOutUntil', 'schedule'];
+  /* Disponibilidad temporal (hora de Colombia, UTC-5): agotado hasta una fecha y horario por producto.
+     offNow devuelve null si se puede pedir ahora, o un texto con el motivo. Solo el sitio del cliente lo aplica (effective);
+     el panel muestra siempre el estado real. */
+  function offNow(p, now) {
+    now = now || Date.now();
+    if (+p.soldOutUntil > now) return 'Agotado hasta mañana';
+    var sc = p.schedule; if (!sc || !sc.from || !sc.to) return null;
+    var d = new Date(now - 5 * 36e5), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    var mm = function (t) { var a = String(t).split(':'); return (+a[0]) * 60 + (+a[1] || 0); }, f = mm(sc.from), t = mm(sc.to);
+    var days = Array.isArray(sc.days) ? sc.days : [];
+    var inDay = function (dd) { return !days.length || days.indexOf(dd) >= 0; };
+    var ok = f <= t ? (inDay(day) && m >= f && m < t) : ((inDay(day) && m >= f) || (inDay((day + 6) % 7) && m < t));
+    return ok ? null : 'Disponible de ' + sc.from + ' a ' + sc.to;
+  }
+  function effective(menu) { (menu.products || []).forEach(function (p) { var w = offNow(p); if (w && p.available !== false) { p.available = false; p.offNote = w; } }); return menu; }
+
   function readOvr() { try { return JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); } catch (e) { return {}; } }
   /* Ediciones de la carta hechas desde el panel (solo demo, mismo origen). Cada entrada: parche de campos,
      { deleted:true } para ocultar un producto de menu.json, o { _new:true, ...campos } para un producto nuevo. */
@@ -164,7 +180,7 @@
         price = s.price; sizeId = s.id; if (s !== p.sizes[0]) label += ' · ' + s.label;
       }
       var comp = (p.includes || []).filter(function (c) { return byId[c.productId] && !byId[c.productId].available; });
-      if (!p.available || comp.length) return E('unavailable', p.name + ' está agotado', 'items.' + i);
+      if (!p.available || comp.length || offNow(p)) return E('unavailable', p.name + ' está agotado' + (offNow(p) && p.available ? ' por ahora (' + offNow(p).toLowerCase() + ')' : ''), 'items.' + i);
       // personalización: ingredientes que se quitan y extras con precio (los define el admin en el producto)
       var removed = [], extras = [], extrasTotal = 0, bad = false;
       (Array.isArray(it.removed) ? it.removed : []).forEach(function (n) { n = String(n); if ((p.removable || []).indexOf(n) < 0) { bad = true; return E('bad_removed', 'No se puede quitar «' + n + '» de ' + p.name, 'items.' + i); } if (removed.indexOf(n) < 0) removed.push(n); });
@@ -172,6 +188,11 @@
         var d = (p.extras || []).filter(function (e) { return e.id === (x && x.id); })[0], n = Math.floor(+(x && x.qty));
         if (!d || !(n >= 1 && n <= (d.max || 5))) { bad = true; return E('bad_extra', 'Adicional inválido para ' + p.name, 'items.' + i); }
         extras.push({ id: d.id, name: d.name, qty: n, unitPrice: d.price }); extrasTotal += d.price * n;
+      });
+      (p.groups || []).forEach(function (g) {
+        if (bad) return;
+        var n = extras.filter(function (x) { return (p.extras || []).filter(function (e) { return e.id === x.id && e.g === g.id; }).length; }).length;
+        if (n < (g.min || 0) || n > (g.max || 99)) { bad = true; return E('bad_group', 'En ' + p.name + ' elige ' + ((g.min || 0) === (g.max || 99) ? g.min : 'entre ' + (g.min || 0) + ' y ' + g.max) + ' opción(es) de «' + g.name + '»', 'items.' + i); }
       });
       if (bad) return;
       var unitPrice = price + extrasTotal, lineTotal = Math.round(unitPrice * qty);
@@ -465,7 +486,7 @@
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
-    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
+    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, effective: effective, offNow: offNow, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, CHANNELS: CHANNELS, channelOf: channelOf, setDispatch: setDispatch, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
 });
