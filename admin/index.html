@@ -16,7 +16,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 .lbox{width:min(760px,100%)}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .logo{width:56px;height:56px;flex:none;display:block}.logo img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 8px #000a)}
-.brand b{font:400 18px/1.1 "Alfa Slab One",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;display:block}.brand span{color:var(--mut);font-size:13px}
+.logo.big{width:96px;height:96px}.logo.wide{width:150px;height:auto}.brand.side{margin-bottom:4px}.ops{display:block;color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}.brand b{font:400 18px/1.1 "Alfa Slab One",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;display:block}.brand span{color:var(--mut);font-size:13px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .rc{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;transition:.15s}
 .rc:hover{border-color:var(--ac);transform:translateY(-2px)}
@@ -281,7 +281,7 @@ const waLink=(ph,t)=>`https://wa.me/57${String(ph).replace(/\D/g,'').slice(-10)}
 
 /* ===== login ===== */
 function renderLoginSB(err){
- $('#lbox').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo big"><img src="../logo.png" alt="" width="96" height="96"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
  <form id="sbf" class="pinbox"><label for="sbe">Correo</label><input id="sbe" type="email" autocomplete="username" required autofocus><label for="sbp">Contraseña</label><input id="sbp" type="password" autocomplete="current-password" required>
  <div class="err" id="perr" role="alert">${esc(err||'')}</div><button class="btn big" type="submit">Entrar</button><p class="note" style="margin-top:12px">Acceso solo para el personal. Cada cuenta tiene su rol y la base de datos hace cumplir los permisos.</p></form>`;
  $('#sbf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
@@ -290,7 +290,7 @@ function renderLoginSB(err){
 function renderLogin(sel,err){
  if(SB)return renderLoginSB(err);
  const act=S.users.filter(u=>u.active);
- $('#lbox').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo big"><img src="../logo.png" alt="" width="96" height="96"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
  (sel?`<div class="pinbox"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${avatar(sel.name,44)}<div><b>${esc(sel.name)}</b><div class="mut sm">${ROLES[sel.role].label}</div></div></div>
   <label for="pin">PIN de acceso</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" autofocus data-uid="${sel.id}"><div class="err" id="perr">${err||''}</div>
   <button class="btn big" data-act="login" data-id="${sel.id}">Entrar</button><p class="sm mut" style="text-align:center;margin:12px 0 0"><a href="#" data-act="relogin" style="color:var(--mut)">← Cambiar de usuario</a></p><p class="note" style="margin-top:12px">PINs de la demo: Admin 1234 · Cocina 2222 · Caja 3333 · Contador 4444</p></div>`
@@ -308,7 +308,7 @@ function newCount(){return LIVE.filter(o=>o.status=='new').length}
 function renderChrome(){
  const r=ROLES[user.role],groups={};r.tabs.forEach(t=>(groups[TABS[t][2]]=groups[TABS[t][2]]||[]).push(t));
  const bd=t=>t=='pedidos'||t=='cocina'?(newCount()?`<span class="bdg">${newCount()}</span>`:''):t=='despacho'?(LIVE.filter(o=>o.status=='ready').length?`<span class="bdg">${LIVE.filter(o=>o.status=='ready').length}</span>`:''):'';
- $('#side').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b style="font-size:16px">BBQ Smoke House</b><span>Centro de operaciones</span></div></div>`+
+ $('#side').innerHTML=`<div class="brand side"><div class="logo wide"><img src="../brand/rotulo.png" alt="BBQ Smoke House" width="150" height="63"></div></div><span class="ops">Centro de operaciones</span>`+
   Object.entries(groups).map(([g,ts])=>`<div class="grp">${g}</div>`+ts.map(t=>`<button class="nv ${ui.tab==t?'on':''}" data-act="tab" data-t="${t}" aria-label="${TABS[t][0]}">${ico(TABS[t][1])}<span>${TABS[t][0]}</span>${bd(t)}</button>`).join('')).join('')+
   `<div class="me">${avatar(user.name)}<div style="min-width:0"><b>${esc(user.name)}</b><span>${r.label}</span></div><button class="btn sec sm" style="margin-left:auto" data-act="logout">Salir</button></div>`;
  const open=MENU&&MENU.business&&MENU.business.hours?BBQOrders.isOpen(MENU):true;

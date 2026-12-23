@@ -12,8 +12,9 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 /* header */
 .top{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 4vw;color:var(--cream);transition:background .3s,backdrop-filter .3s}
 .top{background:linear-gradient(#120d0bcc,#120d0b00)}.top.solid{background:#120d0bee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
-.logo{display:block;text-decoration:none;line-height:0;margin:-4px 0 -14px}.logo img{height:60px;width:60px;display:block;filter:drop-shadow(0 4px 10px #000a);transition:transform .35s}.logo:hover img{transform:rotate(-4deg) scale(1.06)}
-.top.solid .logo img{height:54px;width:54px}
+.logo{display:block;flex:none;text-decoration:none;line-height:0}.logo img{height:46px;width:auto;display:block;filter:drop-shadow(0 3px 8px #000a);transition:transform .35s,height .3s}.logo:hover img{transform:rotate(-2deg) scale(1.05)}
+.top.solid .logo img{height:40px}
+@media(max-width:700px){.logo img{height:38px}.top.solid .logo img{height:34px}}
 .nv{display:flex;gap:24px;margin-left:auto}.nv a{text-decoration:none;font-size:.9rem;font-weight:600;padding:12px 4px;position:relative}
 .nv a:after{content:'';position:absolute;left:4px;right:4px;bottom:6px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .3s}.nv a:hover:after{transform:scaleX(1)}
 .hb2{display:flex;gap:10px;align-items:center}
@@ -105,7 +106,7 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 #sh{position:fixed;inset:0;background:#000a;z-index:88;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#sh.on{opacity:1;visibility:visible;transition:opacity .4s}
 #dr{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#120b07;color:#f4ece2;z-index:90;transform:translateX(105%);transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;visibility:hidden;display:flex;flex-direction:column}
 #dr.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1);box-shadow:-30px 0 80px #000a}
-.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #3a2e26}.dh h2{font:1.5rem var(--df);color:var(--ac);flex:1;text-transform:uppercase}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #3a2e26}.dh:before{content:'';width:34px;height:34px;flex:none;background:url(brand/ahumador.png) center/contain no-repeat}.dh h2{font:1.5rem var(--df);color:var(--ac);flex:1;text-transform:uppercase}
 .dh button{width:44px;height:44px;border:0;background:none;font-size:1.4rem;border-radius:50%}.dh .bk{font-size:1.1rem}
 .db{flex:1;overflow:auto;padding:18px 20px}
 .df{border-top:1px solid #3a2e26;padding:16px 20px;background:#0d0805}
@@ -191,7 +192,7 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .mapw iframe{display:block;width:100%;height:clamp(240px,38vh,360px);border:0;filter:grayscale(.25) contrast(1.05)}
 .acts2{display:flex;gap:12px;flex-wrap:wrap}
 /* pie y legales */
-.flogo{display:block;width:120px;height:120px;margin-bottom:14px}.foot{background:#0d0805;padding:34px 4vw 120px;font-size:.9rem;line-height:1.6}.foot nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:12px}.foot nav a{padding:12px 0;font-weight:600}.foot p{opacity:.75;max-width:60em}
+.flogo{display:block;width:auto;height:120px;margin-bottom:14px;opacity:.9}.fdiv{display:block;height:34px;width:auto;margin:0 auto 18px;opacity:.85}.vlogo{display:block;height:92px;width:auto;margin:0 0 14px}.foot{background:#0d0805;padding:34px 4vw 120px;font-size:.9rem;line-height:1.6}.foot nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:12px}.foot nav a{padding:12px 0;font-weight:600}.foot p{opacity:.75;max-width:60em}
 .legal{background:var(--paper);color:var(--ink);padding:70px 4vw}.legal h2{font:clamp(1.8rem,4vw,3rem)/1 var(--df);text-transform:uppercase;margin-bottom:10px}.legal .bor{background:#fff3cf;border:1px dashed #9b3a18;padding:10px 14px;border-radius:8px;font-size:.9rem;margin:14px 0 24px;max-width:60em}
 .legal details{border:2px solid var(--ink);border-radius:8px;background:var(--card);margin:12px 0;max-width:60em}.legal summary{font:1.15rem var(--df);text-transform:uppercase;padding:16px 18px;cursor:pointer;min-height:44px}
 .legal .tx{padding:0 18px 18px;line-height:1.6;font-size:.96rem}.legal .tx h3{font-size:1rem;margin:14px 0 4px}.legal .tx ul{padding-left:20px}
@@ -216,6 +217,8 @@ button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span{animation:none;transform:none}.tk,#pet,.tail,.eyeL,.eyeR{animation:none}#dr,#dr.open,#sh,#sh.on,#chat.open{transition:none}.mg{animation:none}.cta,.nv a:after{transition:none}}
 @media(max-width:820px) and (max-height:700px){.poster{display:none}.hin{bottom:12vh}}
+@media(max-height:860px) and (min-width:821px){.poster{top:max(15vh,118px)}.hin{bottom:11vh}.lead{margin:1.6vh 0;font-size:.95rem}.eyebrow{margin-bottom:1vh}.hl{font-size:min(8.6vw,9vh)}.cta,.pill{min-height:46px}}
+@media(max-width:820px){#hero .eyebrow{display:none}#hero .acts{margin-top:2.2vh}.poster{width:52vw;top:10vh}}
 body:has(#dr.open) .demo{display:none!important}
 
 .meats{margin-top:40px;padding-top:6px;border-top:3px double #6a4a35}.meats-note{max-width:62ch;opacity:.85;line-height:1.5;margin:-4px 0 16px}
@@ -232,7 +235,7 @@ body:has(#dr.open) .demo{display:none!important}
 .cmf{flex:none;display:flex;gap:12px;align-items:center;padding:12px 20px;border-top:2px solid var(--ink);background:var(--paper)}.cmf .cta{flex:1;min-height:48px}
 #promoPill{position:fixed;left:14px;bottom:14px;z-index:60;max-width:min(340px,calc(100vw - 100px));background:var(--ac,#ff6a1a);color:#1a0f07;border-radius:14px;padding:10px 14px;font-weight:700;font-size:.9rem;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.4)}#promoPill small{display:block;font-weight:500;opacity:.85}#promoPill button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#1a0f07;color:#fff;cursor:pointer}#promoPill[hidden]{display:none}</style><link rel="stylesheet" href="menu-themes.css"></head><body>
 <a class="skip" href="#productos">Ir a los productos</a>
-<header class="top" id="top"><a class="logo" href="#inicio" aria-label="BBQ Smoke House, inicio"><img src="logo-256.png" alt="BBQ Smoke House" width="64" height="64"></a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
+<header class="top" id="top"><a class="logo" href="#inicio" aria-label="BBQ Smoke House, inicio"><img src="brand/rotulo.png" alt="BBQ Smoke House" width="110" height="46"></a><nav class="nv" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a></nav>
 <div class="hb2"><button class="btn-o" id="acc" data-act="account" aria-label="Entrar a mi cuenta">Entrar</button><button id="fab" data-act="cart" title="Abrir pedido">Pedido <b id="cn" aria-label="productos en el pedido">0</b></button></div></header>
 <main id="inicio"><div class="track" id="track"><div class="stage" id="stage">
 <section class="scene" id="hero" aria-label="Portada"><canvas id="emb1" aria-hidden="true"></canvas>
@@ -258,7 +261,7 @@ body:has(#dr.open) .demo{display:none!important}
 <figure><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El pulled pork con coleslaw, de lo mejor que he probado en La Mesa. Domicilio rápido.”</blockquote><figcaption>Cliente de ejemplo · reseña de muestra</figcaption></figure>
 <figure><div class="s" aria-label="4 de 5 estrellas">★★★★☆</div><blockquote>“El chorizo con chimichurri es adictivo. Ideal para compartir un domingo con la familia.”</blockquote><figcaption>Cliente de ejemplo · reseña de muestra</figcaption></figure></div>
 <p class="note" style="color:var(--cream)">Aquí irán reseñas, fotos de clientes y el enlace a Instagram y Google cuando el negocio las tenga.</p></section>
-<section id="visita" aria-labelledby="vh2"><canvas id="emb2" aria-hidden="true"></canvas><div class="in"><h2 id="vh2">Pide<br><em>hoy.</em></h2>
+<section id="visita" aria-labelledby="vh2"><canvas id="emb2" aria-hidden="true"></canvas><div class="in"><img class="vlogo" src="brand/ahumador.png" alt="" width="171" height="92" loading="lazy"><h2 id="vh2">Pide<br><em>hoy.</em></h2>
 <p class="st st-live"><i></i><span>Consultando horario…</span></p>
 <div class="cols"><div><h3 class="h4">Domicilio</h3><p id="vdel">Gratis en La Mesa. También puedes recoger.</p></div><div><h3 class="h4">Dirección</h3><p>Calle 4 # 1-86, frente al Condominio Altavista, a 60 m del Parque Macadamia.</p></div><div><h3 class="h4">Horario</h3><p>Todos los días<br>12:00 p. m. a 9:00 p. m.</p></div></div>
 <div class="mapw" id="mapw"><iframe title="Mapa: BBQ Smoke House, Calle 4 # 1-86, La Mesa, Cundinamarca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Calle%204%20%23%201-86%2C%20La%20Mesa%2C%20Cundinamarca&amp;z=16&amp;output=embed"></iframe></div>
@@ -277,7 +280,7 @@ body:has(#dr.open) .demo{display:none!important}
 <p>Por ser alimentos preparados, perecederos, no aplica el derecho de retracto (Ley 1480 de 2011, Estatuto del Consumidor). Aun así respondemos si algo sale mal:</p>
 <ul><li>Si tu pedido llega incompleto, equivocado o en mal estado, avísanos por WhatsApp dentro de la primera hora con una foto.</li><li>Lo reponemos o devolvemos el valor del producto afectado.</li><li>Si cancelas antes de que empecemos a prepararlo, no hay cobro.</li></ul></div></details></section>
 </main>
-<footer class="foot"><img class="flogo" src="logo-256.png" alt="BBQ Smoke House" width="120" height="120" loading="lazy"><nav aria-label="Información legal"><a href="#privacidad">Política de datos</a><a href="#terminos">Términos</a><a href="#devoluciones">Cambios y devoluciones</a></nav><p>BBQ SMOKE HOUSE · Calle 4 # 1-86, La Mesa, Cundinamarca · Sitio de demostración: precios, fotos y reseñas son de ejemplo.</p></footer>
+<footer class="foot"><img class="flogo" src="brand/mono-crema.png" alt="BBQ Smoke House" width="118" height="120" loading="lazy"><nav aria-label="Información legal"><a href="#privacidad">Política de datos</a><a href="#terminos">Términos</a><a href="#devoluciones">Cambios y devoluciones</a></nav><p>BBQ SMOKE HOUSE · Calle 4 # 1-86, La Mesa, Cundinamarca · Sitio de demostración: precios, fotos y reseñas son de ejemplo.</p></footer>
 <button id="mbar" data-act="cart" hidden></button>
 <button id="pet" aria-label="Hablar con Choco, el asistente de la casa"><span class="dog" id="dogA"></span><span class="pb" id="pb">¡Hola! Soy Choco 🐶</span></button>
 <section id="chat" role="dialog" aria-label="Chat con Choco" hidden>
