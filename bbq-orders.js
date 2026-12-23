@@ -431,10 +431,20 @@
   function custSignOut() { cSave(null); return Promise.resolve(); }
   function custUser() { var x = cSession(); return x && x.user && x.user.email ? { id: x.user.id, email: x.user.email.toLowerCase() } : null; }
   function myLoyalty() { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/my_loyalty', { method: 'POST', body: {}, token: t }); }); }
+  /* ---------- puntos: administración (personal con sesión; las políticas RLS exigen rol admin para escribir) ---------- */
+  function loyAdminGet() { // reglas + todos los premios + libro de puntos
+    return sbToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); var o = { token: t };
+      return Promise.all([sbFetch('/rest/v1/loyalty_settings?select=*&id=eq.1', o), sbFetch('/rest/v1/loyalty_rewards?select=*&order=cost', o),
+        sbFetch('/rest/v1/loyalty_ledger?select=email,kind,points,created_at&order=id.desc&limit=5000', o)]).then(function (a) { return { config: a[0][0] || {}, rewards: a[1] || [], ledger: a[2] || [] }; }); });
+  }
+  function loySaveSettings(c) { return sbToken().then(function (t) { return sbFetch('/rest/v1/loyalty_settings?id=eq.1', { method: 'PATCH', token: t, body: { enabled: !!c.enabled, pesos_per_point: c.pesosPerPoint, max_discount_pct: c.maxDiscountPct, max_discount_cop: c.maxDiscountCOP } }); }); }
+  function loySaveReward(r) { return sbToken().then(function (t) { return sbFetch('/rest/v1/loyalty_rewards', { method: 'POST', token: t, headers: { Prefer: 'resolution=merge-duplicates' },
+    body: { id: r.id, name: r.name, type: r.type, value: r.value, cap_cop: r.type === 'pct' ? r.capCOP : 0, cost: r.cost, min_subtotal: r.minSubtotal, active: !!r.active } }); }); }
+  function loyAdjust(email, points, note) { return sbToken().then(function (t) { return sbFetch('/rest/v1/loyalty_ledger', { method: 'POST', token: t, body: { email: String(email).toLowerCase(), kind: 'adjust', points: points, note: String(note || 'Ajuste manual').slice(0, 80) } }); }); }
   function applyReward(orderId, rewardId) { return cToken().then(function (t) { if (!t) throw new Error('Inicia sesión'); return sbFetch('/rest/v1/rpc/apply_reward', { method: 'POST', body: { p_order_id: orderId, p_reward_id: rewardId }, token: t }); }); }
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, applyReward: applyReward,
+    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, custSignUp: custSignUp, custSignIn: custSignIn, custSignOut: custSignOut, custUser: custUser, myLoyalty: myLoyalty, loyAdminGet: loyAdminGet, loySaveSettings: loySaveSettings, loySaveReward: loySaveReward, loyAdjust: loyAdjust, applyReward: applyReward,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };

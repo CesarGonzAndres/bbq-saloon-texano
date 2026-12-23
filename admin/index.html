@@ -228,7 +228,7 @@ async function load(){
  if(SB){try{SBSURV=await BBQOrders.listSurveys()}catch(e){SBSURV=[]}}
  if(!DEMO.length&&MENU.products.length){const g=genDemo(MENU);DEMO=g.orders;DEMOSURV=g.surv}
  if(!S.expenses){S.expenses=seedExpenses();save()}
- rebuild()}
+ await loyLoad();rebuild()}
 function liveSurveys(){if(SB)return SBSURV;try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}}
 function rebuild(){
  ALL=(S.showDemo?DEMO:[]).concat(LIVE).map(o=>(o.ts=Date.parse(o.createdAt),o)).sort((a,b)=>a.ts-b.ts);
@@ -704,32 +704,41 @@ Object.assign(ACT,{
 });
 
 /* ===== puntos y premios ===== */
-V.puntos=function(){const demo=BBQOrders.config.transport=='demo',c=BBQLoyalty.getConfig(),L=BBQLoyalty.summary(),nm={};ALL.forEach(o=>{const e=(o.customer.email||'').toLowerCase();if(e)nm[e]=o.customer.name});
+/* Adaptador: demo (localStorage) o Supabase (tablas loyalty_*). En Supabase se carga una vez por recarga y tras cada cambio. */
+let LCS=null;
+const loySb=()=>BBQOrders.config.transport=='supabase';
+async function loyLoad(){if(!loySb())return;try{const j=await BBQOrders.loyAdminGet(),m={};j.ledger.forEach(x=>{const c=m[x.email]||(m[x.email]={email:x.email,balance:0,earned:0,redeemed:0});c.balance+=x.points;if(x.kind=='earn')c.earned+=x.points;if(x.kind=='redeem')c.redeemed-=x.points});
+ LCS={cfg:BBQLoyalty.fromServer({config:j.config,rewards:j.rewards}).cfg,summary:Object.values(m).sort((a,b)=>b.balance-a.balance),err:null}}catch(e){LCS={cfg:null,summary:[],err:e.message}}}
+const loyData=()=>loySb()?(LCS&&LCS.cfg?{cfg:LCS.cfg,summary:LCS.summary,err:null}:{cfg:BBQLoyalty.defaults(),summary:[],err:LCS?LCS.err:'Cargando…'}):{cfg:BBQLoyalty.getConfig(),summary:BBQLoyalty.summary(),err:null};
+async function loyWrite(fn,msg){try{await fn();if(loySb())await loyLoad();toast(msg);render()}catch(e){toast('No se pudo guardar: '+(e.message||e)+(loySb()?' (¿tu rol es Dueño/admin en Supabase y aplicaste la migración de puntos?)':''))}}
+V.puntos=function(){const sb=loySb(),{cfg:c,summary:L,err}=loyData(),nm={};ALL.forEach(o=>{const e=(o.customer.email||'').toLowerCase();if(e)nm[e]=o.customer.name});
  const tot=L.reduce((a,x)=>a+x.balance,0);
- return `${demo?'':'<p class="note">Los puntos todavía funcionan solo en modo demo (este navegador). Para producción hace falta la parte de Supabase: ver supabase/migrations/20261223020000_puntos.sql.</p>'}
+ return `${err?`<p class="note">No pude leer los puntos de Supabase: ${esc(err)}. Revisa que la migración de puntos esté aplicada y que entraste como Dueño.</p>`:''}${sb?'<p class="note">Conectado a Supabase: los cambios aplican al sitio en vivo.</p>':''}
  <div class="grid g2"><div class="card"><h3>Reglas</h3><div class="sub">${c.enabled?'Programa activo':'Programa en pausa: no suma ni canjea'}</div>
  <p>1 punto por cada <b>${COP(c.pesosPerPoint)}</b> de compra entregada (sin domicilio).</p>
  <p>Tope global por pedido: <b>${c.maxDiscountPct}%</b> del subtotal y máximo <b>${COP(c.maxDiscountCOP)}</b>.</p>
  <p class="mut sm">Cada premio puede tener un tope más bajo. Solo suman puntos los pedidos con correo (cuenta). Si cambias las reglas, los puntos ya ganados no se tocan.</p>
- <button class="btn" data-act="loyCfg">Editar reglas</button> <button class="btn sec" data-act="loyReset">Valores iniciales</button></div>
+ <button class="btn" data-act="loyCfg">Editar reglas</button> ${sb?'':'<button class="btn sec" data-act="loyReset">Valores iniciales</button>'}</div>
  <div class="card"><h3>Resumen</h3><div class="sub">Compromiso con clientes</div><p><b style="font-size:24px">${tot}</b> puntos en circulación · ${L.length} clientes con cuenta</p><p class="mut sm">Referencia: con los valores iniciales un cliente recupera en descuento alrededor del 5% al 10% de lo que gasta.</p></div></div>
  <div class="card" style="margin-top:14px;padding:6px"><div class="bar" style="padding:10px"><h3 style="margin:0">Premios</h3><span class="sp"></span><button class="btn" data-act="loyRw" data-id="">+ Nuevo premio</button></div>
  <table class="t"><thead><tr><th>Premio</th><th>Descuento</th><th>Tope</th><th>Costo</th><th>Pedido mín.</th><th>Estado</th><th></th></tr></thead><tbody>${c.rewards.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.type=='pct'?r.value+'%':COP(r.value)}</td><td>${r.type=='pct'?(r.capCOP?COP(r.capCOP):'—'):'—'}</td><td>${r.cost} pts</td><td>${COP(r.minSubtotal)}</td><td>${r.active?'<span class="tag ok">Activo</span>':'<span class="tag">Pausado</span>'}</td><td style="white-space:nowrap"><button class="btn sec" data-act="loyRw" data-id="${esc(r.id)}">Editar</button> <button class="btn sec" data-act="loyTg" data-id="${esc(r.id)}">${r.active?'Pausar':'Activar'}</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">Sin premios</td></tr>'}</tbody></table></div>
  <div class="card" style="margin-top:14px;padding:6px"><div class="bar" style="padding:10px"><h3 style="margin:0">Puntos por cliente</h3></div>
  <table class="t"><thead><tr><th>Cliente</th><th>Correo</th><th>Saldo</th><th>Ganados</th><th>Canjeados</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(nm[x.email]||'—')}</td><td>${esc(x.email)}</td><td><b>${x.balance}</b></td><td>${x.earned}</td><td>${x.redeemed}</td><td><button class="btn sec" data-act="loyAdj" data-e="${esc(x.email)}">Ajustar</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Aún nadie ha ganado puntos. Se suman cuando un pedido con cuenta pasa a Entregado.</td></tr>'}</tbody></table></div>`};
+const loyPut=(c,r)=>loySb()?(r?BBQOrders.loySaveReward(r):BBQOrders.loySaveSettings(c)):Promise.resolve(BBQLoyalty.saveConfig(c));
 Object.assign(ACT,{
- loyCfg:()=>{const c=BBQLoyalty.getConfig();form('Reglas del programa de puntos',[{k:'en',l:'Programa',type:'select',o:[['1','Activo'],['0','En pausa']],v:c.enabled?'1':'0'},{k:'pp',l:'Pesos por punto (1 punto por cada ... COP)',type:'number',v:c.pesosPerPoint},{k:'mp',l:'Tope global: % máximo del subtotal (0 a 50)',type:'number',v:c.maxDiscountPct},{k:'mc',l:'Tope global: máximo en pesos por pedido',type:'number',v:c.maxDiscountCOP}],v=>{
+ loyCfg:()=>{const c=loyData().cfg;form('Reglas del programa de puntos',[{k:'en',l:'Programa',type:'select',o:[['1','Activo'],['0','En pausa']],v:c.enabled?'1':'0'},{k:'pp',l:'Pesos por punto (1 punto por cada ... COP)',type:'number',v:c.pesosPerPoint},{k:'mp',l:'Tope global: % máximo del subtotal (0 a 50)',type:'number',v:c.maxDiscountPct},{k:'mc',l:'Tope global: máximo en pesos por pedido',type:'number',v:c.maxDiscountCOP}],v=>{
   const pp=+v.pp,mp=+v.mp,mc=+v.mc;if(!(pp>=100&&pp<=50000)){$('#ferr').textContent='Pesos por punto: entre 100 y 50.000';return false}if(!(mp>=0&&mp<=50)){$('#ferr').textContent='El porcentaje máximo va de 0 a 50';return false}if(!(mc>=0&&mc<=200000)){$('#ferr').textContent='El tope en pesos va de 0 a 200.000';return false}
-  c.enabled=v.en=='1';c.pesosPerPoint=pp;c.maxDiscountPct=mp;c.maxDiscountCOP=mc;BBQLoyalty.saveConfig(c);toast('Reglas guardadas');render();return 1},'Guardar','Empieza con valores bajos y súbelos según cómo vaya el negocio.')},
- loyReset:()=>{BBQLoyalty.resetConfig();toast('Valores iniciales restaurados');render()},
- loyTg:d=>{const c=BBQLoyalty.getConfig(),r=c.rewards.find(x=>x.id==d.id);if(r){r.active=!r.active;BBQLoyalty.saveConfig(c);render()}},
- loyRw:d=>{const c=BBQLoyalty.getConfig(),r=c.rewards.find(x=>x.id==d.id);
+  const n=Object.assign({},c,{enabled:v.en=='1',pesosPerPoint:pp,maxDiscountPct:mp,maxDiscountCOP:mc});loyWrite(()=>loyPut(n),'Reglas guardadas');return 1},'Guardar','Empieza con valores bajos y súbelos según cómo vaya el negocio.')},
+ loyReset:()=>loyWrite(async()=>BBQLoyalty.resetConfig(),'Valores iniciales restaurados'),
+ loyTg:d=>{const c=loyData().cfg,r=c.rewards.find(x=>x.id==d.id);if(r)loyWrite(()=>loySb()?BBQOrders.loySaveReward(Object.assign({},r,{active:!r.active})):(r.active=!r.active,BBQLoyalty.saveConfig(c)),r.active?'Premio pausado':'Premio activado')},
+ loyRw:d=>{const c=loyData().cfg,r=c.rewards.find(x=>x.id==d.id);
   form(r?'Editar premio':'Nuevo premio',[{k:'n',l:'Nombre',v:r?r.name:''},{k:'t',l:'Tipo',type:'select',o:[['pct','Porcentaje (con tope en pesos)'],['fixed','Valor fijo en pesos']],v:r?r.type:'pct'},{k:'v',l:'Valor: % (1 a 50) o pesos si es fijo',type:'number',v:r?r.value:10},{k:'cap',l:'Tope en pesos (solo porcentaje)',type:'number',v:r?r.capCOP:6000},{k:'cost',l:'Costo en puntos',type:'number',v:r?r.cost:100},{k:'min',l:'Pedido mínimo (pesos)',type:'number',v:r?r.minSubtotal:25000},{k:'a',l:'Estado',type:'select',o:[['1','Activo'],['0','Pausado']],v:!r||r.active?'1':'0'}],v=>{
    if(!v.n.trim()){$('#ferr').textContent='Escribe un nombre';return false}const val=+v.v,cost=+v.cost;if(v.t=='pct'&&!(val>=1&&val<=50)){$('#ferr').textContent='El porcentaje va de 1 a 50';return false}if(v.t!='pct'&&!(val>0&&val<=200000)){$('#ferr').textContent='El valor fijo va de 1 a 200.000';return false}if(!(cost>=1)){$('#ferr').textContent='El costo en puntos debe ser al menos 1';return false}
    if(v.t=='pct'&&!(+v.cap>0)){$('#ferr').textContent='Un porcentaje necesita un tope en pesos mayor a 0';return false}
    const n={id:r?r.id:'r'+Date.now(),name:v.n.trim(),type:v.t,value:val,capCOP:v.t=='pct'?+v.cap:0,cost,minSubtotal:+v.min||0,active:v.a=='1'};
-   if(r)Object.assign(r,n);else c.rewards.push(n);BBQLoyalty.saveConfig(c);toast('Premio guardado');render();return 1})},
- loyAdj:d=>form('Ajustar puntos de '+d.e,[{k:'p',l:'Puntos (positivos suman, negativos restan)',type:'number',v:0},{k:'n',l:'Motivo',v:'Cortesía'}],v=>{const p=Math.round(+v.p);if(!p||Math.abs(p)>10000){$('#ferr').textContent='Escribe un número distinto de 0 (máx. 10.000)';return false}BBQLoyalty.adjust(d.e,p,v.n);toast('Puntos ajustados');render();return 1},'Aplicar')});
+   loyWrite(()=>{if(loySb())return BBQOrders.loySaveReward(n);if(r)Object.assign(r,n);else c.rewards.push(n);return Promise.resolve(BBQLoyalty.saveConfig(c))},'Premio guardado');return 1})},
+ loyAdj:d=>form('Ajustar puntos de '+d.e,[{k:'p',l:'Puntos (positivos suman, negativos restan)',type:'number',v:0},{k:'n',l:'Motivo',v:'Cortesía'}],v=>{const p=Math.round(+v.p);if(!p||Math.abs(p)>10000){$('#ferr').textContent='Escribe un número distinto de 0 (máx. 10.000)';return false}loyWrite(()=>loySb()?BBQOrders.loyAdjust(d.e,p,v.n):Promise.resolve(BBQLoyalty.adjust(d.e,p,v.n)),'Puntos ajustados');return 1},'Aplicar')});
+
 function download(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 /* ===== eventos ===== */
