@@ -440,7 +440,7 @@ Embers($('#emb1'),70);Embers($('#emb2'),60);
 const pq={},ps={};
 const ALG={lacteos:'lácteos',mani:'maní',frutos_secos:'frutos secos'};
 const algTxt=p=>(p.allergens||[]).map(a=>ALG[a]||a).join(', ');
-const saving=p=>p.includes?p.includes.reduce((a,c)=>{const x=PR[c.productId];return a+(x?priceOf(x)*c.qty:0)},0)-p.price:0;
+const saving=p=>p.includes?p.includes.reduce((a,c)=>{const x=PR[c.productId];return a+(x?priceOf(x,c.sizeId)*c.qty:0)},0)-p.price:0;
 const custom=p=>p.kind!=='meat'&&((p.removable||[]).length||(p.extras||[]).length);
 const unitUnit=p=>p.unit||'kg';
 function meatPrices(p,q){const t=meatTier(p,q);return {tier:t,price:t==='mayor'?p.wholesalePrice:p.price}}
@@ -528,8 +528,12 @@ function loyAccount(){if(!loyOn())return '';const u=me();if(!u)return '';const o
 async function loySync(){try{if(loySb()){if(!window.BBQLoyalty||!BBQOrders.custUser()){LOYS=null;return}LOYS=BBQLoyalty.fromServer(await BBQOrders.myLoyalty());if(drawerOpen)drawer();return}if(!loyOn())return;const n=BBQLoyalty.sync(await BBQOrders.listOrders());if(n&&drawerOpen)drawer()}catch(e){}}
 function totalsHTML(){const m=money();return '<div class="tot"><div class="r"><span>Subtotal</span><span>'+cop(m.sub)+'</span></div>'+(m.disc?'<div class="r g"><span>🏷️ '+esc(m.promo.name)+'</span><span>−'+cop(m.disc)+'</span></div>':'')+(m.ldisc?'<div class="r g"><span>⭐ Premio de puntos</span><span>−'+cop(m.ldisc)+'</span></div>':'')+'<div class="r"><span>Domicilio</span><span>'+(F.mode==='m'&&view!=='cart'?'En el local · $0':F.mode==='r'&&view!=='cart'?'Recoges tú · $0':feeTxt())+'</span></div>'+(RUL().impoconsumoConfirmed?'<div class="r g"><span>Incluye impoconsumo '+Math.round(RUL().impoconsumoRate*100)+'%</span><span>'+cop(m.tax)+'</span></div>':'')+'<div class="r t"><span>Total</span><span>'+cop(m.tot)+'</span></div></div>'+minNote(m)}
 function waOrderText(){const L=lines(),m=money();return 'Hola BBQ Smoke House, quiero pedir:\n'+L.map(l=>'• '+qt(l)+' × '+l.name+(modsTxt(l)?' ('+modsTxt(l)+')':'')).join('\n')+'\nTotal: '+cop(m.tot)+'\n(Entrega: '+(F.mode==='m'?'en el local, mesa '+(F.table.trim()||'?'):F.mode==='r'?'recoger':'domicilio en La Mesa')+')'}
-function upsell(L){if(!L.length||L.some(l=>l.p.category==='bebidas'||l.p.category==='combos'&&0))return '';const have=new Set(L.map(l=>l.id));const c=['papas','limonada','gaseosa'].map(id=>PR[id]).filter(p=>p&&isAv(p)&&!have.has(p.id));if(!c.length)return '';
- return '<div class="up"><h3>¿Le agregas algo?</h3><div class="chips">'+c.map(p=>'<button type="button" data-up="'+p.id+'">+ '+esc(p.name)+' · '+cop(p.price)+'</button>').join('')+'</div></div>'}
+function upsell(L){if(!L.length)return '';const have=new Set(L.map(l=>l.id)),haveC=new Set(L.map(l=>l.p.category)),cf=L.map(l=>l.p.suggest).filter(Boolean),seen=new Set();let c=[];
+ const add=p=>{if(p&&isAv(p)&&!have.has(p.id)&&!seen.has(p.id)&&p.category!=='extras'&&p.category!=='combos'&&p.kind!=='meat'){seen.add(p.id);c.push(p)}};
+ if(cf.length||L.some(l=>l.p.suggest===null)){cf.forEach(g=>(g.items||[]).forEach(id=>add(PR[id])));cf.forEach(g=>(g.cats||[]).forEach(cat=>{if(haveC.has(cat))return;Object.values(PR).filter(p=>p.category===cat).sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).slice(0,3).forEach(add)}))}
+ else if(!L.some(l=>l.p.category==='bebidas'))['papas','limonada','gaseosa'].forEach(id=>add(PR[id]));
+ c=c.slice(0,6);if(!c.length)return '';
+ return '<div class="up"><h3>¿Quieres agregar algo más?</h3><div class="chips">'+c.map(p=>'<button type="button" data-up="'+p.id+'">'+(p.emoji?p.emoji+' ':'')+'+ '+esc(p.name)+' · '+cop(priceOf(p))+'</button>').join('')+'</div></div>'}
 function drawer(){const el=$('#dr'),L=lines(),u=me();let h='',foot='';
  const head=(t,back)=>'<div class="dh">'+(back?'<button class="bk" data-act="'+back+'" aria-label="Volver">←</button>':'')+'<h2>'+t+'</h2><button data-act="close" aria-label="Cerrar">✕</button></div>';
  const os=openState();

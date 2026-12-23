@@ -31,7 +31,7 @@
   function configure(o) { for (var k in o) cfg[k] = o[k]; return cfg; }
 
   /* ---------- menú ---------- */
-  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes', 'removable', 'extras', 'kind', 'unit', 'step', 'wholesalePrice', 'wholesaleMin', 'smoked', 'vacuum'];
+  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes', 'removable', 'extras', 'kind', 'unit', 'step', 'wholesalePrice', 'wholesaleMin', 'smoked', 'vacuum', 'suggest'];
   function readOvr() { try { return JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); } catch (e) { return {}; } }
   /* Ediciones de la carta hechas desde el panel (solo demo, mismo origen). Cada entrada: parche de campos,
      { deleted:true } para ocultar un producto de menu.json, o { _new:true, ...campos } para un producto nuevo. */
