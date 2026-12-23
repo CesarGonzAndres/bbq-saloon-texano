@@ -21,7 +21,7 @@
   else root.BBQOrders = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', KEY_PROMOS = 'bbq_promos_v1', CHAN = 'bbq-orders';
+  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', KEY_PROMOS = 'bbq_promos_v1', KEY_DLV = 'bbq_delivery_v1', CHAN = 'bbq-orders';
   var Promos = (typeof BBQPromos !== 'undefined' && BBQPromos) || (function () { try { return typeof require === 'function' ? require('./promos.js') : null; } catch (e) { return null; } })(); // promociones programadas (promos.js)
   var STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
   var STATUS_ES = { new: 'Nuevo', preparing: 'En el ahumador', ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado' };
@@ -58,7 +58,7 @@
   }
   function loadMenu(url) {
     if (cfg.transport === 'supabase') return sbMenu(url);
-    return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides).then(applyPromoStore);
+    return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides).then(applyPromoStore).then(applyDelivery);
   }
   /* Promociones programadas: lista en menu.promos. Supabase: viene de settings.promos (sbMenu la copia). Demo: las del panel en localStorage. */
   function applyPromoStore(menu) {
@@ -78,6 +78,48 @@
     var ovr = JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); ovr[id] = Object.assign(ovr[id] || {}, patch);
     localStorage.setItem(KEY_OVR, JSON.stringify(ovr)); bc({ t: 'menu' });
   }
+
+
+  /* ---------- domicilios: zonas, costo de envío y pedido mínimo (editable en el panel) ----------
+     rules.delivery = { enabled, zone (municipio), fee (costo por defecto), zones:[{id,name,fee,minOrder|null,enabled}], etaMinutes }
+     rules.minOrder = mínimo general en pesos; rules.minOrders = { delivery, pickup, dinein } (null = usa el general; dinein null = 0)
+     Mínimo efectivo: domicilio = zona.minOrder ?? minOrders.delivery ?? minOrder; recoger = minOrders.pickup ?? minOrder; en mesa = minOrders.dinein ?? 0.
+     Sin zonas configuradas se comporta como antes (una sola zona: el municipio, con rules.delivery.fee). */
+  function dlvZones(rules) {
+    var d = rules.delivery || {}, z = (d.zones || []).filter(function (x) { return x && x.id && x.name; });
+    if (!z.length) z = [{ id: 'default', name: d.zone || 'La Mesa', fee: +d.fee || 0, minOrder: null, enabled: true, implicit: true }];
+    return z.map(function (x) { return { id: String(x.id), name: String(x.name), fee: Math.max(0, Math.round(+x.fee || 0)), minOrder: x.minOrder == null || x.minOrder === '' ? null : Math.max(0, Math.round(+x.minOrder)), enabled: x.enabled !== false, implicit: !!x.implicit }; });
+  }
+  function dlvInfo(menu) { // { enabled, zones (todas), active (solo las activas) }
+    var r = menu.rules || {}, d = r.delivery || {}, all = dlvZones(r);
+    return { enabled: d.enabled !== false, zones: all, active: all.filter(function (x) { return x.enabled; }) };
+  }
+  function minFor(menu, type, zoneId) { // pedido mínimo en pesos para ese tipo de venta (y zona)
+    var r = menu.rules || {}, mo = r.minOrders || {}, g = +r.minOrder || 0, pick = function (v) { return v == null || v === '' ? null : +v; };
+    if (type === 'dinein') return pick(mo.dinein) == null ? 0 : pick(mo.dinein);
+    if (type === 'pickup') return pick(mo.pickup) == null ? g : pick(mo.pickup);
+    var z = dlvInfo(menu).zones.filter(function (x) { return x.id === zoneId; })[0];
+    if (z && z.minOrder != null) return z.minOrder;
+    return pick(mo.delivery) == null ? g : pick(mo.delivery);
+  }
+  function feeFor(menu, zoneId) { var z = dlvInfo(menu).active.filter(function (x) { return x.id === zoneId; })[0]; return z ? z.fee : null; }
+  function readDlv() { try { return JSON.parse(localStorage.getItem(KEY_DLV) || 'null'); } catch (e) { return null; } }
+  function applyDelivery(menu) { // demo: aplica lo guardado desde el panel
+    var o = cfg.transport === 'demo' && hasLS() && readDlv(); if (!o || !menu.rules) return menu;
+    menu.rules.delivery = Object.assign({}, menu.rules.delivery, { enabled: o.enabled !== false, zones: o.zones || [] });
+    if (o.minOrder != null) menu.rules.minOrder = o.minOrder; if (o.minOrders) menu.rules.minOrders = o.minOrders;
+    return menu;
+  }
+  function saveDeliveryConfig(c) { // c = { enabled, zones, minOrder, minOrders }; demo → este navegador; supabase → settings.rules
+    c = { enabled: c.enabled !== false, zones: c.zones || [], minOrder: Math.max(0, Math.round(+c.minOrder || 0)), minOrders: c.minOrders || {} };
+    if (cfg.transport === 'supabase') {
+      return sbToken().then(function (t) { return sbFetch('/rest/v1/settings?select=value&key=eq.rules', { token: t }).then(function (r) {
+        var v = (r && r[0] && r[0].value) || {}; v.delivery = Object.assign({}, v.delivery, { enabled: c.enabled, zones: c.zones }); v.minOrder = c.minOrder; v.minOrders = c.minOrders;
+        return sbFetch('/rest/v1/settings?key=eq.rules', { method: 'PATCH', token: t, headers: { Prefer: 'return=minimal' }, body: { value: v } }); }); }).then(function () { return { ok: true }; });
+    }
+    localStorage.setItem(KEY_DLV, JSON.stringify(c)); bc({ t: 'menu' }); return Promise.resolve({ ok: true });
+  }
+  function resetDeliveryConfig() { if (hasLS()) localStorage.removeItem(KEY_DLV); bc({ t: 'menu' }); }
 
   /* ---------- horario (hora de Colombia, UTC-5 sin horario de verano) ---------- */
   function isOpen(menu, date) {
@@ -139,7 +181,7 @@
     var c = draft.customer || {}, name = String(c.name || '').trim().slice(0, 80), phone = normPhone(c.phone);
     if (name.length < 2) E('bad_name', 'Falta el nombre', 'customer.name');
     if (!phone) E('bad_phone', 'Celular colombiano de 10 dígitos que empiece por 3', 'customer.phone');
-    var f = draft.fulfillment || {}, type = ['pickup', 'delivery', 'dinein'].indexOf(f.type) >= 0 ? f.type : null, addr = null, delivery = 0, table = null;
+    var f = draft.fulfillment || {}, type = ['pickup', 'delivery', 'dinein'].indexOf(f.type) >= 0 ? f.type : null, addr = null, delivery = 0, table = null, zoneId = null;
     if (!type) E('bad_fulfillment', 'Elige domicilio, recoger o en mesa', 'fulfillment.type');
     if (type === 'dinein') { // pedido en el local (QR): la mesa la escribe el cliente (nombre o número)
       table = String(f.table || '').replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ #.\-]/g, '').trim().slice(0, 30);
@@ -148,12 +190,21 @@
     if (type === 'delivery') {
       var a = f.address || {}; addr = { line: String(a.line || '').trim().slice(0, 120), neighborhood: String(a.neighborhood || '').trim().slice(0, 60), reference: String(a.reference || '').trim().slice(0, 120), city: String(a.city || menu.rules.delivery.zone) };
       if (addr.line.length < 5) E('bad_address', 'Falta la dirección', 'fulfillment.address.line');
-      if (addr.city.toLowerCase() !== menu.rules.delivery.zone.toLowerCase()) E('out_of_zone', 'Solo domicilios en ' + menu.rules.delivery.zone, 'fulfillment.address.city');
-      delivery = menu.rules.delivery.fee;
+      var di = dlvInfo(menu), zq = String(a.zoneId || '');
+      if (!di.enabled) E('no_delivery', 'Por ahora no tenemos domicilios; puedes recoger tu pedido', 'fulfillment.type');
+      else if (di.zones[0].implicit) {
+        if (addr.city.toLowerCase() !== menu.rules.delivery.zone.toLowerCase()) E('out_of_zone', 'Solo domicilios en ' + menu.rules.delivery.zone, 'fulfillment.address.city');
+        delivery = di.zones[0].fee; zoneId = di.zones[0].id;
+      } else {
+        var zz = di.active.filter(function (x) { return x.id === zq; })[0];
+        if (!zz) E('out_of_zone', 'Elige una zona de entrega disponible', 'fulfillment.address.zoneId');
+        else { delivery = zz.fee; zoneId = zz.id; addr.zoneId = zz.id; addr.zone = zz.name; }
+      }
     }
     var pm = (draft.payment || {}).method, pay = menu.payments.filter(function (x) { return x.id === pm && x.enabled; })[0];
     if (!pay) E('bad_payment', 'Medio de pago no disponible', 'payment.method');
-    if (subtotal < menu.rules.minOrder) E('min_order', 'Pedido mínimo ' + menu.rules.minOrder, 'items');
+    var minReq = minFor(menu, type, zoneId);
+    if (type && subtotal < minReq) E('min_order', 'El pedido mínimo es $' + minReq.toLocaleString('es-CO') + ' (llevas $' + subtotal.toLocaleString('es-CO') + ')', 'items');
     var sched = null, sf = f.scheduledFor;
     if (sf) {
       var sd = new Date(sf), diff = sd - now;
@@ -358,7 +409,7 @@
   }
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
+    dlvInfo: dlvInfo, minFor: minFor, feeFor: feeFor, saveDeliveryConfig: saveDeliveryConfig, resetDeliveryConfig: resetDeliveryConfig, listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, savePromos: savePromos, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg,
     MENU_TEMPLATES: MENU_TEMPLATES, MENU_LAYOUTS: MENU_LAYOUTS, MENU_COVER_PHOTOS: MENU_COVER_PHOTOS, MENU_COVER_PATTERNS: MENU_COVER_PATTERNS, MENU_COVER_COLORS: MENU_COVER_COLORS, getMenuStyle: getMenuStyle, saveMenuStyle: saveMenuStyle, applyMenuStyle: applyMenuStyle };
 });
