@@ -237,7 +237,7 @@
   function listSurveys() { // admin: encuestas con la forma que usa el panel
     if (cfg.transport !== 'supabase') { try { return Promise.resolve(JSON.parse(localStorage.getItem('bbq_surveys_v1') || '[]')); } catch (e) { return Promise.resolve([]); } }
     return sbToken().then(function (t) { return sbFetch('/rest/v1/surveys?select=id,order_id,rating,comment,data,created_at&order=created_at.desc&limit=1000', { token: t }); }).then(function (r) {
-      return r.map(function (s) { var d = s.data || {}; return { id: 'sv-' + s.id, orderId: s.order_id, at: Date.parse(s.created_at), rating: s.rating, nps: d.nps, comment: s.comment || '', items: d.items || [] }; });
+      return r.map(function (s) { var d = s.data || {}; return { id: 'sv-' + s.id, orderId: s.order_id, at: Date.parse(s.created_at), rating: s.rating, nps: d.nps, comment: s.comment || '', items: d.items || [], data: d }; });
     });
   }
   function submitSurvey(orderId, rating, comment, data) {

@@ -12,28 +12,59 @@ h1{font:700 22px Georgia,serif;margin:0 0 4px}p{color:var(--mut);margin:0 0 16px
 textarea{width:100%;background:#0e0a07;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font:inherit;margin-top:16px}
 .go{width:100%;margin-top:14px;background:var(--ac);color:#1a0f07;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;cursor:pointer}.go:disabled{opacity:.4}
 button:focus-visible,textarea:focus{outline:2px solid var(--ac)}
-</style><link rel="icon" type="image/png" href="../favicon.png"></head><body><div class="c" id="c"><div style="text-align:center"><img src="../logo-256.png" alt="BBQ Smoke House" width="120" height="120" style="display:inline-block"></div>
+</style><link rel="icon" type="image/png" href="../favicon.png"><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.chips button{background:#0e0a07;border:1px solid var(--line);color:var(--tx);border-radius:20px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px}.chips button.on{background:var(--ac);color:#1a0f07;font-weight:700;border-color:var(--ac)}h2{font-size:15px;margin:14px 0 2px}.hide{display:none}</style></head><body><div class="c" id="c"><div style="text-align:center"><img src="../logo-256.png" alt="BBQ Smoke House" width="120" height="120" style="display:inline-block"></div>
 <h1>🔥 ¿Cómo estuvo tu pedido?</h1><p id="sub">Tu opinión nos ayuda a mejorar. Son 20 segundos.</p>
+<div id="gate" class="hide"><p>Esta encuesta es solo para clientes que consumieron en BBQ Smoke House. Pídele al personal tu enlace o código QR.</p></div>
+<div id="form">
 <div class="st" id="st" role="radiogroup" aria-label="Calificación"></div>
-<div style="font-size:14px">¿Qué tan probable es que nos recomiendes a un amigo?</div><div class="n" id="n"></div><div class="l"><span>Nada probable</span><span>Muy probable</span></div>
+<div id="more" class="hide">
+ <h2 id="q1">¿Qué podemos mejorar?</h2><div class="chips" id="issues"></div>
+ <div id="carne" class="hide"><h2>Sobre la carne</h2>
+  <div class="mut" style="font-size:13px;color:var(--mut)">Punto de cocción</div><div class="chips" data-g="coccion"></div>
+  <div style="font-size:13px;color:var(--mut)">Sal</div><div class="chips" data-g="sal"></div>
+  <div style="font-size:13px;color:var(--mut)">Sabor ahumado</div><div class="chips" data-g="ahumado"></div>
+  <div style="font-size:13px;color:var(--mut)">Temperatura al llegar</div><div class="chips" data-g="temp"></div></div>
+</div>
 <textarea id="t" rows="3" maxlength="400" placeholder="¿Algo que quieras contarnos? (opcional)"></textarea>
-<button class="go" id="go" disabled>Enviar opinión</button></div>
+<button class="go" id="go" disabled>Enviar opinión</button></div></div>
 <script src="../config.js"></script><script src="../bbq-orders.js"></script>
 <script>
-const q=new URLSearchParams(location.search),oid=(q.get('o')||'').slice(0,60);let r=0,n=-1;
-const st=document.getElementById('st'),nn=document.getElementById('n'),go=document.getElementById('go');
+/* Encuesta adaptativa: primero una nota general; solo si es baja o regular pregunta el detalle.
+   Acceso: exige ?o=<id del pedido> (enlace o QR que entrega el personal); una respuesta por pedido (lo valida la base de datos).
+   Opcionales para seguimiento de atención: &m=<mesa> &w=<mesero>. */
+const q=new URLSearchParams(location.search),oid=(q.get('o')||'').slice(0,60),mesa=(q.get('m')||'').slice(0,20),mesero=(q.get('w')||'').slice(0,40);
+const ISS=[['carne','La carne'],['espera','Tiempo de espera'],['atencion','La atención'],['porcion','La porción'],['precio','El precio'],['empaque','Empaque / entrega'],['otro','Otra cosa']];
+const OPT={coccion:[['cruda','Poco cocida'],['bien','En su punto'],['seca','Muy cocida / seca']],sal:[['falta','Le faltó sal'],['bien','Bien de sal'],['mucha','Muy salada']],ahumado:[['poco','Poco ahumada'],['bien','Bien ahumada'],['mucho','Muy ahumada']],temp:[['fria','Fría o tibia'],['bien','Bien caliente']]};
+let r=0;const issues=new Set(),carne={};
+const $=id=>document.getElementById(id),st=$('st'),go=$('go');
+if(!oid){$('gate').classList.remove('hide');$('form').classList.add('hide');$('sub').classList.add('hide')}
+function chips(el,list,on,pick){el.innerHTML=list.map(([k,l])=>`<button type="button" data-k="${k}" class="${on(k)?'on':''}">${l}</button>`).join('')}
 function draw(){st.innerHTML=[1,2,3,4,5].map(i=>`<button class="${i<=r?'on':''}" data-r="${i}" role="radio" aria-checked="${i==r}" aria-label="${i} estrellas">★</button>`).join('');
- nn.innerHTML=Array.from({length:11},(_,i)=>`<button class="${i==n?'on':''}" data-n="${i}">${i}</button>`).join('');go.disabled=!(r&&n>=0)}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){r=+b.dataset.r;draw()}else if(b.dataset.n){n=+b.dataset.n;draw()}});
-go.onclick=async()=>{const C=window.BBQ_CONFIG;if(C&&C.transport=='supabase'&&!/[?&]demo=1/.test(location.search)){go.disabled=true;
-  try{BBQOrders.configure(C);const rs=await BBQOrders.submitSurvey(oid||null,r,document.getElementById('t').value.trim().slice(0,400),{nps:n});if(rs&&rs.ok===false)throw new Error(rs.error)}
+ const more=$('more');more.classList.toggle('hide',!(r&&r<=4));
+ $('q1').textContent=r<=3?'Lamentamos que no fuera perfecto. ¿Qué pasó?':'¿Algo que podamos mejorar?';
+ $('sub').textContent=r==5?'¡Qué bueno! Si quieres, cuéntanos qué fue lo mejor.':r?'Gracias por ser sincero, así mejoramos.':'Tu opinión nos ayuda a mejorar. Son 20 segundos.';
+ chips($('issues'),ISS,k=>issues.has(k));
+ $('carne').classList.toggle('hide',!issues.has('carne'));
+ document.querySelectorAll('[data-g]').forEach(el=>chips(el,OPT[el.dataset.g],k=>carne[el.dataset.g]==k));
+ $('t').placeholder=r==5?'¿Qué fue lo que más te gustó? (opcional)':'Cuéntanos más (opcional)';go.disabled=!r}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='go')return;
+ if(b.dataset.r){r=+b.dataset.r;if(r==5){issues.clear()}draw()}
+ else if(b.closest('#issues')){const k=b.dataset.k;issues.has(k)?issues.delete(k):issues.add(k);if(k=='carne'&&!issues.has('carne'))for(const x in carne)delete carne[x];draw()}
+ else if(b.closest('[data-g]')){const g=b.closest('[data-g]').dataset.g;carne[g]=carne[g]==b.dataset.k?undefined:b.dataset.k;draw()}});
+const NPS={5:10,4:8,3:6,2:3,1:1};
+function done(){$('c').innerHTML='<div style="text-align:center"><img src="../logo-256.png" alt="" width="96" height="96"></div><h1>¡Gracias! 🤠</h1><p>Tu opinión ya llegó al equipo de BBQ Smoke House.</p>'}
+go.onclick=async()=>{go.disabled=true;const comment=$('t').value.trim().slice(0,400);
+ const data={nps:NPS[r],issues:[...issues],carne:Object.fromEntries(Object.entries(carne).filter(e=>e[1])),mesa:mesa||undefined,mesero:mesero||undefined};
+ const C=window.BBQ_CONFIG;
+ if(C&&C.transport=='supabase'&&!/[?&]demo=1/.test(location.search)){
+  try{BBQOrders.configure(C);const rs=await BBQOrders.submitSurvey(oid,r,comment,data);if(rs&&rs.ok===false){if(rs.error=='already_answered'){$('c').innerHTML='<h1>Ya recibimos tu opinión</h1><p>Esta encuesta ya fue respondida. ¡Gracias!</p>';return}throw new Error(rs.error)}}
   catch(e){go.disabled=false;go.textContent='No se pudo enviar. Reintentar';return}
-  document.getElementById('c').innerHTML='<h1>¡Gracias! 🤠</h1><p>Tu opinión ya llegó al equipo de BBQ Smoke House.</p>';return}
+  done();return}
  let a=[];try{a=JSON.parse(localStorage.getItem('bbq_surveys_v1')||'[]')}catch(e){}
- // Los productos del pedido se toman del pedido guardado (modo demo, mismo origen)
  let items=[];try{const o=JSON.parse(localStorage.getItem('bbq_orders_v1')||'[]').find(x=>x.id==oid);if(o)items=o.items.map(i=>i.productId)}catch(e){}
- a=a.filter(s=>s.orderId!=oid);a.push({id:'sv-'+(oid||Date.now()),orderId:oid,at:Date.now(),rating:r,nps:n,comment:document.getElementById('t').value.trim().slice(0,400),items});
+ if(a.some(s=>s.orderId==oid)){$('c').innerHTML='<h1>Ya recibimos tu opinión</h1><p>Esta encuesta ya fue respondida. ¡Gracias!</p>';return}
+ a.push({id:'sv-'+oid,orderId:oid,at:Date.now(),rating:r,nps:data.nps,comment,items,data});
  localStorage.setItem('bbq_surveys_v1',JSON.stringify(a));try{new BroadcastChannel('bbq-orders').postMessage({t:'survey'})}catch(e){}
- document.getElementById('c').innerHTML='<h1>¡Gracias! 🤠</h1><p>Tu opinión ya llegó al equipo de BBQ Smoke House.</p>'};
+ done()};
 draw();
 </script></body></html>
