@@ -32,3 +32,6 @@ GitHub Pages desde la rama `main`, carpeta raíz. Sin paso de build.
 - Los pedidos se envían con `bbq-orders.js` (`BBQOrders.submitOrder`) y quedan en el panel de administración. **Transporte demo**: usa `localStorage` + `BroadcastChannel` del mismo origen (`cesargonzandres.github.io`); no es multi-dispositivo ni seguro. Para producción hay que pasar al transporte `http` con un backend.
 - Estado abierto/cerrado (hora de Colombia), zona y tiempo de domicilio, mapa y "Cómo llegar", WhatsApp directo (número de ejemplo: `menu.json` → `business.whatsapp`), páginas legales (borrador), reseñas de muestra marcadas como ejemplo, soporte `prefers-reduced-motion`, modo liviano en equipos modestos.
 - El impoconsumo no se muestra hasta que `rules.impoconsumoConfirmed` sea `true` en `menu.json`.
+
+## Demo del panel sin login
+`/demo-admin/` es una copia del panel que corre solo con datos de ejemplo (localStorage), sin clave ni conexión a Supabase, sin usuario/contraseña: se elige un rol (administrador, cocina, caja, contador, mesero), con botones "Cambiar rol" y "Reiniciar datos". El panel real con login sigue en `/admin/`. Se genera con `python3 tools/build-demo-admin.py` (hay que volver a correrlo si cambia `admin/index.html`).

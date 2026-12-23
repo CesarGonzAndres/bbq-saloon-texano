@@ -283,7 +283,7 @@ const waLink=(ph,t)=>`https://wa.me/57${String(ph).replace(/\D/g,'').slice(-10)}
 function renderLoginSB(err){
  $('#lbox').innerHTML=`<div class="brand"><div class="logo big"><img src="../logo.png" alt="" width="96" height="96"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
  <form id="sbf" class="pinbox"><label for="sbe">Correo</label><input id="sbe" type="email" autocomplete="username" required autofocus><label for="sbp">Contraseña</label><input id="sbp" type="password" autocomplete="current-password" required>
- <div class="err" id="perr" role="alert">${esc(err||'')}</div><button class="btn big" type="submit">Entrar</button><p class="note" style="margin-top:12px">Acceso solo para el personal. Cada cuenta tiene su rol y la base de datos hace cumplir los permisos.</p></form>`;
+ <div class="err" id="perr" role="alert">${esc(err||'')}</div><button class="btn big" type="submit">Entrar</button><p class="note" style="margin-top:12px">Acceso solo para el personal. Cada cuenta tiene su rol y la base de datos hace cumplir los permisos.<br>¿Solo quieres probarlo? <a href="../demo-admin/" style="color:var(--ac)">Entra a la demo sin login</a> (datos de ejemplo).</p></form>`;
  $('#sbf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
   try{const w=await BBQOrders.signIn($('#sbe').value.trim(),$('#sbp').value);startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true})}
   catch(x){renderLoginSB(/invalid|credentials/i.test(x.message)?'Correo o contraseña incorrectos':x.message)}})}
