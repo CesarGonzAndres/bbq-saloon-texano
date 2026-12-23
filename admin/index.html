@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BBQ Smoke House · Centro de operaciones</title>
 <style>
-:root{--bg:#0e0a07;--p1:#17100b;--p2:#1f1610;--p3:#2a1e15;--line:#33261a;--tx:#f4e9da;--mut:#a8957f;--ac:#f0a63a;--ac2:#e2552c;--ok:#6fcf6a;--warn:#f0c13a;--bad:#ef5d57;--info:#5aa9e6;--vio:#a78bfa;--r:14px}
+:root{--bg:#0d0a09;--p1:#17100b;--p2:#1f1610;--p3:#2a1e15;--line:#33261a;--tx:#f4e9da;--mut:#a8957f;--ac:#ff6a1a;--ac2:#d71f14;--ok:#6fcf6a;--warn:#f0c13a;--bad:#ef5d57;--info:#5aa9e6;--vio:#a78bfa;--r:14px}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
@@ -15,8 +15,8 @@ label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 #login{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 70% -10%,#3a1d0e 0,transparent 60%),var(--bg)}
 .lbox{width:min(760px,100%)}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#1a0f07;font-weight:900}
-.brand b{font:700 20px Georgia,serif;display:block}.brand span{color:var(--mut);font-size:13px}
+.logo{width:56px;height:56px;flex:none;display:block}.logo img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 8px #000a)}
+.brand b{font:400 18px/1.1 "Alfa Slab One",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;display:block}.brand span{color:var(--mut);font-size:13px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .rc{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;transition:.15s}
 .rc:hover{border-color:var(--ac);transform:translateY(-2px)}
@@ -25,7 +25,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 .pinbox input{text-align:center;font-size:22px;letter-spacing:.4em}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin:6px 0}
 /* app shell */
-#demo{background:#7a4a10;color:#fff3dc;text-align:center;font-size:12.5px;padding:5px 10px;position:fixed;top:0;left:0;right:0;z-index:70}body{padding-top:28px}#app{display:grid;grid-template-columns:232px 1fr;height:100%}
+#demo{background:#8a1a10;color:#fff3dc;text-align:center;font-size:12.5px;padding:5px 10px;position:fixed;top:0;left:0;right:0;z-index:70}body{padding-top:28px}#app{display:grid;grid-template-columns:232px 1fr;height:100%}
 #side{background:var(--p1);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
 #side .brand{padding:4px 8px;margin-bottom:14px}
 .grp{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);padding:14px 10px 6px}
@@ -107,7 +107,7 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
  #top{padding:10px 14px}.srch{min-width:0}.srch span,.srch kbd{display:none}#view{padding:14px 14px 30px}
 }
 @media print{body{background:#fff;color:#000}}
-</style></head><body>
+</style><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0d0a09"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet"></head><body>
 
 <div id="demo">DEMO · datos de ejemplo · el PIN no es seguridad real · los pedidos y la carta editada solo se ven en este mismo navegador</div><div id="login"><div class="lbox" id="lbox"></div></div>
 <div id="app" class="hide">
@@ -134,7 +134,7 @@ const fdate=(ms,o)=>new Date(ms).toLocaleString('es-CO',Object.assign({timeZone:
 const ftime=ms=>new Date(ms).toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
 const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const PAGOS={cash:'Efectivo',transfer:'Transferencia',nequi:'Nequi',wompi:'Wompi',mercadopago:'Mercado Pago'};
-const COLORS=['#f0a63a','#e2552c','#5aa9e6','#6fcf6a','#a78bfa','#f0c13a','#ef7fb0'];
+const COLORS=['#ff6a1a','#d71f14','#ffbf2f','#5aa9e6','#6fcf6a','#a78bfa','#f0c13a','#ef7fb0'];
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hue=s=>COLORS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
 const avatar=(n,sz)=>`<span class="av" style="background:${hue(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${sz/2.7}px`:''}">${esc(initials(n))}</span>`;
@@ -253,7 +253,7 @@ function area(data,o){o=o||{};const W=640,H=o.h||190,pl=48,pr=8,pt=10,pb=22,fmt=
  const step=Math.ceil(data.length/7);
  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Gráfico')}"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a63a" stop-opacity=".5"/><stop offset="1" stop-color="#f0a63a" stop-opacity="0"/></linearGradient></defs>
  ${[0,1,2,3].map(i=>{const v=mx/1.12*(i/3);return `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#33261a"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end">${o.axis?o.axis(v):NUM(v/1000)+'k'}</text>`}).join('')}
- <path d="${line}L${X(data.length-1)} ${H-pb}L${X(0)} ${H-pb}Z" fill="url(#gA)"/><path d="${line}" fill="none" stroke="#f0a63a" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="${line}L${X(data.length-1)} ${H-pb}L${X(0)} ${H-pb}Z" fill="url(#gA)"/><path d="${line}" fill="none" stroke="#ff6a1a" stroke-width="2.4" stroke-linejoin="round"/>
  ${data.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.y)}" r="9" fill="transparent"><title>${esc(d.x)}: ${fmt(d.y)}</title></circle>${i%step==0?`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(d.x)}</text>`:''}`).join('')}</svg>`}
 function bars(series,o){o=o||{};const W=640,H=o.h||190,pl=48,pr=8,pt=10,pb=22,fmt=o.fmt||COP;const n=series[0].data.length,mx=Math.max(1,...series.flatMap(s=>s.data.map(d=>d.y)))*1.12;
  const bw=(W-pl-pr)/n,sw=bw*.72/series.length,Y=v=>pt+(H-pt-pb)*(1-v/mx);
@@ -278,7 +278,7 @@ const waLink=(ph,t)=>`https://wa.me/57${String(ph).replace(/\D/g,'').slice(-10)}
 
 /* ===== login ===== */
 function renderLoginSB(err){
- $('#lbox').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>
  <form id="sbf" class="pinbox"><label for="sbe">Correo</label><input id="sbe" type="email" autocomplete="username" required autofocus><label for="sbp">Contraseña</label><input id="sbp" type="password" autocomplete="current-password" required>
  <div class="err" id="perr" role="alert">${esc(err||'')}</div><button class="btn big" type="submit">Entrar</button><p class="note" style="margin-top:12px">Acceso solo para el personal. Cada cuenta tiene su rol y la base de datos hace cumplir los permisos.</p></form>`;
  $('#sbf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
@@ -287,7 +287,7 @@ function renderLoginSB(err){
 function renderLogin(sel,err){
  if(SB)return renderLoginSB(err);
  const act=S.users.filter(u=>u.active);
- $('#lbox').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
+ $('#lbox').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b>BBQ Smoke House</b><span>Centro de operaciones · La Mesa, Cundinamarca</span></div></div>`+
  (sel?`<div class="pinbox"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${avatar(sel.name,44)}<div><b>${esc(sel.name)}</b><div class="mut sm">${ROLES[sel.role].label}</div></div></div>
   <label for="pin">PIN de acceso</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" autofocus data-uid="${sel.id}"><div class="err" id="perr">${err||''}</div>
   <button class="btn big" data-act="login" data-id="${sel.id}">Entrar</button><p class="sm mut" style="text-align:center;margin:12px 0 0"><a href="#" data-act="relogin" style="color:var(--mut)">← Cambiar de usuario</a></p><p class="note" style="margin-top:12px">PINs de la demo: Admin 1234 · Cocina 2222 · Caja 3333 · Contador 4444</p></div>`
@@ -305,7 +305,7 @@ function newCount(){return LIVE.filter(o=>o.status=='new').length}
 function renderChrome(){
  const r=ROLES[user.role],groups={};r.tabs.forEach(t=>(groups[TABS[t][2]]=groups[TABS[t][2]]||[]).push(t));
  const bd=t=>t=='pedidos'||t=='cocina'?(newCount()?`<span class="bdg">${newCount()}</span>`:''):t=='despacho'?(LIVE.filter(o=>o.status=='ready').length?`<span class="bdg">${LIVE.filter(o=>o.status=='ready').length}</span>`:''):'';
- $('#side').innerHTML=`<div class="brand"><div class="logo">🔥</div><div><b style="font-size:16px">BBQ Smoke House</b><span>Centro de operaciones</span></div></div>`+
+ $('#side').innerHTML=`<div class="brand"><div class="logo"><img src="../logo-256.png" alt="" width="56" height="56"></div><div><b style="font-size:16px">BBQ Smoke House</b><span>Centro de operaciones</span></div></div>`+
   Object.entries(groups).map(([g,ts])=>`<div class="grp">${g}</div>`+ts.map(t=>`<button class="nv ${ui.tab==t?'on':''}" data-act="tab" data-t="${t}" aria-label="${TABS[t][0]}">${ico(TABS[t][1])}<span>${TABS[t][0]}</span>${bd(t)}</button>`).join('')).join('')+
   `<div class="me">${avatar(user.name)}<div style="min-width:0"><b>${esc(user.name)}</b><span>${r.label}</span></div><button class="btn sec sm" style="margin-left:auto" data-act="logout">Salir</button></div>`;
  const open=MENU&&MENU.business&&MENU.business.hours?BBQOrders.isOpen(MENU):true;
