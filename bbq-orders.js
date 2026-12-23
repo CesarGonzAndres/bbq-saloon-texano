@@ -21,7 +21,8 @@
   else root.BBQOrders = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', CHAN = 'bbq-orders';
+  var KEY_ORDERS = 'bbq_orders_v1', KEY_OVR = 'bbq_menu_override_v1', KEY_PROMOS = 'bbq_promos_v1', CHAN = 'bbq-orders';
+  var Promos = (typeof BBQPromos !== 'undefined' && BBQPromos) || (function () { try { return typeof require === 'function' ? require('./promos.js') : null; } catch (e) { return null; } })(); // promociones programadas (promos.js)
   var STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
   var STATUS_ES = { new: 'Nuevo', preparing: 'En el ahumador', ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado' };
   var cfg = { transport: 'demo', endpoint: '', adminToken: '', menuUrl: 'menu.json', supabaseUrl: '', supabaseKey: '' };
@@ -57,7 +58,18 @@
   }
   function loadMenu(url) {
     if (cfg.transport === 'supabase') return sbMenu(url);
-    return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides);
+    return fetch(url || cfg.menuUrl, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(applyOverrides).then(applyPromoStore);
+  }
+  /* Promociones programadas: lista en menu.promos. Supabase: viene de settings.promos (sbMenu la copia). Demo: las del panel en localStorage. */
+  function applyPromoStore(menu) {
+    if (cfg.transport === 'demo' && hasLS()) { try { var l = JSON.parse(localStorage.getItem(KEY_PROMOS) || 'null'); if (Array.isArray(l)) menu.promos = l; } catch (e) {} }
+    if (!Array.isArray(menu.promos)) menu.promos = [];
+    return menu;
+  }
+  function savePromos(list) { // admin: guarda todas las promociones (demo: este navegador; supabase: settings.promos, solo el rol admin)
+    list = (list || []).map(function (p) { return Promos ? Promos.normalize(p) : p; });
+    if (cfg.transport === 'supabase') return sbToken().then(function (t) { return sbFetch('/rest/v1/settings?on_conflict=key', { method: 'POST', token: t, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'promos', value: list, updated_at: new Date().toISOString() } }); }).then(function () { return { ok: true }; });
+    if (!hasLS()) return Promise.resolve({ ok: false }); localStorage.setItem(KEY_PROMOS, JSON.stringify(list)); bc({ t: 'menu' }); return Promise.resolve({ ok: true });
   }
   function getMenuOverrides() { return hasLS() ? readOvr() : {}; }
   function replaceMenuOverride(id, obj) { var ovr = readOvr(); if (obj) ovr[id] = obj; else delete ovr[id]; localStorage.setItem(KEY_OVR, JSON.stringify(ovr)); bc({ t: 'menu' }); }
@@ -129,17 +141,19 @@
     }
     if (opts.enforceHours && !sched && !isOpen(menu, now)) E('closed', 'Estamos cerrados; puedes programar tu pedido. Atendemos de ' + menu.business.hours.open + ' a ' + menu.business.hours.close, null);
     if (errs.length) return { ok: false, errors: errs };
-    var total = subtotal + delivery, iso = now.toISOString();
+    var promo = Promos && (menu.promos || []).length ? Promos.compute(menu, items, subtotal, sched ? new Date(sched) : now, { channel: type === 'dinein' ? 'mesa' : draft.source === 'manual' ? 'local' : 'online' }) : { discount: 0, applied: [] };
+    var total = subtotal - promo.discount + delivery, iso = now.toISOString();
     var order = {
       schemaVersion: 1, id: opts.id || newId(now), source: ['web', 'whatsapp', 'manual'].indexOf(draft.source) >= 0 ? draft.source : 'web',
       status: 'new', createdAt: iso, updatedAt: iso, history: [{ at: iso, status: 'new', note: 'Pedido recibido (' + (draft.source || 'web') + ')' }],
       customer: { name: name, phone: phone, email: String(c.email || '').trim().slice(0, 120) || null },
       fulfillment: { type: type, address: addr, scheduledFor: sched },
       items: items,
-      totals: { currency: menu.rules.currency, subtotal: subtotal, delivery: delivery, discount: 0, total: total, impoconsumoRate: menu.rules.impoconsumoRate, impoconsumoIncluded: total * menu.rules.impoconsumoRate / (1 + menu.rules.impoconsumoRate) },
+      totals: { currency: menu.rules.currency, subtotal: subtotal, delivery: delivery, discount: promo.discount, total: total, impoconsumoRate: menu.rules.impoconsumoRate, impoconsumoIncluded: total * menu.rules.impoconsumoRate / (1 + menu.rules.impoconsumoRate) },
       payment: { method: pm, status: 'pending', reference: null },
       notes: String(draft.notes || '').slice(0, 280)
     };
+    if (promo.applied.length) order.promos = promo.applied;
     order.totals.impoconsumoIncluded = Math.round(order.totals.impoconsumoIncluded);
     return { ok: true, errors: [], order: order };
   }
@@ -250,7 +264,7 @@
     return function () { ch && ch.close(); window.removeEventListener('storage', st); };
   }
 
-  return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
+  return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, savePromos: savePromos, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
     listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg };
 });

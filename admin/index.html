@@ -116,7 +116,7 @@ svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font-siz
 </div>
 <div id="ov" class="hide"></div><div id="toast"></div>
 
-<script src="../config.js"></script><script src="../bbq-orders.js"></script>
+<script src="../config.js"></script><script src="../promos.js"></script><script src="../bbq-orders.js"></script>
 <script>
 'use strict';
 /* ===== utilidades ===== */
@@ -613,4 +613,4 @@ window.addEventListener('storage',e=>{if(e.key==SKEY&&user){rebuild();softRender
 /* ===== arranque ===== */
 (function(){if(SB){BBQOrders.whoAmI().then(w=>w?startApp({id:w.id,name:w.name,role:SBROLE[w.role],active:true}):renderLogin()).catch(()=>renderLogin());return}
  const id=sessionStorage.bbqUser,u=id&&S.users.find(x=>x.id==id&&x.active);if(u)startApp(u);else renderLogin()})();
-</script></body></html>
+</script><script src="reportes.js"></script></body></html>
