@@ -30,7 +30,7 @@
   function configure(o) { for (var k in o) cfg[k] = o[k]; return cfg; }
 
   /* ---------- menú ---------- */
-  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes'];
+  var EDITABLE = ['name', 'description', 'category', 'emoji', 'portion', 'photo', 'featured', 'available', 'ingredients', 'allergens', 'spicy', 'tags', 'includes', 'removable', 'extras', 'kind', 'unit', 'step', 'wholesalePrice', 'wholesaleMin', 'smoked', 'vacuum'];
   function readOvr() { try { return JSON.parse(localStorage.getItem(KEY_OVR) || '{}'); } catch (e) { return {}; } }
   /* Ediciones de la carta hechas desde el panel (solo demo, mismo origen). Cada entrada: parche de campos,
      { deleted:true } para ocultar un producto de menu.json, o { _new:true, ...campos } para un producto nuevo. */
@@ -90,10 +90,16 @@
     var byId = {}; menu.products.forEach(function (p) { byId[p.id] = p; });
     var items = [], subtotal = 0;
     (draft.items || []).forEach(function (it, i) {
-      var p = byId[it.productId], qty = Math.floor(+it.qty);
+      var p = byId[it.productId], qty = p && p.kind === 'meat' ? +it.qty : Math.floor(+it.qty);
       if (!p) return E('unknown_product', 'Producto inexistente: ' + it.productId, 'items.' + i);
-      if (!(qty >= 1 && qty <= 50)) return E('bad_qty', 'Cantidad inválida para ' + p.name, 'items.' + i);
-      var price = p.price, label = p.name, sizeId = null;
+      if (p.kind !== 'meat' && !(qty >= 1 && qty <= 50)) return E('bad_qty', 'Cantidad inválida para ' + p.name, 'items.' + i);
+      var meat = p.kind === 'meat';
+      if (meat) { // carnes al vacío: cantidad por peso o unidad, en múltiplos del paso
+        var stp = +p.step || (p.unit === 'und' ? 1 : 0.5); qty = Math.round(+it.qty * 1000) / 1000;
+        if (!(qty >= stp && qty <= 500) || Math.abs(qty / stp - Math.round(qty / stp)) > 1e-6) return E('bad_qty', 'Cantidad inválida para ' + p.name + ' (múltiplos de ' + stp + ' ' + (p.unit || '') + ')', 'items.' + i);
+      }
+      var price = p.price, label = p.name, sizeId = null, tier = null;
+      if (meat) { tier = p.wholesalePrice > 0 && p.wholesaleMin > 0 && qty >= p.wholesaleMin ? 'mayor' : 'detal'; if (tier === 'mayor') price = p.wholesalePrice; }
       if (p.sizes) {
         var s = p.sizes.filter(function (z) { return z.id === (it.sizeId || p.sizes[0].id); })[0];
         if (!s) return E('bad_size', 'Tamaño inválido para ' + p.name, 'items.' + i);
@@ -101,8 +107,21 @@
       }
       var comp = (p.includes || []).filter(function (c) { return byId[c.productId] && !byId[c.productId].available; });
       if (!p.available || comp.length) return E('unavailable', p.name + ' está agotado', 'items.' + i);
-      items.push({ productId: p.id, sizeId: sizeId, name: label, qty: qty, unitPrice: price, lineTotal: price * qty, note: String(it.note || '').slice(0, 140) });
-      subtotal += price * qty;
+      // personalización: ingredientes que se quitan y extras con precio (los define el admin en el producto)
+      var removed = [], extras = [], extrasTotal = 0, bad = false;
+      (Array.isArray(it.removed) ? it.removed : []).forEach(function (n) { n = String(n); if ((p.removable || []).indexOf(n) < 0) { bad = true; return E('bad_removed', 'No se puede quitar «' + n + '» de ' + p.name, 'items.' + i); } if (removed.indexOf(n) < 0) removed.push(n); });
+      (Array.isArray(it.extras) ? it.extras : []).forEach(function (x) {
+        var d = (p.extras || []).filter(function (e) { return e.id === (x && x.id); })[0], n = Math.floor(+(x && x.qty));
+        if (!d || !(n >= 1 && n <= (d.max || 5))) { bad = true; return E('bad_extra', 'Adicional inválido para ' + p.name, 'items.' + i); }
+        extras.push({ id: d.id, name: d.name, qty: n, unitPrice: d.price }); extrasTotal += d.price * n;
+      });
+      if (bad) return;
+      var unitPrice = price + extrasTotal, lineTotal = Math.round(unitPrice * qty);
+      var line = { productId: p.id, sizeId: sizeId, name: label, qty: qty, unitPrice: unitPrice, lineTotal: lineTotal, note: String(it.note || '').slice(0, 140) };
+      if (removed.length) line.removed = removed; if (extras.length) line.extras = extras;
+      if (meat) { line.unit = p.unit || 'kg'; line.tier = tier; line.basePrice = price; }
+      items.push(line);
+      subtotal += lineTotal;
     });
     if (!items.length && !errs.length) E('empty', 'El pedido no tiene productos', 'items');
     var c = draft.customer || {}, name = String(c.name || '').trim().slice(0, 80), phone = normPhone(c.phone);
@@ -196,6 +215,21 @@
   function setAvailability(id, available) { // admin, transporte supabase: agotar / reactivar un producto
     return sbToken().then(function (t) { return sbFetch('/rest/v1/products?id=eq.' + encodeURIComponent(id), { method: 'PATCH', token: t, headers: { Prefer: 'return=minimal' }, body: { available: !!available, updated_at: new Date().toISOString() } }); }).then(function () { return { ok: true }; });
   }
+  /* Carta editable en Supabase (solo rol admin; la RLS lo vuelve a comprobar) */
+  function saveProduct(p, position) { // crea o actualiza un producto completo
+    var row = { id: p.id, category: p.category, available: p.available !== false, data: p, updated_at: new Date().toISOString() };
+    if (position != null) row.position = position;
+    return sbToken().then(function (t) { return sbFetch('/rest/v1/products?on_conflict=id', { method: 'POST', token: t, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: row }); }).then(function () { return { ok: true }; });
+  }
+  function deleteProduct(id) {
+    return sbToken().then(function (t) { return sbFetch('/rest/v1/products?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: t, headers: { Prefer: 'return=minimal' } }); }).then(function () { return { ok: true }; });
+  }
+  function uploadPhoto(blob, name) { // sube la foto al bucket público product-photos; devuelve la URL
+    var path = String(name).replace(/[^a-z0-9._-]/gi, '-').toLowerCase();
+    return sbToken().then(function (t) {
+      return fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/storage/v1/object/product-photos/' + path, { method: 'POST', headers: { apikey: cfg.supabaseKey, Authorization: 'Bearer ' + t, 'Content-Type': blob.type || 'image/jpeg', 'x-upsert': 'true' }, body: blob });
+    }).then(function (r) { if (!r.ok) throw new Error('No se pudo subir la foto (HTTP ' + r.status + ')'); return cfg.supabaseUrl.replace(/\/$/, '') + '/storage/v1/object/public/product-photos/' + path; });
+  }
   function listSurveys() { // admin: encuestas con la forma que usa el panel
     if (cfg.transport !== 'supabase') { try { return Promise.resolve(JSON.parse(localStorage.getItem('bbq_surveys_v1') || '[]')); } catch (e) { return Promise.resolve([]); } }
     return sbToken().then(function (t) { return sbFetch('/rest/v1/surveys?select=id,order_id,rating,comment,data,created_at&order=created_at.desc&limit=1000', { token: t }); }).then(function (r) {
@@ -251,6 +285,6 @@
   }
 
   return { configure: configure, loadMenu: loadMenu, setMenuOverride: setMenuOverride, getMenuOverrides: getMenuOverrides, replaceMenuOverride: replaceMenuOverride, resetMenuOverrides: resetMenuOverrides, isOpen: isOpen, priceOrder: priceOrder, normPhone: normPhone,
-    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
+    listSurveys: listSurveys, signIn: signIn, signOut: signOut, whoAmI: whoAmI, setAvailability: setAvailability, saveProduct: saveProduct, deleteProduct: deleteProduct, uploadPhoto: uploadPhoto, submitSurvey: submitSurvey, submitOrder: submitOrder, listOrders: listOrders, updateStatus: updateStatus, patchOrder: patchOrder, importOrders: importOrders, subscribe: subscribe,
     STATUSES: STATUSES, STATUS_ES: STATUS_ES, config: cfg };
 });
