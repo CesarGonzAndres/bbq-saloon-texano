@@ -1,0 +1,39 @@
+/* Modelos de menú y fondos de portada (los elige el administrador en el panel > "Menú y QR").
+   Se aplican con BBQOrders.applyMenuStyle(el, style): pone data-mt (modelo) y variables --mc-* (fondo). */
+.mtprev{--paper:#efe3c8;--card:#f8efdb;--ink:#1a0f08;--ac:#ff5a1f}
+[data-mt="carbon"]{--paper:#17100d;--card:#251813;--ink:#f2e6cc}
+[data-mt="carbon"] .pc{border-color:#ff5a1f;box-shadow:0 0 0 1px #ff5a1f55,0 10px 30px #0008;outline-color:#f2e6cc22}
+[data-mt="carbon"] .pc img{border-bottom-color:#ff5a1f}
+[data-mt="carbon"] .pc .pp span,[data-mt="carbon"] .eyebrow{color:#ffbf2f!important}
+[data-mt="carbon"] .stp{border-color:#f2e6cc88}
+[data-mt="kraft"]{--paper:#c9a57b;--card:#ecdcbd;--ink:#2a1608}
+[data-mt="kraft"] .pc{border-style:dashed;box-shadow:none;border-radius:14px}
+[data-mt="kraft"] .pc img{border-bottom-style:dashed}
+[data-mt="moderno"]{--paper:#f7f4ee;--card:#ffffff;--ink:#1c1612}
+[data-mt="moderno"] .pc{border:1px solid #1c161222;border-radius:18px;box-shadow:0 8px 28px #1c16121f;outline:none}
+[data-mt="moderno"] .pc img{border-bottom:0}
+[data-mt="moderno"] h2{letter-spacing:-.02em}
+[data-mt="brasa"]{--paper:#2b0e07;--card:#40170c;--ink:#ffe6c7}
+[data-mt="brasa"] .pc{border-color:#ffbf2f;box-shadow:0 0 22px #ff5a1f55;border-radius:10px;outline-color:#ffbf2f33}
+[data-mt="brasa"] .pc img{border-bottom-color:#ffbf2f}
+[data-mt="brasa"] .pc .pp span,[data-mt="brasa"] .eyebrow{color:#ffbf2f!important}
+[data-mt="brasa"] .stp{border-color:#ffe6c7aa}
+[data-mt="rancho"]{--paper:#e9d9b8;--card:#fbf3df;--ink:#3a1d0e}
+[data-mt="rancho"] .pc{border-width:3px;border-radius:2px;box-shadow:8px 8px 0 #b3401c}
+[data-mt="rancho"] .pc h3{color:#b3401c}
+/* disposición de las tarjetas */
+[data-ml="amplia"] .pg4{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+[data-ml="compacta"] .pg4{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+[data-ml="compacta"] .pc p{display:none}[data-ml="compacta"] .pc .bd{padding:12px}
+[data-ml="lista"] .pg4{grid-template-columns:1fr;gap:14px}
+[data-ml="lista"] .pc{flex-direction:row}[data-ml="lista"] .pc .im{flex:0 0 38%;max-width:300px}
+[data-ml="lista"] .pc img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--ink)}
+@media(max-width:560px){[data-ml="lista"] .pc{flex-direction:column}[data-ml="lista"] .pc .im{flex:none;max-width:none}[data-ml="lista"] .pc img{height:auto;aspect-ratio:4/3;border-right:0}}
+/* fondo del menú: solo si el administrador eligió uno (--mc-img / --mc-bg) */
+[data-mc]{background-image:var(--mc-img,none)!important;background-size:var(--mc-size,cover);background-position:center;background-color:var(--mc-bg,var(--paper))}
+/* vista previa en el panel */
+.mtprev{border:2px solid #3a2e26;border-radius:12px;padding:12px;min-height:150px;background:var(--paper);color:var(--ink);display:grid;gap:8px;align-content:start}
+.mtprev i{font:700 .72rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;font-style:normal;opacity:.8}
+.mtprev .pc{padding:0;display:block;max-width:none}
+.mtprev .pc .bd{padding:8px 10px;flex-direction:row;justify-content:space-between;align-items:center}
+.mtprev .pc h3{font-size:.95rem}.mtprev .pc b{font-size:.95rem}
