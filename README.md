@@ -2,7 +2,7 @@
 
 Concepto de sitio web **demo** para BBQ Smoke House (carnes ahumadas estilo Austin-Texas, La Mesa, Cundinamarca).
 
-**Ver en vivo:** https://cesargonzandres.github.io/bbq-saloon-texano/
+**Ver en vivo:** https://bbq.veriox.cl/
 
 Transiciones de página completa (puertas de saloon, cuchilla, iris, persianas), Home + sección Productos con carrito, cuentas, pagos simulados y mascota Choco. Sin dependencias de build (DOM puro).
 
